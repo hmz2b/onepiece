@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "accordeon-1": {
+          "type": "accordeon",
+          "settings": {
+            "title": "Contenu de la boîte",
+            "text": "<ul><li>[Nombre] capsules en [nombre] largeurs</li><li>[Autocollants ou colle : à confirmer]</li><li>[Lime, bâtonnet, lingette : à confirmer]</li></ul>"
+          }
+        },
+        "accordeon-2": {
+          "type": "accordeon",
+          "settings": {
+            "title": "Pose et retrait",
+            "text": "<p>Pose : [étapes à confirmer].</p><p>Retrait : [étapes à confirmer]. N’arrachez jamais une capsule qui résiste.</p>"
+          }
+        },
+        "accordeon-3": {
+          "type": "accordeon",
+          "settings": {
+            "title": "Livraison et retours",
+            "text": "<p>Expédition sous [X] jours ouvrés, livraison offerte dès [X] €.</p><p>Retours acceptés sous [X] jours, [conditions à confirmer].</p>"
+          }
+        }
+      },
+      "block_order": [
+        "accordeon-1",
+        "accordeon-2",
+        "accordeon-3"
+      ],
+      "settings": {
+        "dynamic_checkout": false,
+        "show_description": true,
+        "description_title": "Description"
+      }
+    },
+    "avant-apres": {
+      "type": "before-after",
+      "settings": {}
+    },
+    "associes": {
+      "type": "related-products",
+      "settings": {
+        "title": "Teintes proches"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "avant-apres",
+    "associes"
+  ]
+}

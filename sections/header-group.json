@@ -1,0 +1,30 @@
+{
+  "type": "header",
+  "name": "En-tête",
+  "sections": {
+    "annonces": {
+      "type": "announcement-bar",
+      "blocks": {
+        "livraison": { "type": "message", "settings": { "text": "Livraison offerte dès [X] €" } },
+        "retours": { "type": "message", "settings": { "text": "Retours acceptés sous [X] jours" } },
+        "paiement": { "type": "message", "settings": { "text": "Paiement sécurisé" } }
+      },
+      "block_order": ["livraison", "retours", "paiement"],
+      "settings": { "autoplay": true, "delay": 6 }
+    },
+    "entete": {
+      "type": "header",
+      "blocks": {
+        "forme": { "type": "colonne", "settings": { "title": "Par forme", "lines": "Amande\nOvale\nCarrée\nBallerine\nStiletto" } },
+        "longueur": { "type": "colonne", "settings": { "title": "Par longueur", "lines": "Court\nMoyen\nLong" } },
+        "effet": { "type": "colonne", "settings": { "title": "Par effet", "lines": "Brillant\nMat\nFrench\nChrome\nŒil de chat" } },
+        "occasion": { "type": "colonne", "settings": { "title": "Par occasion", "lines": "Tous les jours\nMariage\nSoirée\nVacances" } },
+        "nouveautes": { "type": "tuile", "settings": { "title": "Voir les nouveautés", "color": "#8f4a3a", "shape": "amande" } },
+        "taille": { "type": "tuile", "settings": { "title": "Trouver sa taille", "link": "/pages/guide-des-tailles", "color": "#8d967f", "shape": "ovale" } }
+      },
+      "block_order": ["forme", "longueur", "effet", "occasion", "nouveautes", "taille"],
+      "settings": { "menu": "main-menu" }
+    }
+  },
+  "order": ["annonces", "entete"]
+}

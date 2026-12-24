@@ -1,0 +1,25 @@
+{%- if product -%}
+  <product-info class="quick" data-url="{{ product.url }}" data-section="quick-add">
+    <div class="quick__top">
+      <div class="quick__media">
+        {%- if product.selected_or_first_available_variant.featured_image -%}
+          {{ product.selected_or_first_available_variant.featured_image | image_url: width: 300 | image_tag: loading: 'eager', widths: '100, 200, 300', sizes: '96px' }}
+        {%- elsif product.featured_image -%}
+          {{ product.featured_image | image_url: width: 300 | image_tag: loading: 'eager', widths: '100, 200, 300', sizes: '96px' }}
+        {%- else -%}
+          {% render 'nail-set', color: product.metafields.custom.couleur_teinte.value %}
+        {%- endif -%}
+      </div>
+      <div>
+        {% render 'shade', product: product %}
+        <h2 class="h4">{{ product.title }}</h2>
+        <a class="text-btn small" href="{{ product.url }}">{{ 'product.full_details' | t }}</a>
+      </div>
+    </div>
+    {% render 'product-buy', product: product, section_id: 'rapide' %}
+  </product-info>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Ajout rapide", "settings": [] }
+{% endschema %}

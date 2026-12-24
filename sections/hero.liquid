@@ -1,0 +1,102 @@
+<hero-slideshow class="hero hero--{{ section.settings.height }}" role="region" aria-roledescription="carrousel" aria-label="À la une" data-delay="{% if section.settings.autoplay and section.blocks.size > 1 %}{{ section.settings.delay }}{% else %}0{% endif %}">
+  <div class="hero__slides">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign image = block.settings.image
+        assign loading = 'lazy'
+        assign priority = 'auto'
+        if forloop.first
+          assign loading = 'eager'
+          assign priority = 'high'
+        endif
+      -%}
+      <div class="hero__slide hero__slide--{{ block.settings.position }} hero__slide--{{ block.settings.text_color }}{% if forloop.first %} is-active{% endif %}" data-slide role="group" aria-roledescription="diapositive" aria-label="{{ forloop.index }} sur {{ forloop.length }}"{% unless forloop.first %} inert{% endunless %} {{ block.shopify_attributes }}>
+        <div class="hero__media">
+          {%- if image != blank -%}
+            <picture>
+              {%- if block.settings.image_mobile != blank -%}
+                <source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | image_url: width: 750 }} 750w, {{ block.settings.image_mobile | image_url: width: 1125 }} 1125w" sizes="100vw">
+              {%- endif -%}
+              {%- assign focal = 'object-position: ' | append: image.presentation.focal_point -%}
+              {{ image | image_url: width: 2880 | image_tag: loading: loading, fetchpriority: priority, widths: '750, 1100, 1500, 1920, 2400, 2880', sizes: '100vw', style: focal }}
+            </picture>
+            {%- if block.settings.veil > 0 -%}
+              <span class="hero__veil" style="opacity: {{ block.settings.veil | divided_by: 100.0 }}"></span>
+            {%- endif -%}
+          {%- else -%}
+            {% render 'hero-art', kind: block.settings.placeholder %}
+          {%- endif -%}
+        </div>
+        <div class="hero__inner wrap">
+          <div class="hero__text">
+            {%- if block.settings.label != blank -%}<p class="tag">{{ block.settings.label }}</p>{%- endif -%}
+            {%- if block.settings.title != blank -%}
+              {%- if forloop.first -%}
+                <h1 class="display">{{ block.settings.title }}</h1>
+              {%- else -%}
+                <h2 class="display">{{ block.settings.title }}</h2>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if block.settings.button != blank -%}
+              <a class="btn btn--primary btn--large" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button }}</a>
+            {%- endif -%}
+          </div>
+          {%- if image == blank and request.design_mode -%}
+            <p class="slot-note">{{ 'general.photo_slot' | t: subject: 'mains avec les ongles posés, espace libre à gauche' }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="hero__bar wrap">
+    <div class="hero__dots">
+      {%- if section.blocks.size > 1 -%}
+        {%- for block in section.blocks -%}
+          <button type="button" class="dot" data-dot aria-label="{{ 'general.slide' | t: number: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}><span></span></button>
+        {%- endfor -%}
+        {%- if section.settings.autoplay -%}
+          <button type="button" class="icon-btn hero__pause" data-pause aria-label="{{ 'general.pause' | t }}" data-label-pause="{{ 'general.pause' | t }}" data-label-play="{{ 'general.play' | t }}">
+            {% render 'icon', name: 'pause', px: 16 %}{% render 'icon', name: 'play', px: 16 %}
+          </button>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- if section.settings.scroll_hint -%}
+      <a class="hero__scroll" href="#suite-{{ section.id }}">{{ 'general.scroll' | t }}{% render 'icon', name: 'down', px: 16 %}</a>
+    {%- endif -%}
+  </div>
+</hero-slideshow>
+<span class="anchor" id="suite-{{ section.id }}"></span>
+
+{% schema %}
+{
+  "name": "Diaporama plein écran",
+  "max_blocks": 4,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "select", "id": "height", "label": "Hauteur", "default": "full", "options": [{ "value": "full", "label": "Plein écran" }, { "value": "medium", "label": "Moyenne" }] },
+    { "type": "checkbox", "id": "autoplay", "label": "Défilement automatique", "default": true, "info": "Un bouton pause est ajouté. Désactivé si l’appareil demande moins d’animations." },
+    { "type": "range", "id": "delay", "label": "Durée d’une diapositive", "min": 5, "max": 15, "step": 1, "unit": "s", "default": 7 },
+    { "type": "checkbox", "id": "scroll_hint", "label": "Afficher « Défiler »", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Diapositive",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "2880 x 1620 px. Des mains, ongles posés, avec de la place vide du côté du texte." },
+        { "type": "image_picker", "id": "image_mobile", "label": "Photo pour mobile", "info": "1125 x 1800 px, en hauteur." },
+        { "type": "text", "id": "label", "label": "Étiquette", "default": "Nouvelle collection" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Dix ongles posés, sans passer par le salon" },
+        { "type": "text", "id": "button", "label": "Bouton", "default": "Voir la collection" },
+        { "type": "url", "id": "link", "label": "Lien du bouton" },
+        { "type": "select", "id": "position", "label": "Position du texte", "default": "left", "options": [{ "value": "left", "label": "Gauche" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Droite" }] },
+        { "type": "select", "id": "text_color", "label": "Couleur du texte", "default": "ink", "options": [{ "value": "ink", "label": "Encre" }, { "value": "paper", "label": "Papier" }] },
+        { "type": "range", "id": "veil", "label": "Voile sur la photo", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 0, "info": "Aplat uni, pour garder le texte lisible." },
+        { "type": "select", "id": "placeholder", "label": "Visuel d’attente", "default": "nuancier", "options": [{ "value": "nuancier", "label": "Nuancier" }, { "value": "mesure", "label": "Ongle et règle" }] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Diaporama plein écran", "blocks": [{ "type": "slide" }, { "type": "slide" }] }]
+}
+{% endschema %}

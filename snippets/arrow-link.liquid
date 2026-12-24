@@ -1,0 +1,7 @@
+{% doc %}
+  @param {string} label
+  @param {string} [url]
+{% enddoc %}
+{%- if label != blank -%}
+  <a class="arrow-link" href="{{ url | default: routes.all_products_collection_url }}"><span>{{ label }}</span>{% render 'icon', name: 'arrow', px: 18 %}</a>
+{%- endif -%}

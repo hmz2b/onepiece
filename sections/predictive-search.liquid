@@ -1,0 +1,32 @@
+{%- if predictive_search.performed -%}
+  {%- assign found = predictive_search.resources.products -%}
+  {%- if found.size > 0 -%}
+    <ul class="predict" role="list">
+      {%- for product in found -%}
+        <li>
+          <a href="{{ product.url }}">
+            <span class="predict__media">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '80, 160, 240', sizes: '72px', alt: '' }}
+              {%- else -%}
+                {% render 'nail-set' %}
+              {%- endif -%}
+            </span>
+            <span>
+              {% render 'shade', product: product %}
+              <span class="predict__title">{{ product.title }}</span>
+              {% render 'price', product: product %}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <button type="submit" form="recherche-form" class="text-btn">{{ 'search.all' | t }}</button>
+  {%- else -%}
+    <p class="muted">{{ 'search.none' | t: terms: predictive_search.terms }}</p>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{ "name": "Suggestions de recherche", "settings": [] }
+{% endschema %}

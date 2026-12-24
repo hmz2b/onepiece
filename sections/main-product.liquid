@@ -1,0 +1,86 @@
+<product-info class="product wrap" data-url="{{ product.url }}" data-section="{{ section.id }}" data-history>
+  <div class="gallery" role="region" aria-label="{{ 'product.gallery' | t }}" data-gallery tabindex="0">
+    {%- for media in product.media -%}
+      {%- assign loading = 'lazy' -%}
+      {%- assign priority = 'auto' -%}
+      {%- if forloop.first -%}
+        {%- assign loading = 'eager' -%}
+        {%- assign priority = 'high' -%}
+      {%- endif -%}
+      <div class="gallery__item" data-media-id="{{ media.id }}">
+        {%- case media.media_type -%}
+          {%- when 'image' -%}
+            {{ media | image_url: width: 1800 | image_tag: loading: loading, fetchpriority: priority, widths: '400, 600, 800, 1100, 1400, 1800', sizes: '(min-width: 990px) 55vw, 100vw' }}
+          {%- when 'video' -%}
+            {{ media | video_tag: controls: true, playsinline: true, preload: 'metadata' }}
+          {%- when 'external_video' -%}
+            {{ media | external_video_url | external_video_tag: loading: 'lazy' }}
+          {%- else -%}
+            {{ media | media_tag }}
+        {%- endcase -%}
+      </div>
+    {%- else -%}
+      <div class="gallery__item">{% render 'nail-set', color: product.metafields.custom.couleur_teinte.value %}</div>
+    {%- endfor -%}
+  </div>
+
+  <div class="product__info">
+    <div class="product__top">
+      {% render 'shade', product: product %}
+      {% render 'favorite-button', product: product %}
+    </div>
+    <h1 class="h1">{{ product.title }}</h1>
+    {% render 'rating', product: product %}
+    {%- assign short_text = product.metafields.custom.description_courte.value -%}
+    {%- if short_text != blank -%}<p class="muted">{{ short_text }}</p>{%- endif -%}
+
+    {% render 'product-buy', product: product, section_id: section.id, dynamic_checkout: section.settings.dynamic_checkout %}
+
+    <div class="accordions">
+      {%- if product.description != blank and section.settings.show_description -%}
+        <details class="accordion" open>
+          <summary>{{ section.settings.description_title }}{% render 'icon', name: 'down', px: 18 %}</summary>
+          <div class="rte">{{ product.description }}</div>
+        </details>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+          {%- when 'accordeon' -%}
+            <details class="accordion" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}{% render 'icon', name: 'down', px: 18 %}</summary>
+              <div class="rte">
+                {{- block.settings.text -}}
+                {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+              </div>
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</product-info>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Fiche produit",
+  "settings": [
+    { "type": "checkbox", "id": "dynamic_checkout", "label": "Boutons de paiement rapide", "default": false, "info": "Shop Pay, PayPal, etc. Leur couleur est imposée par chaque service." },
+    { "type": "checkbox", "id": "show_description", "label": "Afficher la description", "default": true },
+    { "type": "text", "id": "description_title", "label": "Titre de la description", "default": "Description" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "accordeon",
+      "name": "Accordéon",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Contenu de la boîte" },
+        { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>[Contenu à confirmer]</p>" },
+        { "type": "page", "id": "page", "label": "Texte d’une page", "info": "Ajouté à la suite du texte." }
+      ]
+    }
+  ]
+}
+{% endschema %}

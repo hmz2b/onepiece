@@ -1,0 +1,10 @@
+<section class="section wrap cart-page" data-cart-page="{{ section.id }}">
+  <h1 class="h1">{{ 'cart.title' | t }}</h1>
+  <div data-cart-body data-count="{{ cart.item_count }}">
+    {% render 'cart-contents', context: 'page' %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Panier", "settings": [] }
+{% endschema %}

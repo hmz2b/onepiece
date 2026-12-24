@@ -1,0 +1,24 @@
+{
+  "type": "footer",
+  "name": "Pied de page",
+  "sections": {
+    "pied": {
+      "type": "footer",
+      "blocks": {
+        "boutique": { "type": "colonne", "settings": { "title": "Boutique", "lines": "Tous les ongles | /collections/all\nCollections | /collections\nGuide des tailles | /pages/guide-des-tailles" } },
+        "aide": { "type": "colonne", "settings": { "title": "Aide et contact", "lines": "FAQ | /pages/faq\nNous écrire | /pages/contact\nMon compte | /account" } },
+        "legal": { "type": "colonne", "settings": { "title": "Mentions légales", "policies": true, "lines": "Mentions légales | /policies/legal-notice\nConditions de vente | /policies/terms-of-service\nConfidentialité | /policies/privacy-policy\nRetours et remboursements | /policies/refund-policy\nLivraison | /policies/shipping-policy" } },
+        "populaires": { "type": "colonne", "settings": { "title": "Catégories populaires", "lines": "Amande\nOvale\nFrench\nCourt" } }
+      },
+      "block_order": ["boutique", "aide", "legal", "populaires"],
+      "settings": {
+        "support": "Une question sur une taille ou une pose ? Écrivez-nous.",
+        "faq_label": "Lire la FAQ",
+        "faq_link": "/pages/faq",
+        "show_payment": true,
+        "copyright": "Tous droits réservés."
+      }
+    }
+  },
+  "order": ["pied"]
+}

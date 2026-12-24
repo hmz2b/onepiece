@@ -1,0 +1,508 @@
+/* Pose Chérie : comportements du thème, sans dépendance. */
+(() => {
+  const config = JSON.parse(document.getElementById('theme-config').textContent);
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const parse = (html) => new DOMParser().parseFromString(html, 'text/html');
+  const announce = (text) => { const node = $('[data-status]'); if (node) node.textContent = text; };
+  const define = (name, element) => { if (!customElements.get(name)) customElements.define(name, element); };
+
+  const getHTML = async (url, signal) => {
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error(String(response.status));
+    return parse(await response.text());
+  };
+  const showError = (scope, message) => {
+    const node = scope && $('[data-error]', scope);
+    if (!node) return announce(message || '');
+    node.textContent = message || '';
+    node.hidden = !message;
+  };
+  // Remplace un contenu en gardant le focus clavier sur le même champ.
+  const swap = (target, source) => {
+    const id = target.contains(document.activeElement) ? document.activeElement.id : null;
+    target.innerHTML = source.innerHTML;
+    if (id) document.getElementById(id)?.focus({ preventScroll: true });
+    syncFavorites();
+  };
+
+  /* Fenêtres */
+  const openDialog = (id) => {
+    const dialog = document.getElementById(id);
+    if (!dialog) return false;
+    $$('dialog[open]').forEach((other) => other !== dialog && other.close());
+    if (!dialog.open) dialog.showModal();
+    if (id === 'favoris') loadFavorites();
+    return true;
+  };
+
+  /* Panier */
+  const cartSections = () => ['cart-drawer', $('[data-cart-page]')?.dataset.cartPage].filter(Boolean);
+
+  const paintCart = (sections) => {
+    Object.entries(sections || {}).forEach(([id, html]) => {
+      if (!html) return;
+      const source = $('[data-cart-body]', parse(html));
+      const target = id === 'cart-drawer' ? $('#panier [data-cart-body]') : $('[data-cart-page] [data-cart-body]');
+      if (!source || !target) return;
+      swap(target, source);
+      const count = Number(source.dataset.count);
+      $$('[data-cart-count]').forEach((node) => { node.textContent = count; node.hidden = count === 0; });
+    });
+  };
+
+  const postCart = async (url, body) => {
+    const isForm = body instanceof FormData;
+    const response = await fetch(`${url}.js`, {
+      method: 'POST',
+      headers: { Accept: 'application/json', ...(isForm ? {} : { 'Content-Type': 'application/json' }) },
+      body: isForm ? body : JSON.stringify(body),
+    });
+    const data = await response.json();
+    if (!response.ok) throw Object.assign(new Error('cart'), { text: data.description || data.message });
+    return data;
+  };
+
+  const addToCart = async (form) => {
+    const button = $('[type="submit"]', form);
+    if (button.getAttribute('aria-busy') === 'true') return;
+    button.setAttribute('aria-busy', 'true');
+    showError(form, '');
+    try {
+      const body = new FormData(form);
+      body.append('sections', cartSections().join(','));
+      const data = await postCart(config.cartAdd, body);
+      paintCart(data.sections);
+      announce(config.added);
+      if (!$('[data-cart-page]')) openDialog('panier');
+      else $$('dialog[open]').forEach((dialog) => dialog.close());
+    } catch (error) {
+      showError(form, error.text || config.error);
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+  };
+
+  let cartQueue = Promise.resolve();
+  const changeLine = (line, quantity, scope) => {
+    cartQueue = cartQueue.then(async () => {
+      try {
+        const data = await postCart(config.cartChange, { line, quantity, sections: cartSections() });
+        paintCart(data.sections);
+        if (data.errors) showError(scope.isConnected ? scope : $('.cart'), data.errors);
+      } catch (error) {
+        const input = $(`[data-line-input="${line}"]`, scope);
+        if (input) input.value = input.defaultValue;
+        showError(scope, error.text || config.error);
+      }
+    });
+  };
+
+  /* Ajout rapide */
+  const quickAdd = async (link) => {
+    link.setAttribute('aria-busy', 'true');
+    try {
+      const url = new URL(link.href);
+      url.searchParams.set('section_id', 'quick-add');
+      const source = $('product-info', await getHTML(url));
+      if (!source) throw new Error('vide');
+      $('[data-quick-add-body]').replaceChildren(document.importNode(source, true));
+      openDialog('ajout-rapide');
+    } catch {
+      location.href = link.href;
+    } finally {
+      link.removeAttribute('aria-busy');
+    }
+  };
+
+  /* Favoris, gardés sur l'appareil */
+  const FAVORITES = 'pose-cherie-favoris';
+  const readFavorites = () => {
+    try { return JSON.parse(localStorage.getItem(FAVORITES)) || []; } catch { return []; }
+  };
+  const writeFavorites = (list) => { try { localStorage.setItem(FAVORITES, JSON.stringify(list)); } catch { /* stockage bloqué */ } };
+
+  function syncFavorites() {
+    const list = readFavorites();
+    $$('[data-fav]').forEach((button) => button.setAttribute('aria-pressed', String(list.includes(button.dataset.fav))));
+    $$('[data-fav-count]').forEach((node) => { node.textContent = list.length; node.hidden = list.length === 0; });
+    const empty = $('[data-fav-empty]');
+    if (empty) empty.hidden = list.length > 0;
+  }
+
+  async function loadFavorites() {
+    const box = $('[data-fav-list]');
+    const list = readFavorites();
+    const cards = await Promise.all(list.map(async (handle) => {
+      try {
+        return $('.card', await getHTML(`${config.products}${encodeURIComponent(handle)}?section_id=favorite-card`));
+      } catch (error) {
+        return error.message === '404' ? 'absent' : null;
+      }
+    }));
+    const kept = list.filter((_, index) => cards[index] !== 'absent');
+    if (kept.length !== list.length) writeFavorites(kept);
+    box.replaceChildren(...cards.filter((card) => card instanceof Element).map((card) => document.importNode(card, true)));
+    syncFavorites();
+  }
+
+  const toggleFavorite = (handle) => {
+    const list = readFavorites();
+    writeFavorites(list.includes(handle) ? list.filter((item) => item !== handle) : [handle, ...list]);
+    syncFavorites();
+    if ($('#favoris')?.open) loadFavorites();
+  };
+
+  /* Écouteurs communs */
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.matches('dialog[open]')) {
+      const box = target.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside && event.detail > 0) target.close();
+      return;
+    }
+    const modified = event.metaKey || event.ctrlKey || event.shiftKey;
+
+    const opener = target.closest('[data-open-dialog]');
+    if (opener && !modified) { if (openDialog(opener.dataset.openDialog)) event.preventDefault(); return; }
+    if (target.closest('[data-close-dialog]')) { target.closest('dialog').close(); return; }
+
+    const favorite = target.closest('[data-fav]');
+    if (favorite) { toggleFavorite(favorite.dataset.fav); return; }
+
+    const quick = target.closest('[data-quick-add]');
+    if (quick && !modified) { event.preventDefault(); quickAdd(quick); return; }
+
+    const line = target.closest('[data-line]');
+    if (line) { event.preventDefault(); changeLine(Number(line.dataset.line), Math.max(0, Number(line.dataset.qty)), line.closest('form')); return; }
+
+    const step = target.closest('[data-step]');
+    if (step) {
+      const input = $('input', step.closest('.stepper'));
+      input.value = Math.max(1, (Number(input.value) || 1) + Number(step.dataset.step));
+      return;
+    }
+
+    const cookies = target.closest('[data-cookies]');
+    if (cookies) {
+      if (window.privacyBanner?.showPreferences) { event.preventDefault(); window.privacyBanner.showPreferences(); }
+      else if (cookies.getAttribute('href') === '#') event.preventDefault();
+      return;
+    }
+
+    // Lien vers une ancre depuis une fenêtre : on la ferme.
+    if (target.closest('dialog a[href*="#"]')) target.closest('dialog').close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    // Un lien au rôle de bouton doit aussi répondre à la barre d'espace.
+    if (event.key === ' ' && event.target instanceof Element && event.target.matches('a[role="button"]')) { event.preventDefault(); event.target.click(); }
+    // Entrée dans une quantité : on met à jour la ligne, on n'envoie pas la commande.
+    if (event.key === 'Enter' && event.target instanceof Element && event.target.matches('[data-line-input]')) { event.preventDefault(); event.target.blur(); }
+  });
+
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (form.matches('[data-ajax-cart]')) { event.preventDefault(); addToCart(form); }
+  });
+
+  document.addEventListener('change', (event) => {
+    const input = event.target;
+    if (input.matches('[data-line-input]')) changeLine(Number(input.dataset.lineInput), Math.max(0, Math.round(Number(input.value)) || 0), input.form);
+  });
+
+  /* Défilement par étapes : annonces et diaporama */
+  class Rotator extends HTMLElement {
+    connectedCallback() {
+      this.slides = $$('[data-slide]', this);
+      this.dots = $$('[data-dot]', this);
+      this.index = 0;
+      this.delay = Number(this.dataset.delay) * 1000;
+      $('[data-prev]', this)?.addEventListener('click', () => this.go(this.index - 1, true));
+      $('[data-next]', this)?.addEventListener('click', () => this.go(this.index + 1, true));
+      this.dots.forEach((dot, index) => dot.addEventListener('click', () => this.go(index, true)));
+      this.pauseButton = $('[data-pause]', this);
+      this.pauseButton?.addEventListener('click', () => this.setPaused(!this.hasAttribute('data-paused')));
+      if (this.slides.length < 2 || !this.delay) return;
+      if (calm.matches || config.designMode) return this.setPaused(true);
+      this.timer = setInterval(() => {
+        if (this.hasAttribute('data-paused') || document.hidden || this.matches(':hover') || this.contains(document.activeElement)) return;
+        this.go(this.index + 1);
+      }, this.delay);
+    }
+    disconnectedCallback() { clearInterval(this.timer); }
+    setPaused(paused) {
+      this.toggleAttribute('data-paused', paused);
+      const button = this.pauseButton;
+      if (button) button.setAttribute('aria-label', paused ? button.dataset.labelPlay : button.dataset.labelPause);
+    }
+    go(index, byHand) {
+      this.index = (index + this.slides.length) % this.slides.length;
+      this.slides.forEach((slide, position) => {
+        const active = position === this.index;
+        slide.classList.toggle('is-active', active);
+        if (this.dots.length) slide.inert = !active;
+      });
+      this.dots.forEach((dot, position) => (position === this.index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+      if (byHand) this.setPaused(true);
+    }
+  }
+  define('announcement-bar', class extends Rotator {});
+  define('hero-slideshow', class extends Rotator {});
+
+  define('press-marquee', class extends HTMLElement {
+    connectedCallback() {
+      const button = $('[data-pause]', this);
+      button?.addEventListener('click', () => {
+        const paused = this.toggleAttribute('data-paused');
+        button.setAttribute('aria-label', paused ? button.dataset.labelPlay : button.dataset.labelPause);
+      });
+    }
+  });
+
+  /* Rangée de cartes : les flèches n'apparaissent que s'il y a de quoi défiler */
+  define('card-row', class extends HTMLElement {
+    connectedCallback() {
+      const track = $('[data-track]', this);
+      const nav = $('[data-nav]', this);
+      if (!track || !nav) return;
+      const previous = $('[data-prev]', nav);
+      const next = $('[data-next]', nav);
+      const move = (way) => track.scrollBy({ left: way * (track.firstElementChild.offsetWidth + 16), behavior: calm.matches ? 'auto' : 'smooth' });
+      const update = () => {
+        nav.hidden = track.scrollWidth <= track.clientWidth + 2;
+        previous.disabled = track.scrollLeft < 8;
+        next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+      };
+      previous.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', update, { passive: true });
+      this.observer = new ResizeObserver(update);
+      this.observer.observe(track);
+    }
+    disconnectedCallback() { this.observer?.disconnect(); }
+  });
+
+  define('show-more', class extends HTMLElement {
+    connectedCallback() {
+      const button = $('button', this);
+      const panel = $('[data-panel]', this);
+      button.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        button.setAttribute('aria-expanded', String(!panel.hidden));
+        button.textContent = panel.hidden ? button.dataset.more : button.dataset.less;
+      });
+    }
+  });
+
+  /* Options d'un produit : Shopify renvoie le bloc à jour pour la combinaison choisie */
+  define('product-info', class extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('change', (event) => { if (event.target.matches('[data-option-value]')) this.update(); });
+    }
+    async update() {
+      this.request?.abort();
+      this.request = new AbortController();
+      const block = $('[data-swap]', this);
+      const submit = $('.buy__submit', block);
+      const quantity = $('[name="quantity"]', block)?.value;
+      block.setAttribute('aria-busy', 'true');
+      submit.disabled = true;
+      const url = new URL(this.dataset.url, location.origin);
+      url.searchParams.set('option_values', $$('[data-option-value]:checked', this).map((input) => input.dataset.optionValue).join(','));
+      url.searchParams.set('section_id', this.dataset.section);
+      try {
+        const page = await getHTML(url, this.request.signal);
+        const source = $('[data-swap]', page);
+        swap(block, source);
+        block.dataset.variant = source.dataset.variant;
+        if (quantity) $('[name="quantity"]', block).value = quantity;
+        const photo = $('.quick__media', page);
+        if (photo && $('.quick__media', this)) $('.quick__media', this).innerHTML = photo.innerHTML;
+        this.showMedia(source.dataset.media);
+        if (this.hasAttribute('data-history') && source.dataset.variant) {
+          const address = new URL(location.href);
+          address.searchParams.set('variant', source.dataset.variant);
+          history.replaceState({}, '', address);
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        // La variante affichée ne correspond plus au choix : l'ajout reste bloqué.
+        showError(block, config.error);
+      }
+      block.removeAttribute('aria-busy');
+    }
+    showMedia(id) {
+      const gallery = $('[data-gallery]', this);
+      const item = id && gallery && $(`[data-media-id="${id}"]`, gallery);
+      if (!item) return;
+      if (gallery.scrollWidth > gallery.clientWidth) gallery.scrollTo({ left: item.offsetLeft - gallery.offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+      else gallery.prepend(item);
+    }
+  });
+
+  define('related-products', class extends HTMLElement {
+    connectedCallback() {
+      if (this.childElementCount) return;
+      const observer = new IntersectionObserver(async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        try {
+          const source = $('related-products', await getHTML(this.dataset.url));
+          if (source?.childElementCount) { this.innerHTML = source.innerHTML; syncFavorites(); }
+        } catch { /* section facultative */ }
+      }, { rootMargin: '400px' });
+      observer.observe(this);
+    }
+  });
+
+  /* Filtres et tri */
+  define('facet-results', class extends HTMLElement {
+    connectedCallback() {
+      const form = $('[data-facets]', this);
+      form.addEventListener('submit', (event) => { event.preventDefault(); this.applyForm(form); });
+      this.addEventListener('change', (event) => { if (event.target.form === form) this.applyForm(form); });
+      this.addEventListener('click', (event) => {
+        const link = event.target.closest('.chips a');
+        if (!link || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        this.load(new URL(link.href));
+      });
+      this.onPop = () => this.load(new URL(location.href), false);
+      addEventListener('popstate', this.onPop);
+    }
+    disconnectedCallback() { removeEventListener('popstate', this.onPop); }
+    applyForm(form) {
+      const url = new URL(this.dataset.url, location.origin);
+      new FormData(form).forEach((value, key) => { if (value !== '') url.searchParams.append(key, value); });
+      this.load(url);
+    }
+    async load(url, push = true) {
+      this.request?.abort();
+      this.request = new AbortController();
+      const results = $('[data-results]', this);
+      const facets = $('[data-facets-body]', this);
+      results.setAttribute('aria-busy', 'true');
+      const source = new URL(url);
+      source.searchParams.set('section_id', this.dataset.section);
+      try {
+        const page = await getHTML(source, this.request.signal);
+        const open = new Map($$('details', facets).map((item) => [item.id, item.open]));
+        swap(results, $('[data-results]', page));
+        swap(facets, $('[data-facets-body]', page));
+        $$('details', facets).forEach((item) => { if (open.has(item.id)) item.open = open.get(item.id); });
+        if (push) history.pushState({}, '', url);
+        results.removeAttribute('aria-busy');
+      } catch (error) {
+        if (error.name !== 'AbortError') location.href = url;
+      }
+    }
+  });
+
+  /* Suggestions de recherche */
+  const search = $('[data-predictive]');
+  if (search) {
+    const input = $('input[type="search"]', search);
+    const box = $('[data-predictive-results]');
+    let timer; let request;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      request?.abort();
+      const terms = input.value.trim();
+      if (terms.length < 2) { box.replaceChildren(); return; }
+      timer = setTimeout(async () => {
+        request = new AbortController();
+        const query = new URLSearchParams({ q: terms, 'resources[type]': 'product', 'resources[limit]': '4', section_id: 'predictive-search' });
+        try {
+          const page = await getHTML(`${config.search}?${query}`, request.signal);
+          box.innerHTML = $('.shopify-section', page)?.innerHTML ?? page.body.innerHTML;
+        } catch { /* la recherche complète reste disponible avec Entrée */ }
+      }, 200);
+    });
+  }
+
+  /* Calculateur de taille : la plus petite taille dont chaque capsule couvre l'ongle */
+  define('size-calculator', class extends HTMLElement {
+    connectedCallback() {
+      const form = $('form', this);
+      const fields = $$('[data-finger]', this);
+      const result = $('[data-result]', this);
+      const rows = $$('[data-size]', this);
+      const number = (input) => Number(input.value.trim().replace(',', '.'));
+      const text = (value) => String(value).replace('.', ',');
+      const say = (title, detail) => {
+        const strong = Object.assign(document.createElement('p'), { className: 'h3', textContent: title });
+        const nodes = [strong];
+        if (detail) nodes.push(Object.assign(document.createElement('p'), { className: 'muted', textContent: detail }));
+        result.replaceChildren(...nodes);
+      };
+      const fill = (template, values) => Object.entries(values).reduce((out, [key, value]) => out.replace(`%${key}%`, value), template);
+      const clear = () => { rows.forEach((row) => row.classList.remove('is-match')); result.replaceChildren(); };
+
+      fields.forEach((field) => {
+        const input = $('input', field);
+        const nail = $('[data-nail]', field);
+        const rest = nail.style.getPropertyValue('--w');
+        input.addEventListener('input', () => {
+          clear();
+          input.removeAttribute('aria-invalid');
+          const value = number(input);
+          nail.style.setProperty('--w', value >= 4 && value <= 30 ? Math.min(1.7, value / 12) : rest);
+        });
+        form.addEventListener('reset', () => { nail.style.setProperty('--w', rest); input.removeAttribute('aria-invalid'); });
+      });
+      form.addEventListener('reset', clear);
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        clear();
+        const filled = fields.filter((field) => $('input', field).value.trim() !== '');
+        const wrong = filled.filter((field) => { const value = number($('input', field)); return !(value >= 4 && value <= 30); });
+        wrong.forEach((field) => $('input', field).setAttribute('aria-invalid', 'true'));
+        if (!filled.length || wrong.length) {
+          say(this.t('missing'));
+          $('input', wrong[0] || fields[0]).focus();
+          return;
+        }
+        const measures = filled.map((field) => ({ position: fields.indexOf(field), name: field.dataset.name, value: number($('input', field)) }));
+        const width = (row, position) => Number($$('[data-width]', row)[position].dataset.width);
+        // Pour chaque doigt, la première taille assez large. La plus grande des cinq l'emporte.
+        const needs = measures.map((measure) => ({ ...measure, row: rows.findIndex((row) => width(row, measure.position) >= measure.value) }));
+        const outside = needs.find((need) => need.row === -1);
+        if (outside) {
+          say(this.t('wide'), fill(this.t('wideText'), { finger: outside.name, value: text(outside.value) }));
+          return;
+        }
+        const decider = needs.reduce((best, need) => (need.row > best.row ? need : best));
+        rows[decider.row].classList.add('is-match');
+        say(
+          fill(this.t('result'), { size: rows[decider.row].dataset.size }),
+          measures.length > 1 ? fill(this.t('decider'), { finger: decider.name.toLowerCase(), value: text(decider.value) }) : '',
+        );
+      });
+    }
+    t(key) { return $('[data-result]', this).dataset[`t${key[0].toUpperCase()}${key.slice(1)}`]; }
+  });
+
+  /* Éditeur de thème : montrer ce que l'on modifie */
+  if (config.designMode) {
+    document.addEventListener('shopify:block:select', (event) => {
+      const rotator = event.target.closest('announcement-bar, hero-slideshow');
+      if (rotator) rotator.go($$('[data-slide]', rotator).indexOf(event.target), true);
+      const menu = event.target.closest('#menu');
+      if (menu && !menu.open) menu.showModal();
+      const more = event.target.closest('[data-panel]');
+      if (more?.hidden) $('button', more.parentElement).click();
+      if (event.target.matches('details')) event.target.open = true;
+    });
+    document.addEventListener('shopify:block:deselect', (event) => { event.target.closest('#menu')?.close(); });
+    document.addEventListener('shopify:section:select', (event) => { if (event.detail.sectionId === 'cart-drawer') openDialog('panier'); });
+    document.addEventListener('shopify:section:deselect', (event) => { if (event.detail.sectionId === 'cart-drawer') $('#panier')?.close(); });
+    document.addEventListener('shopify:section:load', syncFavorites);
+  }
+
+  syncFavorites();
+})();

@@ -1,0 +1,21 @@
+{% doc %}
+  Note réelle, lue dans les métachamps d'avis. Rien ne s'affiche sans avis.
+  @param {product} product
+{% enddoc %}
+{%- liquid
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+-%}
+{%- if rating != blank and rating_count > 0 -%}
+  {%- assign rating_value = rating.rating | round: 1 | append: '' | replace: '.', ',' -%}
+  {%- assign filled = rating.rating | times: 1.0 | divided_by: rating.scale_max | times: 5 | round -%}
+  <span class="rating">
+    <span class="rating__stars" aria-hidden="true">
+      {%- for i in (1..5) -%}
+        <span{% if i > filled %} class="is-empty"{% endif %}>{% render 'icon', name: 'star', px: 14 %}</span>
+      {%- endfor -%}
+    </span>
+    <span aria-hidden="true">{{ rating_value }} ({{ rating_count }})</span>
+    <span class="visually-hidden">{{ 'product.rating' | t: value: rating_value, max: rating.scale_max, count: rating_count }}</span>
+  </span>
+{%- endif -%}

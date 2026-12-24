@@ -1,0 +1,59 @@
+{% doc %}
+  Carte produit.
+  @param {product} product
+  @param {string} [sizes] - Attribut sizes de l'image
+  @param {boolean} [lazy] - Chargement différé, actif par défaut
+{% enddoc %}
+{%- liquid
+  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 40vw, 70vw'
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+  assign badge = ''
+  if product.available == false
+    assign badge = 'product.sold_out' | t
+  elsif product.tags contains settings.tag_bestseller
+    assign badge = 'product.bestseller' | t
+  elsif product.tags contains settings.tag_new
+    assign badge = 'product.new' | t
+  endif
+  assign text = product.metafields.custom.description_courte.value
+  if text == blank
+    assign text = product.description | strip_html | truncatewords: 9, ''
+  endif
+-%}
+<article class="card">
+  <div class="card__media">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: loading: loading, widths: '200, 300, 400, 550, 700, 900', sizes: image_sizes }}
+      {%- if product.media[1].preview_image -%}
+        {{ product.media[1].preview_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '200, 300, 400, 550, 700, 900', sizes: image_sizes, class: 'card__alt', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {% render 'nail-set', color: product.metafields.custom.couleur_teinte.value %}
+    {%- endif -%}
+    {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}
+    {% render 'favorite-button', product: product %}
+  </div>
+  <div class="card__meta">
+    {% render 'shade', product: product %}
+    {% render 'rating', product: product %}
+  </div>
+  <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  {%- if text != blank -%}<p class="card__text">{{ text }}</p>{%- endif -%}
+  <div class="card__foot">
+    {% render 'price', product: product %}
+    {%- if product.available == false -%}
+      <span class="btn btn--quiet card__add" aria-disabled="true">{{ 'product.sold_out' | t }}</span>
+    {%- elsif product.has_only_default_variant or product.variants_count == 1 -%}
+      {%- form 'product', product, class: 'card__form', data-ajax-cart: 'true' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn btn--quiet card__add" aria-label="{{ 'product.add_named' | t: product: product.title | escape }}">{{ 'product.add' | t }}</button>
+        <p class="form-error" role="alert" data-error hidden></p>
+      {%- endform -%}
+    {%- else -%}
+      <a href="{{ product.url }}" class="btn btn--quiet card__add" data-quick-add role="button" aria-haspopup="dialog" aria-label="{{ 'product.options' | t: product: product.title | escape }}">{{ 'product.add' | t }}</a>
+    {%- endif -%}
+  </div>
+</article>

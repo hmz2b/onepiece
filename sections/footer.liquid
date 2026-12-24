@@ -1,0 +1,83 @@
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__support">
+      <p class="h3">{{ section.settings.support }}</p>
+      <p class="footer__contact">
+        {%- if settings.support_email contains '@' -%}
+          <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>
+        {%- else -%}
+          <span>{{ settings.support_email }}</span>
+        {%- endif -%}
+        {%- if section.settings.faq_label != blank -%}
+          <a href="{{ section.settings.faq_link | default: '/pages/faq' }}">{{ section.settings.faq_label }}</a>
+        {%- endif -%}
+      </p>
+    </div>
+    <div class="footer__cols">
+      {%- for block in section.blocks -%}
+        <nav aria-labelledby="pied-{{ block.id }}" {{ block.shopify_attributes }}>
+          <h2 class="footer__title" id="pied-{{ block.id }}">{{ block.settings.title }}</h2>
+          {%- if block.settings.policies and block.settings.menu == blank and shop.policies.size > 0 -%}
+            <ul class="links" role="list">
+              {%- for policy in shop.policies -%}
+                <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            {% render 'link-list', menu: block.settings.menu, lines: block.settings.lines %}
+          {%- endif -%}
+        </nav>
+      {%- endfor -%}
+    </div>
+    <div class="footer__row">
+      {%- assign networks = 'instagram,tiktok,pinterest,youtube,facebook' | split: ',' -%}
+      {%- assign names = 'Instagram,TikTok,Pinterest,YouTube,Facebook' | split: ',' -%}
+      <ul class="footer__social" role="list">
+        {%- for network in networks -%}
+          {%- if settings[network] != blank -%}
+            <li><a href="{{ settings[network] }}" rel="noopener" target="_blank">{{ names[forloop.index0] }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.show_payment -%}
+        <ul class="footer__pay" role="list" aria-label="Moyens de paiement">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <div class="footer__legal small">
+      <p>© {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}. {{ section.settings.copyright }}</p>
+      <a href="{{ shop.privacy_policy.url | default: '#' }}" data-cookies>{{ 'general.cookies' | t }}</a>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pied de page",
+  "max_blocks": 4,
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "text", "id": "support", "label": "Phrase de support", "default": "Une question sur une taille ou une pose ? Écrivez-nous." },
+    { "type": "paragraph", "content": "L’e-mail et les réseaux sociaux se règlent dans Paramètres du thème > Contact et réseaux." },
+    { "type": "text", "id": "faq_label", "label": "Lien FAQ", "default": "Lire la FAQ" },
+    { "type": "url", "id": "faq_link", "label": "Adresse de la FAQ" },
+    { "type": "checkbox", "id": "show_payment", "label": "Afficher les moyens de paiement", "default": true },
+    { "type": "text", "id": "copyright", "label": "Suite de la ligne de copyright", "default": "Tous droits réservés." }
+  ],
+  "blocks": [
+    {
+      "type": "colonne",
+      "name": "Colonne de liens",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Boutique" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Prioritaire sur les lignes ci-dessous." },
+        { "type": "textarea", "id": "lines", "label": "Liens provisoires", "info": "Un lien par ligne : Libellé | /pages/faq. Sans adresse, le lien lance une recherche sur le mot." },
+        { "type": "checkbox", "id": "policies", "label": "Lister automatiquement les politiques de la boutique", "default": false, "info": "Reprend les textes de Paramètres > Politiques quand aucun menu n’est choisi." }
+      ]
+    }
+  ]
+}
+{% endschema %}

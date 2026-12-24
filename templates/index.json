@@ -1,0 +1,285 @@
+{
+  "sections": {
+    "diaporama": {
+      "type": "hero",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "label": "Nouvelle collection",
+            "title": "Dix ongles posés, sans passer par le salon",
+            "button": "Voir la collection",
+            "link": "/collections/all",
+            "position": "left",
+            "text_color": "ink",
+            "veil": 0,
+            "placeholder": "nuancier"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "label": "Guide des tailles",
+            "title": "Mesurez un ongle, trouvez votre taille",
+            "button": "Ouvrir le calculateur",
+            "link": "/pages/guide-des-tailles",
+            "position": "left",
+            "text_color": "ink",
+            "veil": 0,
+            "placeholder": "mesure"
+          }
+        }
+      },
+      "block_order": [
+        "slide-1",
+        "slide-2"
+      ],
+      "settings": {
+        "height": "full",
+        "autoplay": true,
+        "delay": 7,
+        "scroll_hint": true
+      }
+    },
+    "marque": {
+      "type": "brand-statement",
+      "settings": {
+        "text": "<p>Pose Chérie range les faux ongles comme un nuancier : une forme, une longueur, une teinte numérotée. Vous retrouvez votre numéro, vous recommandez le même set.</p>",
+        "quote": "[Citation de la fondatrice à confirmer]",
+        "author": "[Prénom], fondatrice"
+      }
+    },
+    "presse": {
+      "type": "press-marquee",
+      "disabled": true,
+      "settings": {
+        "title": "Ils ont parlé de nous"
+      }
+    },
+    "ventes": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "title": "Meilleures ventes",
+        "subtitle": "Choisissez une teinte et une longueur, le set part dans votre panier.",
+        "link_label": "Tout voir",
+        "limit": 4
+      }
+    },
+    "promo": {
+      "type": "promo-banner",
+      "settings": {
+        "veil": 50,
+        "dates": "Du [date] au [date]",
+        "title": "Offre de lancement : [remise à confirmer] sur le premier set",
+        "label_1": "Voir les sets concernés",
+        "link_1": "/collections/all",
+        "label_2": "Lire les conditions",
+        "link_2": "/policies/terms-of-service"
+      }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "categorie-1": {
+          "type": "categorie",
+          "settings": {
+            "title": "Forme amande",
+            "text": "La pointe arrondie qui affine les doigts.",
+            "color": "#c08a78",
+            "shape": "amande"
+          }
+        },
+        "categorie-2": {
+          "type": "categorie",
+          "settings": {
+            "title": "Longueur courte",
+            "text": "Pour taper au clavier sans y penser.",
+            "color": "#e3cfc0",
+            "shape": "ovale"
+          }
+        },
+        "categorie-3": {
+          "type": "categorie",
+          "settings": {
+            "title": "Finition mate",
+            "text": "Une couleur pleine, sans reflet.",
+            "color": "#8d967f",
+            "shape": "carree"
+          }
+        },
+        "categorie-4": {
+          "type": "categorie",
+          "settings": {
+            "title": "Teintes profondes",
+            "text": "Prune, moka et noir, pour le soir.",
+            "color": "#4b2a38",
+            "shape": "ballerine"
+          }
+        }
+      },
+      "block_order": [
+        "categorie-1",
+        "categorie-2",
+        "categorie-3",
+        "categorie-4"
+      ],
+      "settings": {
+        "title": "Choisir par forme ou par effet"
+      }
+    },
+    "clientes": {
+      "type": "social-proof",
+      "blocks": {
+        "vignette-1": {
+          "type": "vignette",
+          "settings": {}
+        },
+        "vignette-2": {
+          "type": "vignette",
+          "settings": {}
+        },
+        "vignette-3": {
+          "type": "vignette",
+          "settings": {}
+        },
+        "vignette-4": {
+          "type": "vignette",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vignette-1",
+        "vignette-2",
+        "vignette-3",
+        "vignette-4"
+      ],
+      "settings": {
+        "title": "Posés par nos clientes",
+        "text": "Photos envoyées et publiées avec leur accord."
+      }
+    },
+    "comparaison": {
+      "type": "comparison",
+      "blocks": {
+        "ligne-1": {
+          "type": "ligne",
+          "settings": {
+            "label": "Durée de pose",
+            "value_1": "[à confirmer]",
+            "value_2": "[à confirmer]"
+          }
+        },
+        "ligne-2": {
+          "type": "ligne",
+          "settings": {
+            "label": "Durée de tenue",
+            "value_1": "[à confirmer]",
+            "value_2": "[à confirmer]"
+          }
+        },
+        "ligne-3": {
+          "type": "ligne",
+          "settings": {
+            "label": "Réutilisable",
+            "value_1": "[à confirmer]",
+            "value_2": "[à confirmer]"
+          }
+        },
+        "ligne-4": {
+          "type": "ligne",
+          "settings": {
+            "label": "Lampe nécessaire",
+            "value_1": "[à confirmer]",
+            "value_2": "[à confirmer]"
+          }
+        }
+      },
+      "block_order": [
+        "ligne-1",
+        "ligne-2",
+        "ligne-3",
+        "ligne-4"
+      ],
+      "settings": {
+        "title": "Autocollants ou colle liquide",
+        "text": "<p>Deux façons de poser le même set. Les valeurs entre crochets attendent la fin de nos tests.</p>",
+        "column_1": "Kit autocollants",
+        "column_2": "Kit colle liquide"
+      }
+    },
+    "garantie": {
+      "type": "guarantee",
+      "settings": {
+        "title": "Un set arrive abîmé, vous nous envoyez une photo",
+        "text": "<p>Écrivez-nous sous [X] jours avec votre numéro de commande et une photo du set. [Remplacement ou remboursement : engagement à confirmer.]</p>",
+        "link_label": "Lire les conditions de la garantie",
+        "link": "/policies/refund-policy"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Recevez les nouvelles teintes avant leur mise en ligne",
+        "text": "<p>Un e-mail quand un nouveau numéro rejoint le nuancier.</p>",
+        "consent": "Désinscription possible à tout moment, depuis chaque e-mail."
+      }
+    },
+    "texte": {
+      "type": "seo-text",
+      "blocks": {
+        "partie-1": {
+          "type": "partie",
+          "settings": {
+            "title": "Choisir la forme",
+            "text": "<ul><li>Ovale : une courbe régulière, proche de l’ongle naturel.</li><li>Amande : plus étroite au bout, elle allonge visuellement les doigts.</li><li>Carrée : un bord droit, aux angles nets.</li><li>Ballerine : des côtés qui se resserrent, un bout plat.</li></ul>"
+          }
+        },
+        "partie-2": {
+          "type": "partie",
+          "settings": {
+            "title": "Choisir la longueur",
+            "text": "<p>Courte, l’ongle dépasse à peine le doigt et se fait oublier. Moyenne ou longue, la forme se voit mieux, mais il faut un temps d’habitude pour les gestes fins.</p>"
+          }
+        },
+        "partie-3": {
+          "type": "partie",
+          "settings": {
+            "title": "Trouver la bonne largeur",
+            "text": "<ul><li>La capsule doit couvrir l’ongle d’un bord à l’autre, sans toucher la peau.</li><li>Entre deux tailles, prenez la plus large : elle se lime sur les côtés.</li><li>Le calculateur du guide des tailles compare votre mesure à nos capsules.</li></ul>"
+          }
+        },
+        "partie-4": {
+          "type": "partie",
+          "settings": {
+            "title": "Poser et retirer",
+            "text": "<ul><li>Pose : [étapes à confirmer].</li><li>Retrait : [étapes à confirmer]. N’arrachez jamais une capsule qui résiste.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "partie-1",
+        "partie-2",
+        "partie-3",
+        "partie-4"
+      ],
+      "settings": {
+        "title": "Bien choisir ses faux ongles à coller",
+        "intro": "<p>Un faux ongle à coller est une capsule déjà mise en forme et colorée. Trois choix comptent : la forme, la longueur et la largeur de la capsule.</p>"
+      }
+    }
+  },
+  "order": [
+    "diaporama",
+    "marque",
+    "presse",
+    "ventes",
+    "promo",
+    "categories",
+    "clientes",
+    "comparaison",
+    "garantie",
+    "newsletter",
+    "texte"
+  ]
+}

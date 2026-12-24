@@ -1,0 +1,37 @@
+{% doc %}
+  Liste de liens : un menu Shopify, ou à défaut des lignes « Libellé | /adresse ».
+  Une ligne sans adresse renvoie vers la recherche de ce mot.
+  @param {linklist} [menu]
+  @param {string} [lines]
+  @param {boolean} [icons] - Affiche le tracé de la forme quand le libellé en désigne une
+{% enddoc %}
+<ul class="links" role="list">
+  {%- if menu != blank and menu.links.size > 0 -%}
+    {%- for link in menu.links -%}
+      <li>
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+          {%- if icons -%}{% render 'shape-icon', label: link.title %}{%- endif -%}
+          {{- link.title -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign rows = lines | newline_to_br | strip_newlines | split: '<br />' -%}
+    {%- for row in rows -%}
+      {%- assign parts = row | split: '|' -%}
+      {%- assign label = parts[0] | strip -%}
+      {%- if label == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign url = parts[1] | strip -%}
+      {%- if url == blank -%}
+        {%- assign query = label | url_encode -%}
+        {%- assign url = routes.search_url | append: '?type=product&q=' | append: query -%}
+      {%- endif -%}
+      <li>
+        <a href="{{ url | escape }}">
+          {%- if icons -%}{% render 'shape-icon', label: label %}{%- endif -%}
+          {{- label -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+</ul>

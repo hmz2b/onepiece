@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Comment connaître ma taille ?",
+            "answer": "<p>Mesurez la largeur d’un ongle, puis entrez-la dans le <a href=\"/pages/guide-des-tailles\">guide des tailles</a>.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Combien de temps tient la pose ?",
+            "answer": "<p>[Durée à confirmer par nos tests]</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je réutiliser un set ?",
+            "answer": "<p>[Réponse à confirmer par nos tests]</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Comment retirer les ongles ?",
+            "answer": "<p>[Étapes à confirmer]</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Quels sont les délais de livraison ?",
+            "answer": "<p>[Délais à confirmer]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ],
+      "settings": {
+        "title": "Questions fréquentes"
+      }
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}

@@ -1,0 +1,41 @@
+<section class="section wrap seo">
+  {%- if section.settings.title != blank -%}<h2 class="h2">{{ section.settings.title }}</h2>{%- endif -%}
+  <div class="seo__content">
+    {%- if section.settings.intro != blank -%}<div class="rte">{{ section.settings.intro }}</div>{%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <show-more>
+        <div id="texte-{{ section.id }}" class="seo__more" data-panel hidden>
+          {%- for block in section.blocks -%}
+            <div {{ block.shopify_attributes }}>
+              <h3 class="h4">{{ block.settings.title }}</h3>
+              <div class="rte">{{ block.settings.text }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="btn btn--secondary" aria-expanded="false" aria-controls="texte-{{ section.id }}" data-more="{{ 'general.more' | t }}" data-less="{{ 'general.less' | t }}">{{ 'general.more' | t }}</button>
+      </show-more>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Texte repliable",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Bien choisir ses faux ongles à coller" },
+    { "type": "richtext", "id": "intro", "label": "Texte toujours visible", "default": "<p>Un faux ongle à coller est une capsule déjà mise en forme et colorée. Trois choix comptent : la forme, la longueur et la largeur de la capsule.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "partie",
+      "name": "Partie",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre (H3)", "default": "Choisir la forme" },
+        { "type": "richtext", "id": "text", "label": "Texte", "default": "<ul><li>Ovale : une courbe régulière, proche de l’ongle naturel.</li><li>Carrée : un bord droit, aux angles nets.</li></ul>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Texte repliable", "blocks": [{ "type": "partie" }] }]
+}
+{% endschema %}

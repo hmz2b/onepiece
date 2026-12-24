@@ -1,0 +1,6 @@
+{% doc %}
+  @param {product} product
+{% enddoc %}
+<button type="button" class="icon-btn fav" data-fav="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'product.favorite' | t: product: product.title | escape }}">
+  {% render 'icon', name: 'heart' %}
+</button>

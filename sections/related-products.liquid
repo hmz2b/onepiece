@@ -1,0 +1,25 @@
+<related-products data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent=related">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <section class="section" aria-labelledby="titre-{{ section.id }}">
+      <div class="wrap section__head"><h2 class="h2" id="titre-{{ section.id }}">{{ section.settings.title }}</h2></div>
+      <card-row class="row">
+        <ul class="row__track" role="list" data-track>
+          {%- for product in recommendations.products -%}
+            <li>{% render 'product-card', product: product %}</li>
+          {%- endfor -%}
+        </ul>
+      </card-row>
+    </section>
+  {%- endif -%}
+</related-products>
+
+{% schema %}
+{
+  "name": "Produits associés",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Teintes proches" }
+  ],
+  "presets": [{ "name": "Produits associés" }]
+}
+{% endschema %}

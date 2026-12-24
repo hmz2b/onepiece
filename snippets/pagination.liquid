@@ -1,0 +1,14 @@
+{% doc %}
+  @param {paginate} paginate
+{% enddoc %}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+    {%- if paginate.previous -%}
+      <a class="icon-btn icon-btn--line" href="{{ paginate.previous.url }}" rel="prev" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'left' %}</a>
+    {%- endif -%}
+    <span class="tnum">{{ 'general.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+    {%- if paginate.next -%}
+      <a class="icon-btn icon-btn--line" href="{{ paginate.next.url }}" rel="next" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'right' %}</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

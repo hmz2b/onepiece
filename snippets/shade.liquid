@@ -1,0 +1,31 @@
+{% doc %}
+  Numéro de teinte, la signature de la marque.
+  @param {product} product
+{% enddoc %}
+{%- liquid
+  assign number = product.metafields.custom.numero_teinte.value
+  if number == blank
+    for tag in product.tags
+      assign tag_handle = tag | handleize
+      assign prefix = tag_handle | slice: 0, 7
+      if prefix == 'teinte-'
+        assign number = tag_handle | remove_first: 'teinte-'
+        break
+      endif
+    endfor
+  endif
+  assign number = number | append: ''
+  if number.size == 1
+    assign number = number | prepend: '0'
+  endif
+  assign shade_color = product.metafields.custom.couleur_teinte.value
+-%}
+{%- if settings.show_shade and number != blank -%}
+  <span class="shade">
+    {%- if shade_color != blank -%}
+      <svg width="12" height="19" viewBox="0 0 40 64" fill="{{ shade_color }}" aria-hidden="true" focusable="false">{% render 'nail' %}</svg>
+    {%- endif -%}
+    <span aria-hidden="true">{{ 'product.shade' | t: number: number }}</span>
+    <span class="visually-hidden">{{ 'product.shade_label' | t: number: number }}</span>
+  </span>
+{%- endif -%}

@@ -1,0 +1,22 @@
+{{ 'dm-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{% style %}
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('{{ 'dm-sans.woff2' | asset_url }}') format('woff2');
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --paper: {{ settings.color_paper }};
+    --ink: {{ settings.color_ink }};
+    --tint: {{ settings.color_tint }};
+    --muted: {{ settings.color_muted }};
+    --accent: {{ settings.color_accent }};
+    --line: rgb({{ settings.color_ink.red }} {{ settings.color_ink.green }} {{ settings.color_ink.blue }} / 0.1);
+    --control: rgb({{ settings.color_ink.red }} {{ settings.color_ink.green }} {{ settings.color_ink.blue }} / 0.55);
+    --scrim: rgb({{ settings.color_ink.red }} {{ settings.color_ink.green }} {{ settings.color_ink.blue }} / 0.4);
+  }
+{% endstyle %}
+{{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="{{ 'theme.js' | asset_url }}" defer></script>

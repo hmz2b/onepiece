@@ -1,0 +1,33 @@
+<section class="section wrap wrap--text">
+  <h1 class="h1">{{ page.title | default: section.settings.title }}</h1>
+  {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+  <div class="accordions">
+    {%- for block in section.blocks -%}
+      <details class="accordion" {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question }}{% render 'icon', name: 'down', px: 18 %}</summary>
+        <div class="rte">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Questions fréquentes",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre de secours", "default": "Questions fréquentes" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Comment connaître ma taille ?" },
+        { "type": "richtext", "id": "answer", "label": "Réponse", "default": "<p>[Réponse à confirmer]</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Questions fréquentes", "blocks": [{ "type": "question" }] }]
+}
+{% endschema %}

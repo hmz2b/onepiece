@@ -1,0 +1,145 @@
+{
+  "general": {
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "favorites": "Favoris",
+    "account": "Compte",
+    "cart": "Panier",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pause": "Mettre en pause",
+    "play": "Reprendre le défilement",
+    "scroll": "Défiler",
+    "slide": "Afficher la diapositive {{ number }}",
+    "more": "Voir plus",
+    "less": "Voir moins",
+    "page_of": "Page {{ current }} sur {{ total }}",
+    "pagination": "Pagination",
+    "error": "La demande n’a pas abouti. Vérifiez votre connexion, puis réessayez.",
+    "cookies": "Gérer les cookies",
+    "back_shop": "Voir tous les ongles",
+    "photo_slot": "Emplacement photo : {{ subject }}"
+  },
+  "product": {
+    "add": "Ajouter",
+    "add_named": "Ajouter {{ product }} au panier",
+    "add_to_cart": "Ajouter au panier",
+    "sold_out": "Épuisé",
+    "unavailable": "Combinaison indisponible",
+    "from": "À partir de",
+    "regular_price": "Prix habituel",
+    "sale_price": "Prix en promotion",
+    "discount": "-{{ percent }} %",
+    "bestseller": "Best-seller",
+    "new": "Nouveau",
+    "shade": "Nº {{ number }}",
+    "shade_label": "Teinte numéro {{ number }}",
+    "rating": "Note : {{ value }} sur {{ max }}, {{ count }} avis",
+    "favorite": "Ajouter {{ product }} aux favoris",
+    "quantity": "Quantité",
+    "decrease": "Diminuer la quantité",
+    "increase": "Augmenter la quantité",
+    "find_size": "Trouver ma taille",
+    "taxes": "Taxes incluses.",
+    "gallery": "Photos du produit",
+    "full_details": "Voir la fiche complète",
+    "options": "Choisir les options de {{ product }}",
+    "example_title": "{{ name }} [exemple]",
+    "example_text": "[Description courte]",
+    "example_price": "[Prix] €"
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide",
+    "empty_text": "Choisissez une teinte et une longueur : le set apparaîtra ici.",
+    "subtotal": "Sous-total",
+    "checkout": "Passer la commande",
+    "view": "Voir le panier",
+    "update": "Mettre à jour",
+    "remove": "Retirer",
+    "remove_named": "Retirer {{ product }}",
+    "note": "Message avec la commande",
+    "shipping_note": "Frais de port calculés à l’étape suivante.",
+    "shipping_left": "Encore {{ amount }} pour la livraison offerte.",
+    "shipping_done": "La livraison est offerte.",
+    "added": "Ajouté au panier"
+  },
+  "collection": {
+    "filters": "Filtrer",
+    "filters_active": "Filtres actifs",
+    "clear": "Tout effacer",
+    "remove_filter": "Retirer le filtre {{ filter }}",
+    "sort": "Trier par",
+    "price_from": "Prix minimum",
+    "price_to": "Prix maximum",
+    "apply": "Appliquer",
+    "results": {
+      "one": "{{ count }} produit",
+      "other": "{{ count }} produits"
+    },
+    "empty": "Aucun set ne correspond à ces filtres",
+    "empty_text": "Retirez un filtre pour élargir la sélection."
+  },
+  "search": {
+    "title": "Recherche",
+    "label": "Rechercher une forme, une teinte, un numéro",
+    "submit": "Rechercher",
+    "none": "Aucun résultat pour « {{ terms }} »",
+    "none_text": "Essayez une forme (amande, ovale) ou une finition (mat, brillant).",
+    "for": "Résultats pour « {{ terms }} »",
+    "all": "Voir tous les résultats"
+  },
+  "favorites": {
+    "empty": "Aucun favori pour le moment",
+    "empty_text": "Touchez le cœur sur une fiche pour retrouver le set ici. La liste reste sur cet appareil."
+  },
+  "newsletter": {
+    "email": "Adresse e-mail",
+    "placeholder": "prenom@exemple.fr",
+    "submit": "S’inscrire",
+    "success": "Votre inscription est enregistrée.",
+    "privacy": "Politique de confidentialité"
+  },
+  "contact": {
+    "name": "Nom",
+    "email": "Adresse e-mail",
+    "message": "Message",
+    "submit": "Envoyer le message",
+    "success": "Message envoyé. Nous vous répondons par e-mail."
+  },
+  "size_guide": {
+    "thumb": "Pouce",
+    "index": "Index",
+    "middle": "Majeur",
+    "ring": "Annulaire",
+    "pinky": "Auriculaire",
+    "width": "Largeur en mm",
+    "compute": "Trouver ma taille",
+    "reset": "Effacer",
+    "table": "Largeur des capsules par taille, en millimètres",
+    "size": "Taille",
+    "result": "Votre taille : {{ size }}",
+    "decider": "C’est votre {{ finger }}, à {{ value }} mm, qui décide de la taille.",
+    "too_wide": "Votre ongle dépasse notre plus grande taille",
+    "too_wide_text": "{{ finger }}, {{ value }} mm : écrivez-nous avant de commander, nous vérifierons avec vous.",
+    "missing": "Entrez au moins une mesure, entre 4 et 30 mm."
+  },
+  "blog": {
+    "empty": "Aucun article publié pour le moment."
+  },
+  "password": {
+    "enter": "Entrer avec un mot de passe",
+    "label": "Mot de passe",
+    "submit": "Entrer"
+  },
+  "gift_card": {
+    "title": "Votre carte cadeau",
+    "balance": "Solde : {{ balance }}",
+    "expires": "Valable jusqu’au {{ date }}",
+    "expired": "Cette carte n’est plus valable",
+    "code": "Code à saisir au paiement",
+    "use": "Utiliser la carte"
+  }
+}

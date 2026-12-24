@@ -1,0 +1,42 @@
+{% doc %}
+  Filtres de la fonction native de Shopify (application Search & Discovery).
+  @param {object} results - Collection ou recherche
+{% enddoc %}
+{%- for filter in results.filters -%}
+  {%- assign filter_id = filter.param_name | handleize -%}
+  <details class="facet" id="filtre-{{ filter_id }}"{% if forloop.index <= 3 or filter.active_values.size > 0 %} open{% endif %}>
+    <summary>{{ filter.label }}{% render 'icon', name: 'down', px: 16 %}</summary>
+    <div class="facet__body">
+      {%- case filter.type -%}
+        {%- when 'price_range' -%}
+          <div class="facet__price">
+            <label class="field">
+              <span>{{ 'collection.price_from' | t }}</span>
+              <input type="number" id="{{ filter_id }}-min" name="{{ filter.min_value.param_name }}" min="0" step="1" inputmode="decimal" placeholder="0"{% if filter.min_value.value %} value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
+            </label>
+            <label class="field">
+              <span>{{ 'collection.price_to' | t }}</span>
+              <input type="number" id="{{ filter_id }}-max" name="{{ filter.max_value.param_name }}" min="0" step="1" inputmode="decimal" placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
+            </label>
+          </div>
+        {%- else -%}
+          <ul class="facet__list" role="list">
+            {%- for value in filter.values -%}
+              <li>
+                <label class="check{% if value.count == 0 and value.active == false %} is-off{% endif %}">
+                  <input type="checkbox" id="{{ filter_id }}-{{ forloop.index }}" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                  {%- if value.swatch.color -%}<span class="choice__swatch" style="background: {{ value.swatch.color }}"></span>{%- endif -%}
+                  <span>{{ value.label }}</span>
+                  <span class="muted tnum">{{ value.count }}</span>
+                </label>
+              </li>
+            {%- endfor -%}
+          </ul>
+      {%- endcase -%}
+    </div>
+  </details>
+{%- endfor -%}
+<noscript><button type="submit" class="btn btn--secondary btn--full">{{ 'collection.apply' | t }}</button></noscript>
+{%- if results.filters.size == 0 and request.design_mode -%}
+  <p class="slot-note slot-note--block">Aucun filtre actif. Ajoutez Forme, Longueur, Finition et Prix dans l'application Shopify Search & Discovery.</p>
+{%- endif -%}

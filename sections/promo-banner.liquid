@@ -1,0 +1,32 @@
+<section class="promo{% if section.settings.image != blank %} promo--image{% endif %}">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'promo__img' }}
+    <span class="promo__veil" style="opacity: {{ section.settings.veil | divided_by: 100.0 }}"></span>
+  {%- endif -%}
+  <div class="wrap promo__inner">
+    {%- if section.settings.dates != blank -%}<p class="promo__dates tnum">{{ section.settings.dates }}</p>{%- endif -%}
+    <h2 class="h1">{{ section.settings.title }}</h2>
+    <div class="promo__links">
+      {% render 'arrow-link', label: section.settings.label_1, url: section.settings.link_1 %}
+      {% render 'arrow-link', label: section.settings.label_2, url: section.settings.link_2 %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bannière promo",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo de fond", "info": "2400 x 1000 px. Sans photo, le fond est encre." },
+    { "type": "range", "id": "veil", "label": "Voile sur la photo", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "dates", "label": "Dates", "default": "Du [date] au [date]" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Offre de lancement : [remise à confirmer] sur le premier set" },
+    { "type": "text", "id": "label_1", "label": "Premier lien", "default": "Voir les sets concernés" },
+    { "type": "url", "id": "link_1", "label": "Adresse du premier lien" },
+    { "type": "text", "id": "label_2", "label": "Second lien", "default": "Lire les conditions" },
+    { "type": "url", "id": "link_2", "label": "Adresse du second lien" }
+  ],
+  "presets": [{ "name": "Bannière promo" }]
+}
+{% endschema %}

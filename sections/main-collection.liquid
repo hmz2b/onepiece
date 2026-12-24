@@ -1,0 +1,93 @@
+<div class="page-head wrap">
+  <h1 class="h1">{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="rte muted">{{ collection.description }}</div>{%- endif -%}
+</div>
+{%- paginate collection.products by section.settings.per_page -%}
+<facet-results data-section="{{ section.id }}" data-url="{{ collection.url }}">
+  <div class="listing wrap">
+    <aside class="facets" id="filtres-{{ section.id }}" popover aria-label="{{ 'collection.filters' | t }}">
+      <div class="drawer__head facets__head">
+        <p class="h4">{{ 'collection.filters' | t }}</p>
+        <button type="button" class="icon-btn" popovertarget="filtres-{{ section.id }}" popovertargetaction="hide" aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <form id="formulaire-{{ section.id }}" action="{{ collection.url }}" method="get" data-facets>
+        
+        <div data-facets-body>{% render 'facets', results: collection %}</div>
+      </form>
+    </aside>
+    <div class="listing__main" data-results>
+      <div class="toolbar">
+        <button type="button" class="btn btn--secondary toolbar__filter" popovertarget="filtres-{{ section.id }}">{% render 'icon', name: 'filter' %}{{ 'collection.filters' | t }}</button>
+        <p class="muted tnum" role="status">{{ 'collection.results' | t: count: collection.products_count }}</p>
+        <label class="sort">
+          <span class="muted">{{ 'collection.sort' | t }}</span>
+          <span class="select">
+            <select name="sort_by" id="tri-{{ section.id }}" form="formulaire-{{ section.id }}">
+              {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}"{% if option.value == current_sort %} selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+            {% render 'icon', name: 'down', px: 16 %}
+          </span>
+        </label>
+      </div>
+      {%- assign active = 0 -%}
+      {%- capture chips -%}
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value or filter.max_value.value -%}
+              {%- assign active = active | plus: 1 -%}
+              <li><a class="chip" href="{{ filter.url_to_remove }}">{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }}{% render 'icon', name: 'close', px: 14 %}</a></li>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}
+              {%- assign active = active | plus: 1 -%}
+              <li><a class="chip" href="{{ value.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t: filter: value.label }}">{{ value.label }}{% render 'icon', name: 'close', px: 14 %}</a></li>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if active > 0 -%}
+        <ul class="chips" role="list" aria-label="{{ 'collection.filters_active' | t }}">
+          {{ chips }}
+          <li><a class="text-btn" href="{{ collection.url }}">{{ 'collection.clear' | t }}</a></li>
+        </ul>
+      {%- endif -%}
+      {%- if collection.products.size > 0 -%}
+        <ul class="grid" role="list">
+          {%- for product in collection.products -%}
+            <li>
+              {%- if forloop.index <= 4 -%}
+                {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw', lazy: false %}
+              {%- else -%}
+                {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- elsif active > 0 -%}
+        <div class="empty">
+          <h2 class="h4">{{ 'collection.empty' | t }}</h2>
+          <p class="muted">{{ 'collection.empty_text' | t }}</p>
+        </div>
+      {%- else -%}
+        <ul class="grid" role="list">
+          {%- for i in (1..4) -%}<li>{% render 'product-card-example', index: i %}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</facet-results>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Grille de produits",
+  "settings": [
+    { "type": "paragraph", "content": "Les filtres (forme, longueur, finition, prix) se choisissent dans l’application gratuite Shopify Search & Discovery." },
+    { "type": "range", "id": "per_page", "label": "Produits par page", "min": 12, "max": 48, "step": 12, "default": 24 }
+  ]
+}
+{% endschema %}

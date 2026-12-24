@@ -1,0 +1,8 @@
+{% doc %}
+  @param {string} label - Nom de la forme
+{% enddoc %}
+{%- assign shape = label | handleize | replace: 'carre', 'carree' | replace: 'carreee', 'carree' | replace: 'cercueil', 'ballerine' -%}
+{%- assign known = 'amande,ovale,carree,ballerine,stiletto' | split: ',' -%}
+{%- if known contains shape -%}
+  <svg class="shape-icon" width="14" height="22" viewBox="0 0 40 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false">{% render 'nail', shape: shape %}</svg>
+{%- endif -%}

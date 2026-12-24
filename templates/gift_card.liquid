@@ -1,0 +1,30 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ 'gift_card.title' | t }} – {{ shop.name }}</title>
+    {% render 'head-assets' %}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="section wrap wrap--text">
+      <p class="brand">{{ settings.brand_name | default: shop.name }}</p>
+      <h1 class="h1">{{ 'gift_card.title' | t }}</h1>
+      {%- if gift_card.expired or gift_card.enabled == false -%}
+        <p>{{ 'gift_card.expired' | t }}</p>
+      {%- else -%}
+        {%- assign balance = gift_card.balance | money -%}
+        <p class="h3 tnum">{{ 'gift_card.balance' | t: balance: balance }}</p>
+        {%- if gift_card.expires_on -%}
+          {%- assign expiry = gift_card.expires_on | date: '%d/%m/%Y' -%}
+          <p class="muted">{{ 'gift_card.expires' | t: date: expiry }}</p>
+        {%- endif -%}
+        <p>{{ 'gift_card.code' | t }}</p>
+        <p class="h3 tnum">{{ gift_card.code | format_code }}</p>
+        <p><a class="btn btn--primary" href="{{ shop.url }}">{{ 'gift_card.use' | t }}</a></p>
+      {%- endif -%}
+    </main>
+  </body>
+</html>

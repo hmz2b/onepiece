@@ -1,0 +1,27 @@
+<section class="section wrap wrap--text">
+  <h1 class="h1">{{ page.title | default: section.settings.title }}</h1>
+  <div class="rte">{{ section.settings.text }}</div>
+  {%- form 'contact', class: 'contact' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="form-ok" role="status">{{ 'contact.success' | t }}</p>
+    {%- else -%}
+      {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label class="field"><span>{{ 'contact.name' | t }}</span><input type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+      <label class="field"><span>{{ 'contact.email' | t }}</span><input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+      <label class="field"><span>{{ 'contact.message' | t }}</span><textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea></label>
+      <button type="submit" class="btn btn--primary">{{ 'contact.submit' | t }}</button>
+    {%- endif -%}
+  {%- endform -%}
+</section>
+
+{% schema %}
+{
+  "name": "Formulaire de contact",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre de secours", "default": "Nous écrire" },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Pour une commande, ajoutez son numéro. Réponse sous [délai à confirmer].</p>" }
+  ],
+  "presets": [{ "name": "Formulaire de contact" }]
+}
+{% endschema %}

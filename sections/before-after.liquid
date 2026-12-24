@@ -1,0 +1,32 @@
+{%- if section.settings.before != blank and section.settings.after != blank -%}
+  <section class="section wrap">
+    <div class="section__head"><h2 class="h2">{{ section.settings.title }}</h2></div>
+    <div class="duo">
+      <figure>
+        {{ section.settings.before | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '350, 550, 750, 1100, 1400', sizes: '50vw' }}
+        <figcaption>{{ section.settings.before_label }}</figcaption>
+      </figure>
+      <figure>
+        {{ section.settings.after | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '350, 550, 750, 1100, 1400', sizes: '50vw' }}
+        <figcaption>{{ section.settings.after_label }}</figcaption>
+      </figure>
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <div class="wrap"><p class="slot-note slot-note--block">Avant / après : section invisible en boutique tant que les deux photos ne sont pas ajoutées. Même main, même lumière.</p></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Avant / après",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "La même main, avant et après la pose" },
+    { "type": "image_picker", "id": "before", "label": "Photo avant", "info": "1400 x 1750 px." },
+    { "type": "text", "id": "before_label", "label": "Légende avant", "default": "Avant" },
+    { "type": "image_picker", "id": "after", "label": "Photo après", "info": "1400 x 1750 px." },
+    { "type": "text", "id": "after_label", "label": "Légende après", "default": "Après" }
+  ],
+  "presets": [{ "name": "Avant / après" }]
+}
+{% endschema %}

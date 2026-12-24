@@ -1,0 +1,20 @@
+{% doc %}
+  Visuel d'attente : un set de cinq capsules à plat, dans la teinte donnée.
+  @param {string} [color] - Couleur des capsules
+  @param {string} [shape] - Forme des capsules
+{% enddoc %}
+{%- assign fill = color | default: '#c9a58c' -%}
+<svg class="nail-set" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g transform="translate(0 -84) scale(1 1.4)">
+  <g fill="{{ fill }}">
+    <g transform="translate(28 214) scale(1.300)">{% render 'nail', shape: shape %}</g>
+    <g transform="translate(89 180) scale(1.600)">{% render 'nail', shape: shape %}</g>
+    <g transform="translate(161 162) scale(1.750)">{% render 'nail', shape: shape %}</g>
+    <g transform="translate(239 180) scale(1.600)">{% render 'nail', shape: shape %}</g>
+    <g transform="translate(311 178) scale(1.700 1.600)">{% render 'nail', shape: shape %}</g>
+  </g>
+  <g stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+    <path d="M42 254v26M106 232v32M179 220v36M256 232v32M329 230v32"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+{%- liquid
+  assign count = 0
+  for block in section.blocks
+    if block.settings.logo != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+{%- if count > 0 -%}
+  <press-marquee class="marquee" role="region" aria-label="{{ section.settings.title | escape }}">
+    <div class="marquee__view">
+      {%- for copy in (1..2) -%}
+        <ul class="marquee__row" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            {%- if block.settings.logo != blank -%}
+              <li>
+                {%- assign alt = block.settings.logo.alt | default: block.settings.name -%}
+                {{ block.settings.logo | image_url: height: 80 | image_tag: loading: 'lazy', alt: alt }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+    <button type="button" class="icon-btn marquee__pause" data-pause aria-label="{{ 'general.pause' | t }}" data-label-pause="{{ 'general.pause' | t }}" data-label-play="{{ 'general.play' | t }}">
+      {% render 'icon', name: 'pause', px: 16 %}{% render 'icon', name: 'play', px: 16 %}
+    </button>
+  </press-marquee>
+{%- elsif request.design_mode -%}
+  <div class="wrap"><p class="slot-note slot-note--block">Bandeau presse : invisible en boutique tant qu'aucun logo n'est ajouté. N'ajoutez que des médias qui ont réellement parlé de la marque.</p></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Logos presse",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre lu par les lecteurs d’écran", "default": "Ils ont parlé de nous" }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "PNG ou SVG sur fond transparent, une seule couleur." },
+        { "type": "text", "id": "name", "label": "Nom du média" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Logos presse" }]
+}
+{% endschema %}

@@ -1,0 +1,114 @@
+{%- assign fingers = 'thumb,index,middle,ring,pinky' | split: ',' -%}
+{%- assign scales = '1.25,1,1.05,1,0.8' | split: ',' -%}
+<section class="section wrap guide">
+  <div class="guide__intro">
+    <h1 class="h1">{{ section.settings.title }}</h1>
+    <div class="rte">{{ section.settings.text }}</div>
+  </div>
+
+  <size-calculator class="guide__tool">
+    <form novalidate>
+      <div class="guide__fields">
+        {%- for finger in fingers -%}
+          {%- assign key = 'size_guide.' | append: finger -%}
+          <div class="guide__finger" data-finger="{{ finger }}" data-name="{{ key | t }}">
+            <svg viewBox="0 0 60 70" aria-hidden="true" focusable="false">
+              <g data-nail style="--w: {{ scales[forloop.index0] }}"><g transform="translate(-20 0)">{% render 'nail', shape: 'ovale' %}</g></g>
+            </svg>
+            <label for="{{ finger }}-{{ section.id }}">{{ key | t }}</label>
+            <span class="unit"><input id="{{ finger }}-{{ section.id }}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="unite-{{ section.id }}"><span aria-hidden="true">mm</span></span>
+          </div>
+        {%- endfor -%}
+      </div>
+      <p class="visually-hidden" id="unite-{{ section.id }}">{{ 'size_guide.width' | t }}</p>
+      <div class="guide__actions">
+        <button type="submit" class="btn btn--primary">{{ 'size_guide.compute' | t }}</button>
+        <button type="reset" class="btn btn--secondary">{{ 'size_guide.reset' | t }}</button>
+      </div>
+    </form>
+    <div class="guide__result" role="status" data-result
+      data-t-result="{{ 'size_guide.result' | t: size: '%size%' | escape }}"
+      data-t-decider="{{ 'size_guide.decider' | t: finger: '%finger%', value: '%value%' | escape }}"
+      data-t-wide="{{ 'size_guide.too_wide' | t | escape }}"
+      data-t-wide-text="{{ 'size_guide.too_wide_text' | t: finger: '%finger%', value: '%value%' | escape }}"
+      data-t-missing="{{ 'size_guide.missing' | t | escape }}"></div>
+    <div class="guide__scroll" tabindex="0" role="region" aria-label="{{ 'size_guide.table' | t }}">
+      <table class="guide__table tnum">
+        <caption>{{ 'size_guide.table' | t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'size_guide.size' | t }}</th>
+            {%- for finger in fingers -%}
+              {%- assign key = 'size_guide.' | append: finger -%}
+              <th scope="col">{{ key | t }}</th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'taille' -%}
+              <tr data-size="{{ block.settings.name | escape }}" {{ block.shopify_attributes }}>
+                <th scope="row">{{ block.settings.name }}</th>
+                {%- for finger in fingers -%}
+                  <td data-width="{{ block.settings[finger] }}">{{ block.settings[finger] | append: '' | replace: '.', ',' | remove: ',0' }}</td>
+                {%- endfor -%}
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if section.settings.warning != blank -%}<p class="small muted">{{ section.settings.warning }}</p>{%- endif -%}
+  </size-calculator>
+
+  <ol class="guide__steps">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'etape' -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '350, 550, 900', sizes: '(min-width: 750px) 33vw, 100vw' }}
+          {%- endif -%}
+          <h2 class="h4">{{ block.settings.title }}</h2>
+          <p class="muted">{{ block.settings.text }}</p>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ol>
+  {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Guide des tailles",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Mesurez un ongle, trouvez votre taille" },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Une seule mesure suffit pour commencer. Avec les cinq doigts, le résultat est plus sûr : la taille retenue couvre chacun de vos ongles.</p>" },
+    { "type": "text", "id": "warning", "label": "Mention sous le tableau", "default": "[Largeurs à confirmer avec vos capsules avant la mise en ligne.]", "info": "À vider une fois les largeurs vérifiées." }
+  ],
+  "blocks": [
+    {
+      "type": "taille",
+      "name": "Taille",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nom de la taille", "default": "M", "info": "Classer de la plus petite à la plus grande." },
+        { "type": "range", "id": "thumb", "label": "Pouce", "min": 6, "max": 24, "step": 0.5, "unit": "mm", "default": 16 },
+        { "type": "range", "id": "index", "label": "Index", "min": 6, "max": 24, "step": 0.5, "unit": "mm", "default": 12 },
+        { "type": "range", "id": "middle", "label": "Majeur", "min": 6, "max": 24, "step": 0.5, "unit": "mm", "default": 13 },
+        { "type": "range", "id": "ring", "label": "Annulaire", "min": 6, "max": 24, "step": 0.5, "unit": "mm", "default": 12 },
+        { "type": "range", "id": "pinky", "label": "Auriculaire", "min": 6, "max": 24, "step": 0.5, "unit": "mm", "default": 10 }
+      ]
+    },
+    {
+      "type": "etape",
+      "name": "Étape de mesure",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Posez un ruban adhésif" },
+        { "type": "textarea", "id": "text", "label": "Texte", "default": "Collez-le en travers de l’ongle, à l’endroit le plus large." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Guide des tailles", "blocks": [{ "type": "taille" }, { "type": "etape" }] }]
+}
+{% endschema %}

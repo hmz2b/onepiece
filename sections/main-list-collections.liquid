@@ -1,0 +1,30 @@
+<section class="section wrap">
+  <h1 class="h1">{{ section.settings.title }}</h1>
+  {%- paginate collections by 24 -%}
+    <ul class="cats cats--page" role="list">
+      {%- for collection in collections -%}
+        <li>
+          <a class="cat" href="{{ collection.url }}">
+            <span class="cat__media">
+              {%- if collection.featured_image -%}
+                {{ collection.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '200, 350, 500, 700, 1000', sizes: '(min-width: 990px) 25vw, 50vw' }}
+              {%- else -%}
+                <svg class="cat__nail" viewBox="0 0 40 64" fill="#c08a78" aria-hidden="true" focusable="false">{% render 'nail' %}</svg>
+              {%- endif -%}
+            </span>
+            <span class="cat__title">{{ collection.title }}</span>
+            <span class="cat__text">{{ 'collection.results' | t: count: collection.products_count }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Liste des collections",
+  "settings": [{ "type": "text", "id": "title", "label": "Titre", "default": "Toutes les collections" }]
+}
+{% endschema %}

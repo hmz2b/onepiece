@@ -1,0 +1,34 @@
+{% doc %}
+  Prix. Le prix barré et le pourcentage n'apparaissent que si une vraie promotion existe.
+  @param {product} product
+  @param {variant} [variant] - Variante choisie, sinon le prix du produit
+{% enddoc %}
+{%- liquid
+  assign target = variant | default: product
+  assign price = target.price
+  assign compare = target.compare_at_price
+  if variant == blank
+    assign price = product.price_min
+    assign compare = product.compare_at_price_min
+    if product.price_varies and product.compare_at_price_varies
+      assign compare = 0
+    endif
+  endif
+-%}
+<div class="price">
+  {%- if compare > price -%}
+    {%- assign percent = compare | minus: price | times: 100.0 | divided_by: compare | round -%}
+    <span class="visually-hidden">{{ 'product.sale_price' | t }}</span>
+    <span class="price__now">{% if variant == blank and product.price_varies %}{{ 'product.from' | t }} {% endif %}{{ price | money }}</span>
+    <span class="visually-hidden">{{ 'product.regular_price' | t }}</span>
+    <s>{{ compare | money }}</s>
+    <span class="price__cut">{{ 'product.discount' | t: percent: percent }}</span>
+  {%- else -%}
+    <span class="price__now">{% if variant == blank and product.price_varies %}{{ 'product.from' | t }} {% endif %}{{ price | money }}</span>
+  {%- endif -%}
+</div>
+{%- if variant != blank and variant.unit_price_measurement -%}
+  <p class="small muted">
+    {{- variant.unit_price | money }} / {% if variant.unit_price_measurement.reference_value != 1 %}{{ variant.unit_price_measurement.reference_value }}{% endif %}{{ variant.unit_price_measurement.reference_unit -}}
+  </p>
+{%- endif -%}

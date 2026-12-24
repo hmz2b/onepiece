@@ -1,0 +1,18 @@
+<dialog class="drawer drawer--right" id="panier" aria-labelledby="panier-titre">
+  <div class="drawer__head">
+    <h2 class="h4" id="panier-titre">{{ 'cart.title' | t }}</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <div class="drawer__body" data-cart-body data-count="{{ cart.item_count }}">
+    {% render 'cart-contents', context: 'drawer' %}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Tiroir du panier",
+  "settings": [
+    { "type": "paragraph", "content": "Le seuil de livraison offerte et le message de commande se règlent dans Paramètres du thème > Panier." }
+  ]
+}
+{% endschema %}

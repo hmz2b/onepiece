@@ -1,0 +1,26 @@
+{% doc %}
+  Icônes au trait, dessinées pour le thème.
+  @param {string} name - Nom de l'icône
+  @param {number} [px] - Taille en pixels (20 par défaut)
+{% enddoc %}
+{%- assign side = px | default: 20 -%}
+<svg class="icon icon--{{ name }}" width="{{ side }}" height="{{ side }}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'menu' -%}<path d="M3 6h14M3 10h14M3 14h9"/>
+    {%- when 'close' -%}<path d="M5 5l10 10M15 5L5 15"/>
+    {%- when 'search' -%}<circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/>
+    {%- when 'heart' -%}<path d="M10 16.5S3 12.6 3 7.9C3 5.6 4.7 4 6.7 4c1.4 0 2.6.8 3.3 2 .7-1.2 1.9-2 3.3-2C15.300 4 17 5.600 17 7.900c0 4.700-7 8.600-7 8.600z"/>
+    {%- when 'user' -%}<circle cx="10" cy="7" r="3.2"/><path d="M4 16.500c.7-2.800 3.100-4.300 6-4.300s5.300 1.500 6 4.300"/>
+    {%- when 'bag' -%}<path d="M4 7h12l.8 9.500H3.200L4 7z"/><path d="M7.200 9V6a2.800 2.800 0 015.600 0v3"/>
+    {%- when 'arrow' -%}<path d="M4 10h12M11.500 5.500L16 10l-4.500 4.500"/>
+    {%- when 'left' -%}<path d="M12 5l-5 5 5 5"/>
+    {%- when 'right' -%}<path d="M8 5l5 5-5 5"/>
+    {%- when 'down' -%}<path d="M5 8l5 5 5-5"/>
+    {%- when 'plus' -%}<path d="M10 4.500v11M4.500 10h11"/>
+    {%- when 'minus' -%}<path d="M4.500 10h11"/>
+    {%- when 'pause' -%}<path d="M7.500 5.500v9M12.500 5.500v9"/>
+    {%- when 'play' -%}<path d="M7 5l7.500 5L7 15V5z"/>
+    {%- when 'filter' -%}<path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/>
+    {%- when 'star' -%}<path fill="currentColor" stroke="none" d="M10 2.500l2.300 4.800 5.200.7-3.800 3.600.9 5.200L10 14.300l-4.600 2.500.9-5.200L2.500 8l5.200-.7L10 2.500z"/>
+  {%- endcase -%}
+</svg>

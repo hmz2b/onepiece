@@ -1,0 +1,62 @@
+{%- liquid
+  assign count = 0
+  for block in section.blocks
+    if block.settings.image != blank or block.settings.video != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+{%- if count > 0 -%}
+  <section class="section wrap">
+    <div class="section__head">
+      <div>
+        <h2 class="h2">{{ section.settings.title }}</h2>
+        {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+    </div>
+    <ul class="proof" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.image != blank or block.settings.video != blank -%}
+          <li {{ block.shopify_attributes }}>
+            <figure>
+              <div class="proof__media">
+                {%- if block.settings.video != blank -%}
+                  {{ block.settings.video | video_tag: controls: true, muted: true, playsinline: true, preload: 'none' }}
+                {%- else -%}
+                  {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '200, 350, 500, 700, 900', sizes: '(min-width: 990px) 25vw, 60vw' }}
+                {%- endif -%}
+              </div>
+              {%- if block.settings.caption != blank -%}<figcaption class="small muted">{{ block.settings.caption }}</figcaption>{%- endif -%}
+            </figure>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- elsif request.design_mode -%}
+  <div class="wrap"><p class="slot-note slot-note--block">Photos de clientes : section invisible en boutique tant qu'aucune photo ou vidéo n'est ajoutée. N'utilisez que des contenus dont vous avez l'autorisation.</p></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Photos de clientes",
+  "max_blocks": 4,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Posés par nos clientes" },
+    { "type": "text", "id": "text", "label": "Sous-titre", "default": "Photos envoyées et publiées avec leur accord." }
+  ],
+  "blocks": [
+    {
+      "type": "vignette",
+      "name": "Vignette",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "900 x 1125 px. Des mains plutôt qu’un visage." },
+        { "type": "video", "id": "video", "label": "Vidéo", "info": "Prioritaire sur la photo." },
+        { "type": "text", "id": "caption", "label": "Légende", "info": "Prénom et teinte portée, par exemple." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Photos de clientes", "blocks": [{ "type": "vignette" }, { "type": "vignette" }, { "type": "vignette" }, { "type": "vignette" }] }]
+}
+{% endschema %}

@@ -1,0 +1,113 @@
+<header class="header">
+  <div class="header__left">
+    <button type="button" class="icon-btn" data-open-dialog="menu" aria-haspopup="dialog" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+  </div>
+  <a class="brand" href="{{ routes.root_url }}">
+    {%- if settings.logo != blank -%}
+      {%- assign logo_double = settings.logo_width | times: 2 -%}
+      {%- assign logo_alt = settings.logo.alt | default: settings.brand_name -%}
+      {%- assign logo_style = '--logo: ' | append: settings.logo_width | append: 'px' -%}
+      {{ settings.logo | image_url: width: logo_double | image_tag: loading: 'eager', alt: logo_alt, class: 'brand__logo', style: logo_style }}
+    {%- else -%}
+      {{ settings.brand_name | default: shop.name }}
+    {%- endif -%}
+  </a>
+  <div class="header__right">
+    <a class="icon-btn" href="{{ routes.search_url }}" data-open-dialog="recherche" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    <button type="button" class="icon-btn" data-open-dialog="favoris" aria-haspopup="dialog">
+      {% render 'icon', name: 'heart' %}
+      <span class="visually-hidden">{{ 'general.favorites' | t }}</span>
+      <span class="count tnum" data-fav-count hidden>0</span>
+    </button>
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="icon-btn header__account" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user' %}</a>
+    {%- endif -%}
+    <a class="icon-btn" href="{{ routes.cart_url }}"{% if template.name != 'cart' %} data-open-dialog="panier"{% endif %}>
+      {% render 'icon', name: 'bag' %}
+      <span class="visually-hidden">{{ 'general.cart' | t }}</span>
+      <span class="count tnum" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="{{ 'general.menu' | t }}">
+  <div class="menu__head">
+    <button type="button" class="icon-btn" data-close-dialog aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    <span class="brand" aria-hidden="true">{{ settings.brand_name | default: shop.name }}</span>
+  </div>
+  <div class="menu__body">
+    <nav class="menu__cols" aria-label="{{ 'general.menu' | t }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'colonne' -%}
+          <div class="menu__col" {{ block.shopify_attributes }}>
+            <h2 class="menu__title">{{ block.settings.title }}</h2>
+            {% render 'link-list', menu: block.settings.menu, lines: block.settings.lines, icons: true %}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <div class="menu__tiles">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'tuile' -%}
+          <a class="tile" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+            <span class="tile__media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '200, 350, 500, 700', sizes: '(min-width: 990px) 220px, 50vw' }}
+              {%- else -%}
+                {% render 'nail-set', color: block.settings.color, shape: block.settings.shape %}
+              {%- endif -%}
+            </span>
+            <span class="tile__title">{{ block.settings.title }}{% render 'icon', name: 'arrow', px: 16 %}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <nav class="menu__extra" aria-label="Liens principaux">
+    {%- if section.settings.menu.links.size > 0 -%}
+      {% render 'link-list', menu: section.settings.menu %}
+    {%- endif -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="menu__account" href="{{ routes.account_url }}">{% render 'icon', name: 'user' %}{{ 'general.account' | t }}</a>
+    {%- endif -%}
+  </nav>
+</dialog>
+
+{% schema %}
+{
+  "name": "En-tête",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "paragraph", "content": "Le nom et le logo se règlent dans Paramètres du thème > Marque et logo." },
+    { "type": "link_list", "id": "menu", "label": "Menu sous les colonnes", "default": "main-menu" }
+  ],
+  "blocks": [
+    {
+      "type": "colonne",
+      "name": "Colonne de liens",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Par forme" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Prioritaire sur les lignes ci-dessous." },
+        { "type": "textarea", "id": "lines", "label": "Liens provisoires", "info": "Un lien par ligne : Libellé | /collections/amande. Sans adresse, le lien lance une recherche sur le mot." }
+      ]
+    },
+    {
+      "type": "tuile",
+      "name": "Tuile promo",
+      "limit": 2,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Voir les nouveautés" },
+        { "type": "url", "id": "link", "label": "Lien" },
+        { "type": "header", "content": "Visuel d’attente" },
+        { "type": "color", "id": "color", "label": "Teinte", "default": "#8f4a3a" },
+        { "type": "select", "id": "shape", "label": "Forme", "default": "amande", "options": [
+          { "value": "amande", "label": "Amande" }, { "value": "ovale", "label": "Ovale" }, { "value": "carree", "label": "Carrée" }, { "value": "ballerine", "label": "Ballerine" }, { "value": "stiletto", "label": "Stiletto" }
+        ] }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Pose Chérie",
+    "theme_version": "1.0.0",
+    "theme_author": "Pose Chérie",
+    "theme_documentation_url": "https://github.com/hmz2b/onepiece",
+    "theme_support_url": "https://github.com/hmz2b/onepiece"
+  },
+  {
+    "name": "Marque et logo",
+    "settings": [
+      { "type": "text", "id": "brand_name", "label": "Nom de la marque", "default": "Pose Chérie", "info": "Affiché au centre de l’en-tête quand aucun logo n’est choisi." },
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "range", "id": "logo_width", "label": "Largeur du logo", "min": 60, "max": 240, "step": 4, "unit": "px", "default": 140 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Image carrée, 32 px au minimum." }
+    ]
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      { "type": "color", "id": "color_paper", "label": "Papier (fond)", "default": "#f7f4ee" },
+      { "type": "color", "id": "color_ink", "label": "Encre (texte)", "default": "#1f1b16" },
+      { "type": "color", "id": "color_tint", "label": "Teinte (fonds secondaires)", "default": "#efe9df" },
+      { "type": "color", "id": "color_muted", "label": "Texte secondaire", "default": "#5e554a" },
+      { "type": "color", "id": "color_accent", "label": "Accent du bouton principal", "default": "#9e1b32", "info": "Utilisé uniquement sur le bouton principal de chaque écran." }
+    ]
+  },
+  {
+    "name": "Produits",
+    "settings": [
+      { "type": "checkbox", "id": "show_shade", "label": "Afficher le numéro de teinte", "default": true, "info": "Lu dans le métachamp custom.numero_teinte, sinon dans une étiquette comme teinte-07." },
+      { "type": "text", "id": "tag_bestseller", "label": "Étiquette du badge Best-seller", "default": "best-seller" },
+      { "type": "text", "id": "tag_new", "label": "Étiquette du badge Nouveau", "default": "nouveau" },
+      { "type": "url", "id": "size_guide_url", "label": "Lien du guide des tailles", "info": "Ajoute un lien « Trouver ma taille » à côté de l’option Taille." }
+    ]
+  },
+  {
+    "name": "Panier",
+    "settings": [
+      { "type": "number", "id": "free_shipping", "label": "Seuil de livraison offerte", "info": "Dans la devise de la boutique. Laisser vide pour masquer l’indication dans le panier." },
+      { "type": "checkbox", "id": "cart_note", "label": "Permettre un message avec la commande", "default": false }
+    ]
+  },
+  {
+    "name": "Contact et réseaux",
+    "settings": [
+      { "type": "text", "id": "support_email", "label": "E-mail du support", "default": "[e-mail à confirmer]" },
+      { "type": "url", "id": "instagram", "label": "Instagram" },
+      { "type": "url", "id": "tiktok", "label": "TikTok" },
+      { "type": "url", "id": "pinterest", "label": "Pinterest" },
+      { "type": "url", "id": "youtube", "label": "YouTube" },
+      { "type": "url", "id": "facebook", "label": "Facebook" }
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+{%- assign query = search.terms | url_encode -%}
+{%- assign search_clear = routes.search_url | append: '?type=product&q=' | append: query -%}
+<div class="page-head wrap">
+  <h1 class="h1">{% if search.performed %}{{ 'search.for' | t: terms: search.terms }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-inline">
+    <label class="visually-hidden" for="recherche-page">{{ 'search.label' | t }}</label>
+    <input id="recherche-page" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.label' | t }}">
+    <input type="hidden" name="type" value="product">
+    <button type="submit" class="btn btn--secondary">{{ 'search.submit' | t }}</button>
+  </form>
+</div>
+{%- if search.performed -%}
+{%- paginate search.results by 24 -%}
+<facet-results data-section="{{ section.id }}" data-url="{{ routes.search_url }}">
+  <div class="listing wrap">
+    <aside class="facets" id="filtres-{{ section.id }}" popover aria-label="{{ 'collection.filters' | t }}">
+      <div class="drawer__head facets__head">
+        <p class="h4">{{ 'collection.filters' | t }}</p>
+        <button type="button" class="icon-btn" popovertarget="filtres-{{ section.id }}" popovertargetaction="hide" aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <form id="formulaire-{{ section.id }}" action="{{ routes.search_url }}" method="get" data-facets>
+        <input type="hidden" name="q" value="{{ search.terms | escape }}">
+        <input type="hidden" name="type" value="product">
+        <div data-facets-body>{% render 'facets', results: search %}</div>
+      </form>
+    </aside>
+    <div class="listing__main" data-results>
+      <div class="toolbar">
+        <button type="button" class="btn btn--secondary toolbar__filter" popovertarget="filtres-{{ section.id }}">{% render 'icon', name: 'filter' %}{{ 'collection.filters' | t }}</button>
+        <p class="muted tnum" role="status">{{ 'collection.results' | t: count: search.results_count }}</p>
+        <label class="sort">
+          <span class="muted">{{ 'collection.sort' | t }}</span>
+          <span class="select">
+            <select name="sort_by" id="tri-{{ section.id }}" form="formulaire-{{ section.id }}">
+              {%- assign current_sort = search.sort_by | default: search.default_sort_by -%}
+              {%- for option in search.sort_options -%}
+                <option value="{{ option.value }}"{% if option.value == current_sort %} selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+            {% render 'icon', name: 'down', px: 16 %}
+          </span>
+        </label>
+      </div>
+      {%- assign active = 0 -%}
+      {%- capture chips -%}
+        {%- for filter in search.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value or filter.max_value.value -%}
+              {%- assign active = active | plus: 1 -%}
+              <li><a class="chip" href="{{ filter.url_to_remove }}">{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }}{% render 'icon', name: 'close', px: 14 %}</a></li>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}
+              {%- assign active = active | plus: 1 -%}
+              <li><a class="chip" href="{{ value.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t: filter: value.label }}">{{ value.label }}{% render 'icon', name: 'close', px: 14 %}</a></li>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if active > 0 -%}
+        <ul class="chips" role="list" aria-label="{{ 'collection.filters_active' | t }}">
+          {{ chips }}
+          <li><a class="text-btn" href="{{ search_clear }}">{{ 'collection.clear' | t }}</a></li>
+        </ul>
+      {%- endif -%}
+      {%- if search.results.size > 0 -%}
+        <ul class="grid" role="list">
+          {%- for product in search.results -%}
+            <li>
+              {%- if forloop.index <= 4 -%}
+                {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw', lazy: false %}
+              {%- else -%}
+                {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- elsif active > 0 -%}
+        <div class="empty">
+          <h2 class="h4">{{ 'collection.empty' | t }}</h2>
+          <p class="muted">{{ 'collection.empty_text' | t }}</p>
+        </div>
+      {%- else -%}
+        <div class="empty">
+          <h2 class="h4">{{ 'search.none' | t: terms: search.terms }}</h2>
+          <p class="muted">{{ 'search.none_text' | t }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</facet-results>
+{%- endpaginate -%}
+{%- endif -%}
+
+{% schema %}
+{ "name": "Résultats de recherche", "settings": [] }
+{% endschema %}

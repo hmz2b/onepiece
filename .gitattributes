@@ -1,0 +1,5 @@
+# GitHub génère le ZIP avec « git archive » : ces fichiers en sont exclus,
+# pour que l'archive ne contienne que le thème.
+ezgif-frame-*.jpg export-ignore
+.gitattributes export-ignore
+.theme-check.yml export-ignore

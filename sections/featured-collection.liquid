@@ -1,0 +1,42 @@
+{%- assign collection = section.settings.collection -%}
+<section class="section" aria-labelledby="titre-{{ section.id }}">
+  <div class="wrap section__head">
+    <div>
+      <h2 class="h2" id="titre-{{ section.id }}">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="muted">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+    {% render 'arrow-link', label: section.settings.link_label, url: collection.url %}
+  </div>
+  <card-row class="row">
+    <ul class="row__track" role="list" data-track>
+      {%- if collection.products_count > 0 -%}
+        {%- for product in collection.products limit: section.settings.limit -%}
+          <li>{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <li>{% render 'product-card-example', index: i %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    <div class="row__nav wrap" data-nav>
+      <button type="button" class="icon-btn icon-btn--line" data-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'left' %}</button>
+      <button type="button" class="icon-btn icon-btn--line" data-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'right' %}</button>
+    </div>
+  </card-row>
+</section>
+
+{% schema %}
+{
+  "name": "Produits en rangée",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Pour de vraies meilleures ventes, choisissez une collection automatique triée par « Meilleures ventes »." },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Meilleures ventes" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre", "default": "Choisissez une teinte et une longueur, le set part dans votre panier." },
+    { "type": "text", "id": "link_label", "label": "Lien", "default": "Tout voir" },
+    { "type": "range", "id": "limit", "label": "Nombre de produits", "min": 4, "max": 12, "step": 4, "default": 4 }
+  ],
+  "presets": [{ "name": "Produits en rangée" }]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+<dialog class="drawer drawer--right" id="favoris" aria-labelledby="favoris-titre">
+  <div class="drawer__head">
+    <h2 class="h4" id="favoris-titre">{{ 'general.favorites' | t }}</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <div class="drawer__body">
+    <div class="fav-list" data-fav-list></div>
+    <div class="empty" data-fav-empty>
+      <p class="h4">{{ 'favorites.empty' | t }}</p>
+      <p class="muted">{{ 'favorites.empty_text' | t }}</p>
+      <a class="btn btn--secondary" href="{{ routes.all_products_collection_url }}">{{ 'general.back_shop' | t }}</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="drawer drawer--right" id="ajout-rapide" aria-label="{{ 'product.add_to_cart' | t }}">
+  <div class="drawer__head">
+    <p class="h4">{{ 'product.add_to_cart' | t }}</p>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <div class="drawer__body" data-quick-add-body></div>
+</dialog>
+
+<dialog class="search-panel" id="recherche" aria-label="{{ 'general.search' | t }}">
+  <form action="{{ routes.search_url }}" method="get" role="search" class="wrap search-panel__form" id="recherche-form" data-predictive>
+    {% render 'icon', name: 'search' %}
+    <label class="visually-hidden" for="recherche-champ">{{ 'search.label' | t }}</label>
+    <input id="recherche-champ" type="search" name="q" placeholder="{{ 'search.label' | t }}" autocomplete="off" autofocus>
+    <input type="hidden" name="type" value="product">
+    <button type="button" class="icon-btn" data-close-dialog aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </form>
+  <div class="wrap" data-predictive-results aria-live="polite"></div>
+</dialog>

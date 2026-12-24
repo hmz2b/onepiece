@@ -1,0 +1,75 @@
+{% doc %}
+  Prix, options et ajout au panier. Partagé par la fiche et l'ajout rapide.
+  @param {product} product
+  @param {string} section_id
+  @param {boolean} [dynamic_checkout]
+{% enddoc %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign exists = true
+  for option in product.options_with_values
+    assign option_position = forloop.index0
+    for value in option.values
+      if value.selected and value.name != variant.options[option_position]
+        assign exists = false
+      endif
+    endfor
+  endfor
+  assign featured_media_id = variant.featured_media.id
+-%}
+<div class="buy" data-swap data-variant="{% if exists %}{{ variant.id }}{% endif %}" data-media="{{ featured_media_id }}">
+  {% render 'price', product: product, variant: variant %}
+  {%- if cart.taxes_included -%}<p class="small muted">{{ 'product.taxes' | t }}</p>{%- endif -%}
+
+  {%- unless product.has_only_default_variant -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign option_index = forloop.index -%}
+      {%- assign option_handle = option.name | handleize -%}
+      <fieldset class="option">
+        <legend>{{ option.name }} : <span class="muted">{{ option.selected_value }}</span></legend>
+        {%- if option_handle contains 'taille' and settings.size_guide_url != blank -%}
+          <a class="text-btn small option__help" href="{{ settings.size_guide_url }}">{{ 'product.find_size' | t }}</a>
+        {%- endif -%}
+        <div class="option__values">
+          {%- for value in option.values -%}
+            {%- assign input_id = section_id | append: '-' | append: option_index | append: '-' | append: forloop.index -%}
+            <input class="visually-hidden" type="radio" id="{{ input_id }}" name="{{ section_id }}-{{ option_index }}" value="{{ value | escape }}" data-option-value="{{ value.id }}"{% if value.selected %} checked{% endif %}>
+            <label for="{{ input_id }}" class="choice{% unless value.available %} choice--out{% endunless %}">
+              {%- if value.swatch.image -%}
+                <span class="choice__swatch" style="background-image: url({{ value.swatch.image | image_url: width: 48 }})"></span>
+              {%- elsif value.swatch.color -%}
+                <span class="choice__swatch" style="background: {{ value.swatch.color }}"></span>
+              {%- else -%}
+                {% render 'shape-icon', label: value.name %}
+              {%- endif -%}
+              {{ value.name }}
+              {%- unless value.available -%}<span class="visually-hidden"> ({{ 'product.sold_out' | t }})</span>{%- endunless -%}
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  {%- endunless -%}
+
+  {%- form 'product', product, class: 'buy__form', data-ajax-cart: 'true' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}">
+    <div class="buy__row">
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="{{ 'product.decrease' | t }}">{% render 'icon', name: 'minus', px: 16 %}</button>
+        <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'product.quantity' | t }}">
+        <button type="button" data-step="1" aria-label="{{ 'product.increase' | t }}">{% render 'icon', name: 'plus', px: 16 %}</button>
+      </div>
+      <button type="submit" class="btn btn--primary buy__submit"{% unless exists and variant.available %} disabled{% endunless %}>
+        {%- if exists == false -%}
+          {{ 'product.unavailable' | t }}
+        {%- elsif variant.available == false -%}
+          {{ 'product.sold_out' | t }}
+        {%- else -%}
+          {{ 'product.add_to_cart' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+    <p class="form-error" role="alert" data-error hidden></p>
+    {%- if dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+  {%- endform -%}
+</div>

@@ -1,0 +1,60 @@
+<section class="section section--tint">
+  <div class="wrap compare">
+    <div class="compare__intro">
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<div class="muted rte">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <table class="compare__table">
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">
+            {%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 600 | image_tag: loading: 'lazy', widths: '150, 300, 450, 600', sizes: '(min-width: 990px) 280px, 33vw' }}{%- endif -%}
+            {{ section.settings.column_1 }}
+          </th>
+          <th scope="col">
+            {%- if section.settings.image_2 != blank -%}{{ section.settings.image_2 | image_url: width: 600 | image_tag: loading: 'lazy', widths: '150, 300, 450, 600', sizes: '(min-width: 990px) 280px, 33vw' }}{%- endif -%}
+            {{ section.settings.column_2 }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}>
+            <th scope="row">{{ block.settings.label }}</th>
+            <td>{{ block.settings.value_1 }}</td>
+            <td>{{ block.settings.value_2 }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparaison des kits",
+  "max_blocks": 8,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Autocollants ou colle liquide" },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Deux façons de poser le même set. Les valeurs entre crochets attendent la fin de nos tests.</p>" },
+    { "type": "text", "id": "column_1", "label": "Première colonne", "default": "Kit autocollants" },
+    { "type": "image_picker", "id": "image_1", "label": "Photo de la première colonne" },
+    { "type": "text", "id": "column_2", "label": "Seconde colonne", "default": "Kit colle liquide" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo de la seconde colonne" }
+  ],
+  "blocks": [
+    {
+      "type": "ligne",
+      "name": "Critère",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Critère", "default": "Durée de pose" },
+        { "type": "text", "id": "value_1", "label": "Autocollants", "default": "[à confirmer]", "info": "Uniquement une valeur vérifiée par vos tests." },
+        { "type": "text", "id": "value_2", "label": "Colle liquide", "default": "[à confirmer]" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Comparaison des kits", "blocks": [{ "type": "ligne" }] }]
+}
+{% endschema %}

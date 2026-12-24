@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "text": "<p>Pour une commande, ajoutez son numéro. Réponse sous [délai à confirmer].</p>"
+      }
+    }
+  },
+  "order": [
+    "contact"
+  ]
+}
