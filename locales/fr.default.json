@@ -46,14 +46,12 @@
     "gallery": "Photos du produit",
     "full_details": "Voir la fiche complète",
     "options": "Choisir les options de {{ product }}",
-    "example_title": "{{ name }} [exemple]",
-    "example_text": "[Description courte]",
-    "example_price": "[Prix] €"
+    "siblings": "Autres teintes, même forme"
   },
   "cart": {
     "title": "Panier",
     "empty": "Votre panier est vide",
-    "empty_text": "Choisissez une teinte et une longueur : le set apparaîtra ici.",
+    "empty_text": "Choisissez une teinte : le set apparaîtra ici.",
     "subtotal": "Sous-total",
     "checkout": "Passer la commande",
     "view": "Voir le panier",
@@ -80,7 +78,9 @@
       "other": "{{ count }} produits"
     },
     "empty": "Aucun set ne correspond à ces filtres",
-    "empty_text": "Retirez un filtre pour élargir la sélection."
+    "empty_text": "Retirez un filtre pour élargir la sélection.",
+    "all": "Tous les ongles",
+    "shape": "Forme {{ shape }}"
   },
   "search": {
     "title": "Recherche",
@@ -141,5 +141,11 @@
     "expired": "Cette carte n’est plus valable",
     "code": "Code à saisir au paiement",
     "use": "Utiliser la carte"
+  },
+  "picker": {
+    "all": "Toutes",
+    "shapes": "Formes",
+    "shades": "Teinte",
+    "details": "Voir la fiche"
   }
 }

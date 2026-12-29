@@ -30,7 +30,7 @@
               {%- if item.image -%}
                 {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '88, 120, 176, 240', sizes: '88px', alt: '' }}
               {%- else -%}
-                {% render 'nail-set', color: item.product.metafields.custom.couleur_teinte.value %}
+                {% render 'visual', product: item.product, sizes: '88px', alt: '' %}
               {%- endif -%}
             </a>
             <div class="line__info">

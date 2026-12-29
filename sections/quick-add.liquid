@@ -7,7 +7,7 @@
         {%- elsif product.featured_image -%}
           {{ product.featured_image | image_url: width: 300 | image_tag: loading: 'eager', widths: '100, 200, 300', sizes: '96px' }}
         {%- else -%}
-          {% render 'nail-set', color: product.metafields.custom.couleur_teinte.value %}
+          {% render 'visual', product: product, sizes: '96px' %}
         {%- endif -%}
       </div>
       <div>

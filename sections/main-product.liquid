@@ -20,7 +20,8 @@
         {%- endcase -%}
       </div>
     {%- else -%}
-      <div class="gallery__item">{% render 'nail-set', color: product.metafields.custom.couleur_teinte.value %}</div>
+      <div class="gallery__item">{% render 'visual', product: product, sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high' %}</div>
+      <div class="gallery__item">{% render 'visual', product: product, kind: 'detail', alt: '' %}</div>
     {%- endfor -%}
   </div>
 
@@ -32,7 +33,10 @@
     <h1 class="h1">{{ product.title }}</h1>
     {% render 'rating', product: product %}
     {%- assign short_text = product.metafields.custom.description_courte.value -%}
+    {%- if short_text == blank -%}{%- assign short_text = product.description | split: '</p>' | first | strip_html -%}{%- endif -%}
     {%- if short_text != blank -%}<p class="muted">{{ short_text }}</p>{%- endif -%}
+
+    {% render 'siblings', product: product %}
 
     {% render 'product-buy', product: product, section_id: section.id, dynamic_checkout: section.settings.dynamic_checkout %}
 

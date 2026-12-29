@@ -6,6 +6,8 @@
     <div class="rte">{{ section.settings.text }}</div>
   </div>
 
+  {%- assign sizes = section.blocks | where: 'type', 'taille' -%}
+  {%- if sizes.size > 0 -%}
   <size-calculator class="guide__tool">
     <form novalidate>
       <div class="guide__fields">
@@ -60,6 +62,7 @@
     </div>
     {%- if section.settings.warning != blank -%}<p class="small muted">{{ section.settings.warning }}</p>{%- endif -%}
   </size-calculator>
+  {%- endif -%}
 
   <ol class="guide__steps">
     {%- for block in section.blocks -%}

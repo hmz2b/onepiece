@@ -5,8 +5,6 @@
       <p class="footer__contact">
         {%- if settings.support_email contains '@' -%}
           <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>
-        {%- else -%}
-          <span>{{ settings.support_email }}</span>
         {%- endif -%}
         {%- if section.settings.faq_label != blank -%}
           <a href="{{ section.settings.faq_link | default: '/pages/faq' }}">{{ section.settings.faq_label }}</a>

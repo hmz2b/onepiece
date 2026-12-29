@@ -1,0 +1,46 @@
+{% doc %}
+  Photo d'un modèle. Ordre : photo du produit dans Shopify, puis photo livrée
+  avec le thème (étiquette « photo-xxx » ou paramètre photo).
+  @param {product} [product]
+  @param {string} [photo] - Nom d'une photo livrée avec le thème, par exemple ewsa-164
+  @param {string} [kind] - detail pour le gros plan
+  @param {string} [sizes]
+  @param {string} [loading]
+  @param {string} [priority]
+  @param {string} [alt]
+  @param {string} [class]
+{% enddoc %}
+{%- liquid
+  assign loading = loading | default: 'lazy'
+  assign priority = priority | default: 'auto'
+  assign sizes = sizes | default: '50vw'
+  if alt == nil
+    assign alt = product.title
+  endif
+  assign image = product.featured_image
+  if kind == 'detail'
+    assign image = product.media[1].preview_image
+  endif
+  if photo == blank and product.featured_image == blank
+    for tag in product.tags
+      assign prefix = tag | slice: 0, 6
+      if prefix == 'photo-'
+        assign photo = tag | remove_first: 'photo-'
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1600 | image_tag: loading: loading, fetchpriority: priority, widths: '160, 240, 320, 480, 640, 800, 1000, 1200, 1600', sizes: sizes, alt: alt, class: class }}
+{%- elsif photo != blank -%}
+  {%- assign base = photo | prepend: 'pose-' -%}
+  {%- assign large = base | append: '.jpg' -%}
+  {%- assign small = base | append: '-s.jpg' -%}
+  {%- assign detail = base | append: '-d.jpg' -%}
+  {%- if kind == 'detail' -%}
+    <img src="{{ detail | asset_url }}" width="720" height="720" loading="{{ loading }}" alt="{{ alt | escape }}" class="{{ class }}">
+  {%- else -%}
+    <img src="{{ large | asset_url }}" srcset="{{ small | asset_url }} 480w, {{ large | asset_url }} 1200w" sizes="{{ sizes }}" width="1200" height="1200" loading="{{ loading }}" fetchpriority="{{ priority }}" alt="{{ alt | escape }}" class="{{ class }}">
+  {%- endif -%}
+{%- endif -%}

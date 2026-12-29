@@ -4,9 +4,21 @@ Thème Online Store 2.0, sans dépendance. Les dossiers du thème sont à la rac
 
 ## Installer
 
-1. Sur GitHub, choisir la branche, puis **Code > Download ZIP**. Les anciennes images `ezgif-frame-*.jpg` du dépôt sont exclues de l'archive.
-2. Dans Shopify : **Boutique en ligne > Thèmes > Ajouter un thème > Importer un fichier ZIP**.
+1. Dans Shopify : **Boutique en ligne > Thèmes > Ajouter un thème > Importer un fichier ZIP**, avec `theme-pose-cherie.zip`.
+2. **Produits > Importer**, avec `produits-pose-cherie.csv` : 24 modèles, prix provisoires, stock non suivi.
 3. Mettre la boutique en français : **Paramètres > Langues**.
+
+Le ZIP livré contient les photos des modèles (`assets/pose-*.jpg`). Elles ne sont pas dans ce dépôt, car elles appartiennent au fournisseur : l'archive téléchargée depuis GitHub n'a donc pas de photos.
+
+## Les photos des modèles
+
+Toutes les images montrent la même main, au même cadrage. Seuls les ongles changent. L'accueil et la fiche produit reposent là-dessus.
+
+- Le thème cherche d'abord la photo du produit dans Shopify. À défaut, il affiche `pose-xxx.jpg`, désignée par l'étiquette `photo-xxx` du produit.
+- Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Première photo : la main entière. Seconde : le gros plan.
+- Un nouveau modèle doit reprendre le même cadrage carré.
+
+**Étiquettes lues par le thème** : `teinte-07` (numéro), `forme-amande`, `forme-ovale`, `forme-carre`, `forme-squoval`, `longueur-tres-courte`, `longueur-courte`, `longueur-moyenne`, `finition-brillant`, etc. Les liens du menu ouvrent `/collections/all/forme-amande` : aucune collection n'est à créer.
 
 ## Préparer la boutique
 
@@ -25,11 +37,11 @@ Puis renseigner le lien du guide dans **Paramètres du thème > Produits**.
 | Clé | Type | Rôle |
 | --- | --- | --- |
 | `custom.numero_teinte` | Nombre entier ou texte | Affiche « Nº 07 ». À défaut, l'étiquette `teinte-07` suffit. |
-| `custom.couleur_teinte` | Couleur | Pastille en forme d'ongle, et visuel d'attente sans photo |
+| `custom.couleur_teinte` | Couleur | Pastille en forme d'ongle, facultative |
 | `custom.description_courte` | Texte d'une ligne | Ligne sous le nom, sur les cartes |
 | `reviews.rating`, `reviews.rating_count` | Créés par l'application d'avis | Étoiles. Rien ne s'affiche sans avis. |
 
-**Variantes** : nommer les options `Longueur` et `Taille`. Le lien « Trouver ma taille » apparaît sur l'option dont le nom contient « taille ».
+**Variantes** : un set contient toutes les tailles, il n'y a donc pas d'option à choisir. Si vous en ajoutez, nommer les options `Longueur` et `Taille`. Le lien « Trouver ma taille » apparaît sur l'option dont le nom contient « taille ».
 
 **Badges** : étiquettes `best-seller` et `nouveau` sur les produits.
 
@@ -43,7 +55,10 @@ Puis renseigner le lien du guide dans **Paramètres du thème > Produits**.
 
 ## Avant la mise en ligne
 
-- Remplacer tous les textes entre crochets, y compris les largeurs du guide des tailles.
+- Vérifier les prix du fichier produits et le contenu du kit.
+- Remplir les conditions de vente, de livraison et de retour (Paramètres > Politiques) : la fiche produit y renvoie.
+- Les sections Bannière promo, Comparaison et Garantie sont masquées : les compléter avant de les afficher.
+- Le calculateur du guide des tailles apparaît quand on ajoute des blocs « Taille » avec les largeurs réelles.
 - N'afficher un prix barré que pour une vraie promotion : en France, la référence est le prix le plus bas des 30 derniers jours.
 - « Logos presse » est désactivée. « Photos de clientes » et « Avant / après » restent invisibles tant qu'elles n'ont pas d'image.
 
@@ -53,7 +68,8 @@ Puis renseigner le lien du guide dans **Paramètres du thème > Produits**.
 | --- | --- |
 | Diaporama, ordinateur | 2880 x 1620 px, espace libre côté texte |
 | Diaporama, mobile | 1125 x 1800 px |
-| Produits, catégories, avant / après | rapport 4:5, 1400 x 1750 px |
+| Produits, catégories | carré, 1200 x 1200 px au moins |
+| Avant / après | rapport 4:5, 1400 x 1750 px |
 
 Des mains plutôt que des visages. Remplir le texte alternatif de chaque photo.
 

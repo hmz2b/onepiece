@@ -7,21 +7,21 @@
           "type": "accordeon",
           "settings": {
             "title": "Contenu de la boîte",
-            "text": "<ul><li>[Nombre] capsules en [nombre] largeurs</li><li>[Autocollants ou colle : à confirmer]</li><li>[Lime, bâtonnet, lingette : à confirmer]</li></ul>"
+            "text": "<ul><li>32 ongles, en 15 à 16 tailles</li><li>Colle gel et adhésifs</li><li>Lime, bâtonnet et lingette</li><li>Boîte rigide transparente</li></ul>"
           }
         },
         "accordeon-2": {
           "type": "accordeon",
           "settings": {
-            "title": "Pose et retrait",
-            "text": "<p>Pose : [étapes à confirmer].</p><p>Retrait : [étapes à confirmer]. N’arrachez jamais une capsule qui résiste.</p>"
+            "title": "Pose",
+            "text": "<ol><li>Repoussez les cuticules, limez légèrement, passez la lingette.</li><li>Choisissez la taille de chaque ongle à sec.</li><li>Collez, puis posez l’ongle au ras de la cuticule.</li><li>Appuyez du centre vers les bords, en suivant la notice du kit.</li></ol><p>N’arrachez jamais une capsule qui résiste.</p>"
           }
         },
         "accordeon-3": {
           "type": "accordeon",
           "settings": {
             "title": "Livraison et retours",
-            "text": "<p>Expédition sous [X] jours ouvrés, livraison offerte dès [X] €.</p><p>Retours acceptés sous [X] jours, [conditions à confirmer].</p>"
+            "text": "<p>Les tarifs et les délais sont dans nos <a href=\"/policies/shipping-policy\">conditions de livraison</a>. Pour un retour, lisez nos <a href=\"/policies/refund-policy\">conditions de retour</a>.</p>"
           }
         }
       },
@@ -43,7 +43,7 @@
     "associes": {
       "type": "related-products",
       "settings": {
-        "title": "Teintes proches"
+        "title": "À voir aussi"
       }
     }
   },

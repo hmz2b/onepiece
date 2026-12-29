@@ -9,7 +9,7 @@
               {%- if collection.featured_image -%}
                 {{ collection.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '200, 350, 500, 700, 1000', sizes: '(min-width: 990px) 25vw, 50vw' }}
               {%- else -%}
-                <svg class="cat__nail" viewBox="0 0 40 64" fill="#c08a78" aria-hidden="true" focusable="false">{% render 'nail' %}</svg>
+                {% render 'visual', product: collection.products.first, alt: '', sizes: '(min-width: 990px) 25vw, 50vw' %}
               {%- endif -%}
             </span>
             <span class="cat__title">{{ collection.title }}</span>

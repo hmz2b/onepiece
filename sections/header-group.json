@@ -5,26 +5,83 @@
     "annonces": {
       "type": "announcement-bar",
       "blocks": {
-        "livraison": { "type": "message", "settings": { "text": "Livraison offerte dès [X] €" } },
-        "retours": { "type": "message", "settings": { "text": "Retours acceptés sous [X] jours" } },
-        "paiement": { "type": "message", "settings": { "text": "Paiement sécurisé" } }
+        "message-1": {
+          "type": "message",
+          "settings": {
+            "text": "32 ongles et le kit de pose dans chaque set"
+          }
+        },
+        "message-2": {
+          "type": "message",
+          "settings": {
+            "text": "Paiement sécurisé"
+          }
+        }
       },
-      "block_order": ["livraison", "retours", "paiement"],
-      "settings": { "autoplay": true, "delay": 6 }
+      "block_order": [
+        "message-1",
+        "message-2"
+      ],
+      "settings": {
+        "autoplay": true,
+        "delay": 6
+      }
     },
     "entete": {
       "type": "header",
       "blocks": {
-        "forme": { "type": "colonne", "settings": { "title": "Par forme", "lines": "Amande\nOvale\nCarrée\nBallerine\nStiletto" } },
-        "longueur": { "type": "colonne", "settings": { "title": "Par longueur", "lines": "Court\nMoyen\nLong" } },
-        "effet": { "type": "colonne", "settings": { "title": "Par effet", "lines": "Brillant\nMat\nFrench\nChrome\nŒil de chat" } },
-        "occasion": { "type": "colonne", "settings": { "title": "Par occasion", "lines": "Tous les jours\nMariage\nSoirée\nVacances" } },
-        "nouveautes": { "type": "tuile", "settings": { "title": "Voir les nouveautés", "color": "#8f4a3a", "shape": "amande" } },
-        "taille": { "type": "tuile", "settings": { "title": "Trouver sa taille", "link": "/pages/guide-des-tailles", "color": "#8d967f", "shape": "ovale" } }
+        "forme": {
+          "type": "colonne",
+          "settings": {
+            "title": "Par forme",
+            "lines": "Amande | /collections/all/forme-amande\nOvale | /collections/all/forme-ovale\nCarré | /collections/all/forme-carre\nSquoval | /collections/all/forme-squoval"
+          }
+        },
+        "longueur": {
+          "type": "colonne",
+          "settings": {
+            "title": "Par longueur",
+            "lines": "Très courte | /collections/all/longueur-tres-courte\nCourte | /collections/all/longueur-courte\nMoyenne | /collections/all/longueur-moyenne"
+          }
+        },
+        "effet": {
+          "type": "colonne",
+          "settings": {
+            "title": "Par finition",
+            "lines": "Brillant | /collections/all/finition-brillant\nFrench | /collections/all/finition-french\nChromé | /collections/all/finition-chrome\nDégradé | /collections/all/finition-degrade"
+          }
+        },
+        "tout": {
+          "type": "tuile",
+          "settings": {
+            "title": "Toute la collection",
+            "link": "/collections/all",
+            "photo": "ewma-101"
+          }
+        },
+        "taille": {
+          "type": "tuile",
+          "settings": {
+            "title": "Trouver sa taille",
+            "link": "/pages/guide-des-tailles",
+            "photo": "ewsa-006"
+          }
+        }
       },
-      "block_order": ["forme", "longueur", "effet", "occasion", "nouveautes", "taille"],
-      "settings": { "menu": "main-menu" }
+      "block_order": [
+        "forme",
+        "longueur",
+        "effet",
+        "tout",
+        "taille"
+      ],
+      "settings": {
+        "menu": "main-menu"
+      }
     }
   },
-  "order": ["annonces", "entete"]
+  "order": [
+    "annonces",
+    "entete"
+  ]
 }

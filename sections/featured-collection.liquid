@@ -14,8 +14,10 @@
           <li>{% render 'product-card', product: product %}</li>
         {%- endfor -%}
       {%- else -%}
-        {%- for i in (1..4) -%}
-          <li>{% render 'product-card-example', index: i %}</li>
+        {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
+        {%- assign rows = catalogue | split: '~' -%}
+        {%- for row in rows limit: section.settings.limit -%}
+          <li>{% render 'product-card-example', row: row %}</li>
         {%- endfor -%}
       {%- endif -%}
     </ul>

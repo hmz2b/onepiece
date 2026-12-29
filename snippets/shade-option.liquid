@@ -1,0 +1,25 @@
+{% doc %}
+  Une teinte du nuancier : le bouton montre l'ongle photographié.
+  @param {string} group - Nom commun aux boutons radio
+  @param {string} key - Identifiant unique
+  @param {string} name
+  @param {string} number
+  @param {string} facts
+  @param {string} price
+  @param {string} url
+  @param {string} shape - Forme, pour les onglets
+  @param {string} small - Photo réduite
+  @param {string} large - Grande photo
+  @param {number} [variant] - Variante à ajouter au panier
+  @param {boolean} [available]
+  @param {boolean} [checked]
+{% enddoc %}
+<li data-shape="{{ shape | escape }}">
+  <input class="visually-hidden" type="radio" name="{{ group }}" id="{{ key }}" value="{{ key }}"{% if checked %} checked{% endif %}
+    data-name="{{ name | escape }}" data-number="{{ number | escape }}" data-facts="{{ facts | escape }}" data-price="{{ price | escape }}"
+    data-url="{{ url }}" data-large="{{ large }}" data-small="{{ small }}" data-variant="{{ variant }}" data-available="{{ available }}">
+  <label for="{{ key }}" class="swatch" title="{{ name | escape }}">
+    <img src="{{ small }}" width="480" height="480" alt="" loading="lazy">
+    <span class="visually-hidden">{{ name }}</span>
+  </label>
+</li>

@@ -24,7 +24,7 @@
               <span class="hero__veil" style="opacity: {{ block.settings.veil | divided_by: 100.0 }}"></span>
             {%- endif -%}
           {%- else -%}
-            {% render 'hero-art', kind: block.settings.placeholder %}
+            {% render 'visual', photo: block.settings.photo, alt: '', sizes: '100vw', loading: loading, priority: priority %}
           {%- endif -%}
         </div>
         <div class="hero__inner wrap">
@@ -93,7 +93,7 @@
         { "type": "select", "id": "position", "label": "Position du texte", "default": "left", "options": [{ "value": "left", "label": "Gauche" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Droite" }] },
         { "type": "select", "id": "text_color", "label": "Couleur du texte", "default": "ink", "options": [{ "value": "ink", "label": "Encre" }, { "value": "paper", "label": "Papier" }] },
         { "type": "range", "id": "veil", "label": "Voile sur la photo", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 0, "info": "Aplat uni, pour garder le texte lisible." },
-        { "type": "select", "id": "placeholder", "label": "Visuel d’attente", "default": "nuancier", "options": [{ "value": "nuancier", "label": "Nuancier" }, { "value": "mesure", "label": "Ongle et règle" }] }
+        { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewsa-164", "info": "Utilisée sans image, par exemple ewsa-164." }
       ]
     }
   ],

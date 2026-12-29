@@ -1,52 +1,164 @@
 {
   "sections": {
-    "diaporama": {
-      "type": "hero",
+    "nuancier": {
+      "type": "shade-picker",
+      "settings": {
+        "title": "Touchez une teinte, elle se pose sur la main",
+        "text": "Sets de 32 ongles, kit de pose inclus.",
+        "limit": 24
+      }
+    },
+    "selection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "title": "La collection",
+        "subtitle": "Tous les modèles, montrés sur la même main.",
+        "link_label": "Tout voir",
+        "limit": 8
+      }
+    },
+    "formes": {
+      "type": "category-grid",
       "blocks": {
-        "slide-1": {
-          "type": "slide",
+        "categorie-1": {
+          "type": "categorie",
           "settings": {
-            "label": "Nouvelle collection",
-            "title": "Dix ongles posés, sans passer par le salon",
-            "button": "Voir la collection",
-            "link": "/collections/all",
-            "position": "left",
-            "text_color": "ink",
-            "veil": 0,
-            "placeholder": "nuancier"
+            "title": "Amande",
+            "text": "Une pointe arrondie, qui allonge les doigts.",
+            "link": "/collections/all/forme-amande",
+            "photo": "ewsa-164"
           }
         },
-        "slide-2": {
-          "type": "slide",
+        "categorie-2": {
+          "type": "categorie",
           "settings": {
-            "label": "Guide des tailles",
-            "title": "Mesurez un ongle, trouvez votre taille",
-            "button": "Ouvrir le calculateur",
-            "link": "/pages/guide-des-tailles",
-            "position": "left",
-            "text_color": "ink",
-            "veil": 0,
-            "placeholder": "mesure"
+            "title": "Ovale",
+            "text": "Une courbe régulière, proche de l’ongle naturel.",
+            "link": "/collections/all/forme-ovale",
+            "photo": "ewso-080"
+          }
+        },
+        "categorie-3": {
+          "type": "categorie",
+          "settings": {
+            "title": "Carré",
+            "text": "Un bout droit, aux angles nets.",
+            "link": "/collections/all/forme-carre",
+            "photo": "ewss-029"
+          }
+        },
+        "categorie-4": {
+          "type": "categorie",
+          "settings": {
+            "title": "Squoval",
+            "text": "Un carré adouci, très court.",
+            "link": "/collections/all/forme-squoval",
+            "photo": "ewxs-133"
           }
         }
       },
       "block_order": [
-        "slide-1",
-        "slide-2"
+        "categorie-1",
+        "categorie-2",
+        "categorie-3",
+        "categorie-4"
       ],
       "settings": {
-        "height": "full",
-        "autoplay": true,
-        "delay": 7,
-        "scroll_hint": true
+        "title": "Choisir sa forme"
       }
     },
-    "marque": {
-      "type": "brand-statement",
+    "boite": {
+      "type": "box-contents",
+      "blocks": {
+        "element-1": {
+          "type": "element",
+          "settings": {
+            "title": "32 ongles",
+            "text": "En 15 à 16 tailles, pour chaque doigt des deux mains."
+          }
+        },
+        "element-2": {
+          "type": "element",
+          "settings": {
+            "title": "Colle gel et adhésifs",
+            "text": "Deux façons de poser le même set, au choix."
+          }
+        },
+        "element-3": {
+          "type": "element",
+          "settings": {
+            "title": "Lime et bâtonnet",
+            "text": "Pour ajuster le bord et repousser les cuticules."
+          }
+        },
+        "element-4": {
+          "type": "element",
+          "settings": {
+            "title": "Lingette",
+            "text": "Pour dégraisser l’ongle avant la pose."
+          }
+        },
+        "element-5": {
+          "type": "element",
+          "settings": {
+            "title": "Boîte rigide transparente",
+            "text": "Pour voir la teinte et ranger les ongles restants."
+          }
+        }
+      },
+      "block_order": [
+        "element-1",
+        "element-2",
+        "element-3",
+        "element-4",
+        "element-5"
+      ],
       "settings": {
-        "text": "<p>Pose Chérie range les faux ongles comme un nuancier : une forme, une longueur, une teinte numérotée. Vous retrouvez votre numéro, vous recommandez le même set.</p>",
-        "quote": "[Citation de la fondatrice à confirmer]",
-        "author": "[Prénom], fondatrice"
+        "title": "Tout est dans la boîte",
+        "photo": "ewsa-006"
+      }
+    },
+    "pose": {
+      "type": "steps",
+      "blocks": {
+        "etape-1": {
+          "type": "etape",
+          "settings": {
+            "title": "Préparez",
+            "text": "Repoussez les cuticules, limez légèrement, passez la lingette."
+          }
+        },
+        "etape-2": {
+          "type": "etape",
+          "settings": {
+            "title": "Choisissez les tailles",
+            "text": "Présentez chaque ongle à sec. Il couvre le vôtre sans toucher la peau."
+          }
+        },
+        "etape-3": {
+          "type": "etape",
+          "settings": {
+            "title": "Collez",
+            "text": "Colle gel ou adhésif, posez l’ongle au ras de la cuticule."
+          }
+        },
+        "etape-4": {
+          "type": "etape",
+          "settings": {
+            "title": "Pressez",
+            "text": "Appuyez du centre vers les bords, en suivant la notice du kit."
+          }
+        }
+      },
+      "block_order": [
+        "etape-1",
+        "etape-2",
+        "etape-3",
+        "etape-4"
+      ],
+      "settings": {
+        "title": "La pose, en quatre gestes"
       }
     },
     "presse": {
@@ -54,16 +166,6 @@
       "disabled": true,
       "settings": {
         "title": "Ils ont parlé de nous"
-      }
-    },
-    "ventes": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "all",
-        "title": "Meilleures ventes",
-        "subtitle": "Choisissez une teinte et une longueur, le set part dans votre panier.",
-        "link_label": "Tout voir",
-        "limit": 4
       }
     },
     "promo": {
@@ -76,57 +178,8 @@
         "link_1": "/collections/all",
         "label_2": "Lire les conditions",
         "link_2": "/policies/terms-of-service"
-      }
-    },
-    "categories": {
-      "type": "category-grid",
-      "blocks": {
-        "categorie-1": {
-          "type": "categorie",
-          "settings": {
-            "title": "Forme amande",
-            "text": "La pointe arrondie qui affine les doigts.",
-            "color": "#c08a78",
-            "shape": "amande"
-          }
-        },
-        "categorie-2": {
-          "type": "categorie",
-          "settings": {
-            "title": "Longueur courte",
-            "text": "Pour taper au clavier sans y penser.",
-            "color": "#e3cfc0",
-            "shape": "ovale"
-          }
-        },
-        "categorie-3": {
-          "type": "categorie",
-          "settings": {
-            "title": "Finition mate",
-            "text": "Une couleur pleine, sans reflet.",
-            "color": "#8d967f",
-            "shape": "carree"
-          }
-        },
-        "categorie-4": {
-          "type": "categorie",
-          "settings": {
-            "title": "Teintes profondes",
-            "text": "Prune, moka et noir, pour le soir.",
-            "color": "#4b2a38",
-            "shape": "ballerine"
-          }
-        }
       },
-      "block_order": [
-        "categorie-1",
-        "categorie-2",
-        "categorie-3",
-        "categorie-4"
-      ],
-      "settings": {
-        "title": "Choisir par forme ou par effet"
-      }
+      "disabled": true
     },
     "clientes": {
       "type": "social-proof",
@@ -206,7 +259,8 @@
         "text": "<p>Deux façons de poser le même set. Les valeurs entre crochets attendent la fin de nos tests.</p>",
         "column_1": "Kit autocollants",
         "column_2": "Kit colle liquide"
-      }
+      },
+      "disabled": true
     },
     "garantie": {
       "type": "guarantee",
@@ -215,12 +269,13 @@
         "text": "<p>Écrivez-nous sous [X] jours avec votre numéro de commande et une photo du set. [Remplacement ou remboursement : engagement à confirmer.]</p>",
         "link_label": "Lire les conditions de la garantie",
         "link": "/policies/refund-policy"
-      }
+      },
+      "disabled": true
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "title": "Recevez les nouvelles teintes avant leur mise en ligne",
+        "title": "Recevez les nouvelles teintes en premier",
         "text": "<p>Un e-mail quand un nouveau numéro rejoint le nuancier.</p>",
         "consent": "Désinscription possible à tout moment, depuis chaque e-mail."
       }
@@ -232,36 +287,28 @@
           "type": "partie",
           "settings": {
             "title": "Choisir la forme",
-            "text": "<ul><li>Ovale : une courbe régulière, proche de l’ongle naturel.</li><li>Amande : plus étroite au bout, elle allonge visuellement les doigts.</li><li>Carrée : un bord droit, aux angles nets.</li><li>Ballerine : des côtés qui se resserrent, un bout plat.</li></ul>"
+            "text": "<ul><li>Amande : plus étroite au bout, elle allonge visuellement les doigts.</li><li>Ovale : une courbe régulière, proche de l’ongle naturel.</li><li>Carré : un bord droit, aux angles nets.</li><li>Squoval : un carré aux angles adoucis, le plus discret.</li></ul>"
           }
         },
         "partie-2": {
           "type": "partie",
           "settings": {
             "title": "Choisir la longueur",
-            "text": "<p>Courte, l’ongle dépasse à peine le doigt et se fait oublier. Moyenne ou longue, la forme se voit mieux, mais il faut un temps d’habitude pour les gestes fins.</p>"
+            "text": "<p>Très courte ou courte, la capsule dépasse à peine le doigt. Moyenne, la forme se voit mieux, mais il faut un temps d’habitude pour les gestes fins.</p>"
           }
         },
         "partie-3": {
           "type": "partie",
           "settings": {
             "title": "Trouver la bonne largeur",
-            "text": "<ul><li>La capsule doit couvrir l’ongle d’un bord à l’autre, sans toucher la peau.</li><li>Entre deux tailles, prenez la plus large : elle se lime sur les côtés.</li><li>Le calculateur du guide des tailles compare votre mesure à nos capsules.</li></ul>"
-          }
-        },
-        "partie-4": {
-          "type": "partie",
-          "settings": {
-            "title": "Poser et retirer",
-            "text": "<ul><li>Pose : [étapes à confirmer].</li><li>Retrait : [étapes à confirmer]. N’arrachez jamais une capsule qui résiste.</li></ul>"
+            "text": "<ul><li>La capsule couvre l’ongle d’un bord à l’autre, sans toucher la peau.</li><li>Entre deux tailles, prenez la plus large : elle se lime sur les côtés.</li></ul>"
           }
         }
       },
       "block_order": [
         "partie-1",
         "partie-2",
-        "partie-3",
-        "partie-4"
+        "partie-3"
       ],
       "settings": {
         "title": "Bien choisir ses faux ongles à coller",
@@ -270,12 +317,13 @@
     }
   },
   "order": [
-    "diaporama",
-    "marque",
+    "nuancier",
+    "selection",
+    "formes",
+    "boite",
+    "pose",
     "presse",
-    "ventes",
     "promo",
-    "categories",
     "clientes",
     "comparaison",
     "garantie",

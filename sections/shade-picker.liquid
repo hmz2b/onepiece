@@ -1,0 +1,124 @@
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank
+    assign collection = collections.all
+  endif
+  assign group = 'teinte-' | append: section.id
+  assign has_products = false
+  if collection.products_count > 0
+    assign has_products = true
+    assign first = collection.products.first
+  else
+    capture catalogue
+      render 'catalogue'
+    endcapture
+    assign rows = catalogue | split: '~'
+    assign first_row = rows[0] | split: '|'
+  endif
+  assign shapes = 'Amande,Ovale,Carré,Squoval' | split: ','
+-%}
+<shade-picker class="picker">
+  <div class="picker__stage" data-stage>
+    {%- if has_products -%}
+      {% render 'visual', product: first, sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}
+    {%- else -%}
+      {% render 'visual', photo: first_row[1], alt: first_row[3], sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}
+    {%- endif -%}
+  </div>
+  <div class="picker__panel">
+    <div class="picker__intro">
+      <h1 class="h1">{{ section.settings.title }}</h1>
+      {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+
+    <div class="picker__choice">
+      <div class="tabs" role="group" aria-label="{{ 'picker.shapes' | t }}">
+        <button type="button" class="tab" data-shape-tab="" aria-pressed="true">{{ 'picker.all' | t }}</button>
+        {%- for shape in shapes -%}
+          <button type="button" class="tab" data-shape-tab="{{ shape | handleize }}" aria-pressed="false">{{ shape }}</button>
+        {%- endfor -%}
+      </div>
+      <fieldset class="picker__field">
+        <legend class="visually-hidden">{{ 'picker.shades' | t }}</legend>
+        <ul class="swatches" role="list" data-swatches>
+          {%- if has_products -%}
+            {%- for product in collection.products limit: section.settings.limit -%}
+              {%- liquid
+                assign key = group | append: '-' | append: forloop.index
+                assign number = product.metafields.custom.numero_teinte.value
+                assign shape = ''
+                assign photo = ''
+                for tag in product.tags
+                  if tag contains 'forme-'
+                    assign shape = tag | remove_first: 'forme-'
+                  elsif tag contains 'photo-'
+                    assign photo = tag | remove_first: 'photo-'
+                  elsif tag contains 'teinte-' and number == blank
+                    assign number = tag | remove_first: 'teinte-'
+                  endif
+                endfor
+                if product.featured_image != blank
+                  assign small = product.featured_image | image_url: width: 480
+                  assign large = product.featured_image | image_url: width: 1200
+                else
+                  assign small = photo | prepend: 'pose-' | append: '-s.jpg' | asset_url
+                  assign large = photo | prepend: 'pose-' | append: '.jpg' | asset_url
+                endif
+                assign variant = product.selected_or_first_available_variant
+                assign price = variant.price | money
+              -%}
+              {%- capture facts -%}{% render 'facts', product: product %}{%- endcapture -%}
+              {%- if product.featured_image != blank or photo != blank -%}
+                {% render 'shade-option', group: group, key: key, name: product.title, number: number, facts: facts, price: price, url: product.url, shape: shape, small: small, large: large, variant: variant.id, available: product.available, checked: forloop.first %}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for line in rows -%}
+              {%- liquid
+                assign c = line | split: '|'
+                assign key = group | append: '-' | append: forloop.index
+                assign small = c[1] | prepend: 'pose-' | append: '-s.jpg' | asset_url
+                assign large = c[1] | prepend: 'pose-' | append: '.jpg' | asset_url
+                assign shape = c[4] | handleize
+                assign facts = c[4] | append: ', ' | append: c[5] | append: ', ' | append: c[6] | downcase | replace: 'french', 'French'
+                assign price = c[8] | append: ' €'
+              -%}
+              {% render 'shade-option', group: group, key: key, name: c[3], number: c[0], facts: facts, price: price, url: routes.all_products_collection_url, shape: shape, small: small, large: large, checked: forloop.first %}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </fieldset>
+    </div>
+
+    <div class="picker__result">
+      <div aria-live="polite">
+        <p class="picker__name h3"><span data-name>{% if has_products %}{{ first.title }}{% else %}{{ first_row[3] }}{% endif %}</span></p>
+        <p class="muted"><span data-number></span><span data-facts></span></p>
+      </div>
+      <p class="picker__price tnum" data-price>{% if has_products %}{{ first.selected_or_first_available_variant.price | money }}{% else %}{{ first_row[8] }} €{% endif %}</p>
+    </div>
+    <form method="post" action="{{ routes.cart_add_url }}" class="picker__buy" data-ajax-cart="true">
+      <input type="hidden" name="id" value="{% if has_products %}{{ first.selected_or_first_available_variant.id }}{% endif %}" data-variant-input>
+      <button type="submit" class="btn btn--primary btn--large" data-buy data-t-add="{{ 'product.add_to_cart' | t }}" data-t-out="{{ 'product.sold_out' | t }}"{% unless has_products %} disabled{% endunless %}>{{ 'product.add_to_cart' | t }}</button>
+      <a class="btn btn--secondary btn--large" data-link href="{% if has_products %}{{ first.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{{ 'picker.details' | t }}</a>
+      <p class="form-error" role="alert" data-error hidden></p>
+    </form>
+    {%- if has_products == false and request.design_mode -%}
+      <p class="slot-note">Aucun produit pour l’instant : importez le fichier produits-pose-cherie.csv pour activer l’achat.</p>
+    {%- endif -%}
+  </div>
+</shade-picker>
+
+{% schema %}
+{
+  "name": "Nuancier sur la main",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Touchez une teinte, elle se pose sur la main" },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Sets de 32 ongles, kit de pose inclus." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Toutes les photos doivent avoir le même cadrage. Vide : tous les produits." },
+    { "type": "range", "id": "limit", "label": "Nombre de teintes", "min": 6, "max": 48, "step": 6, "default": 24 }
+  ],
+  "presets": [{ "name": "Nuancier sur la main" }]
+}
+{% endschema %}

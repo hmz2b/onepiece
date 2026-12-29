@@ -1,0 +1,33 @@
+{% doc %}
+  Les autres teintes de la même forme et de la même longueur, sur la fiche produit.
+  @param {product} product
+{% enddoc %}
+{%- liquid
+  assign shape_tag = ''
+  assign length_tag = ''
+  for tag in product.tags
+    if tag contains 'forme-'
+      assign shape_tag = tag
+    elsif tag contains 'longueur-'
+      assign length_tag = tag
+    endif
+  endfor
+-%}
+{%- if shape_tag != blank and length_tag != blank -%}
+  {%- capture items -%}
+    {%- for other in collections.all.products -%}
+      {%- if other.tags contains shape_tag and other.tags contains length_tag -%}
+        <li><a class="swatch{% if other.id == product.id %} is-current{% endif %}" href="{{ other.url }}" data-sibling title="{{ other.title | escape }}"{% if other.id == product.id %} aria-current="true"{% endif %}>
+          {%- render 'visual', product: other, sizes: '240px', alt: other.title -%}
+        </a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign parts = items | split: '</li>' -%}
+  {%- if parts.size > 2 -%}
+    <div class="siblings">
+      <p class="siblings__title">{{ 'product.siblings' | t }}</p>
+      <ul class="swatches" role="list">{{ items }}</ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

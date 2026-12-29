@@ -15,7 +15,7 @@
             {%- if image != blank -%}
               {{ image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '200, 350, 500, 700, 1000', sizes: '(min-width: 990px) 25vw, 50vw' }}
             {%- else -%}
-              <svg class="cat__nail" viewBox="0 0 40 64" fill="{{ block.settings.color }}" aria-hidden="true" focusable="false">{% render 'nail', shape: block.settings.shape %}</svg>
+              {% render 'visual', photo: block.settings.photo, alt: '', sizes: '(min-width: 990px) 25vw, 50vw' %}
             {%- endif -%}
           </span>
           <span class="cat__title">{{ block.settings.title }}</span>
@@ -40,15 +40,11 @@
       "name": "Catégorie",
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "1000 x 1250 px. Sinon, l’image de la collection." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "1200 x 1200 px. Sinon, l’image de la collection." },
         { "type": "text", "id": "title", "label": "Titre", "default": "Forme amande" },
         { "type": "text", "id": "text", "label": "Description", "default": "La pointe arrondie qui affine les doigts." },
         { "type": "url", "id": "link", "label": "Lien", "info": "Prioritaire sur la collection." },
-        { "type": "header", "content": "Visuel d’attente" },
-        { "type": "color", "id": "color", "label": "Teinte", "default": "#c08a78" },
-        { "type": "select", "id": "shape", "label": "Forme", "default": "amande", "options": [
-          { "value": "amande", "label": "Amande" }, { "value": "ovale", "label": "Ovale" }, { "value": "carree", "label": "Carrée" }, { "value": "ballerine", "label": "Ballerine" }, { "value": "stiletto", "label": "Stiletto" }
-        ] }
+        { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewsa-164", "info": "Utilisée sans image, par exemple ewsa-164." }
       ]
     }
   ],

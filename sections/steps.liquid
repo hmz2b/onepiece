@@ -1,0 +1,35 @@
+<section class="section wrap">
+  <div class="section__head"><h2 class="h2">{{ section.settings.title }}</h2></div>
+  <ol class="steps">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '350, 550, 900', sizes: '(min-width: 990px) 25vw, 100vw' }}
+        {%- endif -%}
+        <h3 class="h4">{{ block.settings.title }}</h3>
+        <p class="muted">{{ block.settings.text }}</p>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{% schema %}
+{
+  "name": "Étapes de pose",
+  "max_blocks": 6,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [{ "type": "text", "id": "title", "label": "Titre", "default": "La pose, en quatre gestes" }],
+  "blocks": [
+    {
+      "type": "etape",
+      "name": "Étape",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Préparez" },
+        { "type": "textarea", "id": "text", "label": "Texte", "default": "Repoussez les cuticules, limez, passez la lingette." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Étapes de pose", "blocks": [{ "type": "etape" }] }]
+}
+{% endschema %}

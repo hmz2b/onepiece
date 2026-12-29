@@ -9,7 +9,7 @@
               {%- if product.featured_image -%}
                 {{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '80, 160, 240', sizes: '72px', alt: '' }}
               {%- else -%}
-                {% render 'nail-set' %}
+                {% render 'visual', product: product, sizes: '72px', alt: '' %}
               {%- endif -%}
             </span>
             <span>

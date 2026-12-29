@@ -19,20 +19,15 @@
     assign badge = 'product.new' | t
   endif
   assign text = product.metafields.custom.description_courte.value
+  assign paragraph = product.description | split: '</p>' | first
   if text == blank
-    assign text = product.description | strip_html | truncatewords: 9, ''
+    assign text = paragraph | strip_html | truncatewords: 14
   endif
 -%}
 <article class="card">
   <div class="card__media">
-    {%- if product.featured_image -%}
-      {{ product.featured_image | image_url: width: 900 | image_tag: loading: loading, widths: '200, 300, 400, 550, 700, 900', sizes: image_sizes }}
-      {%- if product.media[1].preview_image -%}
-        {{ product.media[1].preview_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '200, 300, 400, 550, 700, 900', sizes: image_sizes, class: 'card__alt', alt: '' }}
-      {%- endif -%}
-    {%- else -%}
-      {% render 'nail-set', color: product.metafields.custom.couleur_teinte.value %}
-    {%- endif -%}
+    {% render 'visual', product: product, sizes: image_sizes, loading: loading %}
+    {% render 'visual', product: product, kind: 'detail', alt: '', sizes: image_sizes, class: 'card__alt' %}
     {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}
     {% render 'favorite-button', product: product %}
   </div>

@@ -1,16 +1,45 @@
+{%- liquid
+  assign base_url = collection.url
+  assign heading = collection.title
+  assign picked = ''
+  if collection.handle == 'all'
+    assign heading = 'collection.all' | t
+  endif
+  for tag in current_tags
+    assign tag_handle = tag | handleize
+    assign base_url = base_url | append: '/' | append: tag_handle
+    assign picked = tag_handle
+    break
+  endfor
+  assign names = 'Amande,Ovale,Carré,Squoval' | split: ','
+  for name in names
+    assign shape_tag = name | handleize | prepend: 'forme-'
+    if picked == shape_tag
+      assign shape_name = name | downcase
+      assign heading = 'collection.shape' | t: shape: shape_name
+    endif
+  endfor
+-%}
 <div class="page-head wrap">
-  <h1 class="h1">{{ collection.title }}</h1>
+  <h1 class="h1">{{ heading }}</h1>
   {%- if collection.description != blank -%}<div class="rte muted">{{ collection.description }}</div>{%- endif -%}
 </div>
 {%- paginate collection.products by section.settings.per_page -%}
-<facet-results data-section="{{ section.id }}" data-url="{{ collection.url }}">
-  <div class="listing wrap">
+<nav class="wrap shapes" aria-label="{{ 'picker.shapes' | t }}">
+  <a class="tab" href="{{ collection.url }}"{% if picked == blank %} aria-current="page"{% endif %}>{{ 'picker.all' | t }}</a>
+  {%- for name in names -%}
+    {%- assign shape_tag = name | handleize | prepend: 'forme-' -%}
+    <a class="tab" href="{{ collection.url }}/{{ shape_tag }}"{% if picked == shape_tag %} aria-current="page"{% endif %}>{{ name }}</a>
+  {%- endfor -%}
+</nav>
+<facet-results data-section="{{ section.id }}" data-url="{{ base_url }}">
+  <div class="listing wrap{% if collection.filters.size == 0 and request.design_mode == false %} listing--plain{% endif %}">
     <aside class="facets" id="filtres-{{ section.id }}" popover aria-label="{{ 'collection.filters' | t }}">
       <div class="drawer__head facets__head">
         <p class="h4">{{ 'collection.filters' | t }}</p>
         <button type="button" class="icon-btn" popovertarget="filtres-{{ section.id }}" popovertargetaction="hide" aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
       </div>
-      <form id="formulaire-{{ section.id }}" action="{{ collection.url }}" method="get" data-facets>
+      <form id="formulaire-{{ section.id }}" action="{{ base_url }}" method="get" data-facets>
         
         <div data-facets-body>{% render 'facets', results: collection %}</div>
       </form>
@@ -51,7 +80,7 @@
       {%- if active > 0 -%}
         <ul class="chips" role="list" aria-label="{{ 'collection.filters_active' | t }}">
           {{ chips }}
-          <li><a class="text-btn" href="{{ collection.url }}">{{ 'collection.clear' | t }}</a></li>
+          <li><a class="text-btn" href="{{ base_url }}">{{ 'collection.clear' | t }}</a></li>
         </ul>
       {%- endif -%}
       {%- if collection.products.size > 0 -%}
@@ -74,7 +103,9 @@
         </div>
       {%- else -%}
         <ul class="grid" role="list">
-          {%- for i in (1..4) -%}<li>{% render 'product-card-example', index: i %}</li>{%- endfor -%}
+          {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
+        {%- assign rows = catalogue | split: '~' -%}
+        {%- for row in rows -%}<li>{% render 'product-card-example', row: row %}</li>{%- endfor -%}
         </ul>
       {%- endif -%}
     </div>

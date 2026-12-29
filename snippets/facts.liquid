@@ -1,0 +1,21 @@
+{% doc %}
+  « Amande, courte, brillant », lu dans les étiquettes forme-, longueur- et finition-.
+  @param {product} product
+{% enddoc %}
+{%- liquid
+  assign groups = 'forme-,longueur-,finition-' | split: ','
+  assign text = ''
+  for group in groups
+    for tag in product.tags
+      if tag contains group
+        assign word = tag | remove_first: group | replace: 'carre', 'carré' | replace: 'tres-', 'très ' | replace: 'oeil-de-chat', 'œil de chat' | replace: 'paillete', 'pailleté' | replace: 'chrome', 'chromé' | replace: 'degrade', 'dégradé' | replace: 'french', 'French' | replace: '-', ' '
+        if text != blank
+          assign text = text | append: ', '
+        endif
+        assign text = text | append: word
+        break
+      endif
+    endfor
+  endfor
+-%}
+{{- text | strip -}}

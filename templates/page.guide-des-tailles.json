@@ -3,85 +3,53 @@
     "guide": {
       "type": "size-guide",
       "blocks": {
-        "taille-1": {
-          "type": "taille",
-          "settings": {
-            "name": "XS",
-            "thumb": 14,
-            "index": 10,
-            "middle": 11,
-            "ring": 10,
-            "pinky": 8
-          }
-        },
-        "taille-2": {
-          "type": "taille",
-          "settings": {
-            "name": "S",
-            "thumb": 15,
-            "index": 11,
-            "middle": 12,
-            "ring": 11,
-            "pinky": 9
-          }
-        },
-        "taille-3": {
-          "type": "taille",
-          "settings": {
-            "name": "M",
-            "thumb": 16,
-            "index": 12,
-            "middle": 13,
-            "ring": 12,
-            "pinky": 10
-          }
-        },
-        "taille-4": {
-          "type": "taille",
-          "settings": {
-            "name": "L",
-            "thumb": 18,
-            "index": 13,
-            "middle": 14,
-            "ring": 13,
-            "pinky": 11
-          }
-        },
         "etape-1": {
           "type": "etape",
           "settings": {
-            "title": "Posez un ruban adhésif",
-            "text": "Collez-le en travers de l’ongle, à l’endroit le plus large."
+            "title": "Sortez les 32 ongles",
+            "text": "Classez-les du plus large au plus étroit."
           }
         },
         "etape-2": {
           "type": "etape",
           "settings": {
-            "title": "Marquez les deux bords",
-            "text": "Un trait de stylo de chaque côté de l’ongle, au ras de la peau."
+            "title": "Présentez-les à sec",
+            "text": "Sans colle, posez une capsule sur chaque ongle. Commencez par le pouce."
           }
         },
         "etape-3": {
           "type": "etape",
           "settings": {
-            "title": "Mesurez entre les traits",
-            "text": "Décollez le ruban, posez-le à plat sur une règle et lisez les millimètres."
+            "title": "Vérifiez les bords",
+            "text": "La capsule va d’un bord à l’autre de l’ongle, sans toucher la peau."
+          }
+        },
+        "etape-4": {
+          "type": "etape",
+          "settings": {
+            "title": "Entre deux tailles",
+            "text": "Prenez la plus large, puis limez les côtés un peu à la fois."
+          }
+        },
+        "etape-5": {
+          "type": "etape",
+          "settings": {
+            "title": "Alignez vos dix ongles",
+            "text": "Rangez-les dans l’ordre des doigts avant d’ouvrir la colle."
           }
         }
       },
       "block_order": [
-        "taille-1",
-        "taille-2",
-        "taille-3",
-        "taille-4",
         "etape-1",
         "etape-2",
-        "etape-3"
+        "etape-3",
+        "etape-4",
+        "etape-5"
       ],
       "settings": {
-        "title": "Mesurez un ongle, trouvez votre taille",
-        "text": "<p>Une seule mesure suffit pour commencer. Avec les cinq doigts, le résultat est plus sûr : la taille retenue couvre chacun de vos ongles.</p>",
-        "warning": "[Largeurs à confirmer avec vos capsules avant la mise en ligne.]"
+        "title": "La bonne taille est déjà dans la boîte",
+        "text": "<p>Chaque set contient 32 ongles en 15 à 16 tailles. Vous choisissez une teinte et une forme, puis la bonne capsule pour chaque doigt, chez vous.</p>",
+        "warning": ""
       }
     }
   },

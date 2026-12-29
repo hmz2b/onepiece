@@ -54,7 +54,7 @@
               {%- if block.settings.image != blank -%}
                 {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '200, 350, 500, 700', sizes: '(min-width: 990px) 220px, 50vw' }}
               {%- else -%}
-                {% render 'nail-set', color: block.settings.color, shape: block.settings.shape %}
+                {% render 'visual', photo: block.settings.photo, alt: '', sizes: '(min-width: 990px) 220px, 50vw' %}
               {%- endif -%}
             </span>
             <span class="tile__title">{{ block.settings.title }}{% render 'icon', name: 'arrow', px: 16 %}</span>
@@ -101,11 +101,7 @@
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "title", "label": "Titre", "default": "Voir les nouveautés" },
         { "type": "url", "id": "link", "label": "Lien" },
-        { "type": "header", "content": "Visuel d’attente" },
-        { "type": "color", "id": "color", "label": "Teinte", "default": "#8f4a3a" },
-        { "type": "select", "id": "shape", "label": "Forme", "default": "amande", "options": [
-          { "value": "amande", "label": "Amande" }, { "value": "ovale", "label": "Ovale" }, { "value": "carree", "label": "Carrée" }, { "value": "ballerine", "label": "Ballerine" }, { "value": "stiletto", "label": "Stiletto" }
-        ] }
+        { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewsa-164", "info": "Utilisée sans image, par exemple ewsa-164." }
       ]
     }
   ]

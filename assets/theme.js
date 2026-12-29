@@ -298,10 +298,112 @@
     }
   });
 
+  /* Nuancier : une seule main, on fond la photo du modèle choisi par-dessus */
+  define('shade-picker', class extends HTMLElement {
+    connectedCallback() {
+      this.stage = $('[data-stage]', this);
+      this.inputs = $$('[data-swatches] input', this);
+      this.addEventListener('change', (event) => { if (this.inputs.includes(event.target)) this.show(event.target); });
+      const warm = (event) => {
+        const input = $('input', event.target.closest('li') || this);
+        if (event.target.closest('.swatch') && input) new Image().src = input.dataset.large;
+      };
+      this.addEventListener('pointerover', warm);
+      this.addEventListener('pointerdown', warm);
+      const tabs = $$('[data-shape-tab]', this);
+      tabs.forEach((tab) => {
+        tab.hidden = tab.dataset.shapeTab !== '' && !this.inputs.some((input) => input.closest('li').dataset.shape === tab.dataset.shapeTab);
+        tab.addEventListener('click', () => this.filter(tab, tabs));
+      });
+      const current = this.inputs.find((input) => input.checked) || this.inputs[0];
+      if (current) this.show(current);
+    }
+    filter(tab, tabs) {
+      const shape = tab.dataset.shapeTab;
+      tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+      this.inputs.forEach((input) => { input.closest('li').hidden = Boolean(shape) && input.closest('li').dataset.shape !== shape; });
+      $('[data-swatches]', this).scrollLeft = 0;
+      const visible = this.inputs.filter((input) => !input.closest('li').hidden);
+      if (visible.length && !visible.some((input) => input.checked)) { visible[0].checked = true; this.show(visible[0]); }
+    }
+    show(input) {
+      const { name, number, facts, price, url, variant, available, large, small } = input.dataset;
+      $('.picker__name [data-name]', this).textContent = name;
+      $('.picker__result [data-number]', this).textContent = number ? `Nº ${number.padStart(2, '0')}. ` : '';
+      $('.picker__result [data-facts]', this).textContent = facts ? facts[0].toUpperCase() + facts.slice(1) : '';
+      $('.picker__result [data-price]', this).textContent = price;
+      $('[data-link]', this).href = url;
+      $('[data-variant-input]', this).value = variant;
+      const buy = $('[data-buy]', this);
+      const out = available === 'false';
+      buy.disabled = out || !variant;
+      buy.textContent = out ? buy.dataset.tOut : buy.dataset.tAdd;
+      showError(this, '');
+      this.paint(small, large, name);
+    }
+    async paint(small, large, alt) {
+      this.wanted = large;
+      if ($('.is-on', this.stage)?.currentSrc?.includes(large)) return;
+      const ready = (src) => { const image = new Image(); image.src = src; return image.decode().then(() => image); };
+      const full = ready(large);
+      full.catch(() => {});
+      // La petite photo est déjà chargée par la pastille : elle répond tout de suite.
+      const first = await Promise.race([full, new Promise((done) => { setTimeout(done, 80); })]).catch(() => null) || await ready(small).catch(() => null);
+      if (!first || this.wanted !== large) return;
+      this.lay(first, alt);
+      if (first.src !== new URL(large, location.href).href) {
+        const image = await full.catch(() => null);
+        if (image && this.wanted === large) this.lay(image, alt);
+      }
+    }
+    lay(image, alt) {
+      const before = $$('img', this.stage);
+      image.alt = alt;
+      this.stage.append(image);
+      image.getBoundingClientRect();
+      image.classList.add('is-on');
+      before.forEach((old) => { old.alt = ''; });
+      setTimeout(() => before.forEach((old) => old.remove()), 300);
+    }
+  });
+
   /* Options d'un produit : Shopify renvoie le bloc à jour pour la combinaison choisie */
+  let shownPath = location.pathname;
   define('product-info', class extends HTMLElement {
     connectedCallback() {
       this.addEventListener('change', (event) => { if (event.target.matches('[data-option-value]')) this.update(); });
+      this.addEventListener('click', (event) => {
+        const link = event.target.closest('[data-sibling]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        if (!link.hasAttribute('aria-current')) this.swapProduct(link);
+      });
+    }
+    // Autre teinte : on remplace la fiche sur place, la main ne bouge pas.
+    async swapProduct(link) {
+      if (this.getAttribute('aria-busy') === 'true') return;
+      this.setAttribute('aria-busy', 'true');
+      try {
+        const url = new URL(link.href);
+        url.searchParams.set('section_id', this.dataset.section);
+        const next = document.importNode($('product-info', await getHTML(url)), true);
+        const photo = $('.gallery img', next);
+        if (photo) {
+          const image = new Image();
+          image.sizes = photo.sizes; image.srcset = photo.srcset; image.src = photo.src;
+          await image.decode().catch(() => {});
+        }
+        this.replaceWith(next);
+        history.pushState({ sibling: true }, '', link.href);
+        shownPath = location.pathname;
+        const title = $('h1', next).textContent.trim();
+        document.title = `${title} – ${config.shop}`;
+        announce(title);
+        $('[data-sibling][aria-current]', next)?.focus({ preventScroll: true });
+        syncFavorites();
+      } catch {
+        location.href = link.href;
+      }
     }
     async update() {
       this.request?.abort();
@@ -343,6 +445,8 @@
       else gallery.prepend(item);
     }
   });
+
+  if ($('product-info[data-history]')) addEventListener('popstate', () => { if (location.pathname !== shownPath) location.reload(); });
 
   define('related-products', class extends HTMLElement {
     connectedCallback() {

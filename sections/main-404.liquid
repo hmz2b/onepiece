@@ -1,10 +1,5 @@
 <section class="section wrap lost">
-  <svg class="lost__art" viewBox="0 0 400 130" aria-hidden="true" focusable="false">
-    {%- for i in (0..4) -%}
-      {%- assign x = i | times: 78 | plus: 10 -%}
-      <g transform="translate({{ x }} 10) scale(1.700)"{% if i == 3 %} fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"{% else %} fill="#c08a78"{% endif %}>{% render 'nail' %}</g>
-    {%- endfor -%}
-  </svg>
+  <div class="lost__art">{% render 'visual', photo: 'ewsa-164', kind: 'detail', alt: '' %}</div>
   <h1 class="h1">{{ section.settings.title }}</h1>
   <p class="muted">{{ section.settings.text }}</p>
   <a class="btn btn--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>

@@ -1,0 +1,46 @@
+<section class="section section--tint">
+  <div class="wrap box">
+    <div class="box__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 45vw, 100vw' }}
+      {%- else -%}
+        {% render 'visual', photo: section.settings.photo, kind: 'detail', alt: '', sizes: '(min-width: 990px) 45vw, 100vw' %}
+      {%- endif -%}
+    </div>
+    <div class="box__text">
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      <dl class="box__list">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.title }}</dt>
+            <dd class="muted">{{ block.settings.text }}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contenu de la boîte",
+  "max_blocks": 10,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "1400 x 1400 px. Idéalement la boîte ouverte, vue de dessus." },
+    { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewsa-006", "info": "Utilisée sans photo, par exemple ewsa-006." },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Tout est dans la boîte" }
+  ],
+  "blocks": [
+    {
+      "type": "element",
+      "name": "Élément",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nom", "default": "32 ongles" },
+        { "type": "text", "id": "text", "label": "Rôle", "default": "En 15 à 16 tailles, pour chaque doigt." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contenu de la boîte", "blocks": [{ "type": "element" }] }]
+}
+{% endschema %}

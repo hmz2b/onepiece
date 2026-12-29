@@ -3,3 +3,4 @@
 ezgif-frame-*.jpg export-ignore
 .gitattributes export-ignore
 .theme-check.yml export-ignore
+.gitignore export-ignore
