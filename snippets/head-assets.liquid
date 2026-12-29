@@ -19,4 +19,7 @@
   }
 {% endstyle %}
 {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'pose.css' | asset_url | stylesheet_tag }}
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<script src="{{ 'pose.js' | asset_url }}" defer></script>
 <script src="{{ 'theme.js' | asset_url }}" defer></script>

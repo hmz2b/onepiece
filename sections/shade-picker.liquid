@@ -3,27 +3,37 @@
   if collection == blank
     assign collection = collections.all
   endif
+  capture catalogue
+    render 'catalogue'
+  endcapture
   assign group = 'teinte-' | append: section.id
   assign has_products = false
   if collection.products_count > 0
     assign has_products = true
     assign first = collection.products.first
   else
-    capture catalogue
-      render 'catalogue'
-    endcapture
     assign rows = catalogue | split: '~'
     assign first_row = rows[0] | split: '|'
   endif
   assign shapes = 'Amande,Ovale,Carré,Squoval' | split: ','
 -%}
-<shade-picker class="picker">
-  <div class="picker__stage" data-stage>
+{%- if has_products -%}
+  {%- capture first_photo -%}{% render 'pose-ref', product: first %}{%- endcapture -%}
+{%- else -%}
+  {%- assign first_photo = first_row[1] -%}
+{%- endif -%}
+<shade-picker class="picker" data-base="{% if first_photo != blank %}{{ section.settings.base }}{% endif %}">
+  <div class="picker__stage"><div class="hand" data-stage>
+    {%- if first_photo != blank and section.settings.base != blank -%}
+      {% render 'visual', photo: section.settings.base, alt: '', sizes: '(min-width: 990px) 60vw, 130vw', loading: 'eager', priority: 'high', class: 'hand__base' %}
+    {%- endif -%}
     {%- if has_products -%}
       {% render 'visual', product: first, sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}
     {%- else -%}
       {% render 'visual', photo: first_row[1], alt: first_row[3], sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}
     {%- endif -%}
+    </div>
+    {%- if first_photo != blank -%}{% render 'tone-picker', class: 'tones--stage' %}{%- endif -%}
   </div>
   <div class="picker__panel">
     <div class="picker__intro">
@@ -61,15 +71,24 @@
                   assign small = product.featured_image | image_url: width: 480
                   assign large = product.featured_image | image_url: width: 1200
                 else
+                  assign small = ''
+                endif
+                if settings.theme_photos and photo != blank
                   assign small = photo | prepend: 'pose-' | append: '-s.jpg' | asset_url
                   assign large = photo | prepend: 'pose-' | append: '.jpg' | asset_url
+                  assign needle = '|' | append: photo | append: '|'
+                  assign row = catalogue | split: needle | last | split: '|'
+                  assign color = row[5]
+                else
+                  assign photo = ''
+                  assign color = ''
                 endif
                 assign variant = product.selected_or_first_available_variant
                 assign price = variant.price | money
               -%}
               {%- capture facts -%}{% render 'facts', product: product %}{%- endcapture -%}
-              {%- if product.featured_image != blank or photo != blank -%}
-                {% render 'shade-option', group: group, key: key, name: product.title, number: number, facts: facts, price: price, url: product.url, shape: shape, small: small, large: large, variant: variant.id, available: product.available, checked: forloop.first %}
+              {%- if small != blank -%}
+                {% render 'shade-option', group: group, key: key, name: product.title, number: number, facts: facts, price: price, url: product.url, shape: shape, small: small, large: large, photo: photo, color: color, variant: variant.id, available: product.available, checked: forloop.first %}
               {%- endif -%}
             {%- endfor -%}
           {%- else -%}
@@ -83,7 +102,7 @@
                 assign facts = c[4] | append: ', ' | append: c[5] | append: ', ' | append: c[6] | downcase | replace: 'french', 'French'
                 assign price = c[8] | append: ' €'
               -%}
-              {% render 'shade-option', group: group, key: key, name: c[3], number: c[0], facts: facts, price: price, url: routes.all_products_collection_url, shape: shape, small: small, large: large, checked: forloop.first %}
+              {% render 'shade-option', group: group, key: key, name: c[3], number: c[0], facts: facts, price: price, url: routes.all_products_collection_url, shape: shape, small: small, large: large, photo: c[1], color: c[7], checked: forloop.first %}
             {%- endfor -%}
           {%- endif -%}
         </ul>
@@ -117,6 +136,7 @@
     { "type": "text", "id": "title", "label": "Titre", "default": "Touchez une teinte, elle se pose sur la main" },
     { "type": "text", "id": "text", "label": "Texte", "default": "Sets de 32 ongles, kit de pose inclus." },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Toutes les photos doivent avoir le même cadrage. Vide : tous les produits." },
+    { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066", "info": "Photo du thème montrée avant la première pose. Vide : pas d’animation à l’arrivée." },
     { "type": "range", "id": "limit", "label": "Nombre de teintes", "min": 6, "max": 48, "step": 6, "default": 24 }
   ],
   "presets": [{ "name": "Nuancier sur la main" }]

@@ -72,7 +72,7 @@
     try {
       const body = new FormData(form);
       body.append('sections', cartSections().join(','));
-      const data = await postCart(config.cartAdd, body);
+      const [data] = await Promise.all([postCart(config.cartAdd, body), window.Pose?.fly(form)]);
       paintCart(data.sections);
       announce(config.added);
       if (!$('[data-cart-page]')) openDialog('panier');
@@ -306,7 +306,9 @@
       this.addEventListener('change', (event) => { if (this.inputs.includes(event.target)) this.show(event.target); });
       const warm = (event) => {
         const input = $('input', event.target.closest('li') || this);
-        if (event.target.closest('.swatch') && input) new Image().src = input.dataset.large;
+        if (!event.target.closest('.swatch') || !input) return;
+        if (input.dataset.photo && window.Pose) window.Pose.warm(input.dataset.photo);
+        else new Image().src = input.dataset.large;
       };
       this.addEventListener('pointerover', warm);
       this.addEventListener('pointerdown', warm);
@@ -327,8 +329,12 @@
       if (visible.length && !visible.some((input) => input.checked)) { visible[0].checked = true; this.show(visible[0]); }
     }
     show(input) {
-      const { name, number, facts, price, url, variant, available, large, small } = input.dataset;
-      $('.picker__name [data-name]', this).textContent = name;
+      const { name, number, facts, price, url, variant, available, large, small, photo, color } = input.dataset;
+      const label = $('.picker__name [data-name]', this);
+      if (label.textContent !== name) window.Pose?.roll([label, $('[data-price]', this)]);
+      label.textContent = name;
+      if (color) this.style.setProperty('--shade', color);
+      this.dataset.photo = photo || '';
       $('.picker__result [data-number]', this).textContent = number ? `Nº ${number.padStart(2, '0')}. ` : '';
       $('.picker__result [data-facts]', this).textContent = facts ? facts[0].toUpperCase() + facts.slice(1) : '';
       $('.picker__result [data-price]', this).textContent = price;
@@ -339,7 +345,8 @@
       buy.disabled = out || !variant;
       buy.textContent = out ? buy.dataset.tOut : buy.dataset.tAdd;
       showError(this, '');
-      this.paint(small, large, name);
+      if (photo && window.Pose) window.Pose.press(this.stage, photo, name);
+      else this.paint(small, large, name);
     }
     async paint(small, large, alt) {
       this.wanted = large;
@@ -387,13 +394,19 @@
         const url = new URL(link.href);
         url.searchParams.set('section_id', this.dataset.section);
         const next = document.importNode($('product-info', await getHTML(url)), true);
-        const photo = $('.gallery img', next);
+        const hand = $('[data-hand]', next);
+        const before = $('[data-hand] img', this);
+        const photo = hand ? null : $('.gallery img', next);
         if (photo) {
           const image = new Image();
           image.sizes = photo.sizes; image.srcset = photo.srcset; image.src = photo.src;
           await image.decode().catch(() => {});
         }
+        const ref = hand && $('img', hand)?.dataset.pose;
+        const name = hand && $('img', hand)?.alt;
+        if (ref && before && window.Pose) hand.replaceChildren(before.cloneNode());
         this.replaceWith(next);
+        if (ref && before && window.Pose) window.Pose.press(hand, ref, name);
         history.pushState({ sibling: true }, '', link.href);
         shownPath = location.pathname;
         const title = $('h1', next).textContent.trim();

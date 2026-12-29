@@ -27,7 +27,8 @@
         {%- for item in cart.items -%}
           <li class="line">
             <a class="line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
-              {%- if item.image -%}
+              {%- capture photo -%}{% render 'pose-ref', product: item.product %}{%- endcapture -%}
+              {%- if item.image != blank and photo == blank -%}
                 {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '88, 120, 176, 240', sizes: '88px', alt: '' }}
               {%- else -%}
                 {% render 'visual', product: item.product, sizes: '88px', alt: '' %}

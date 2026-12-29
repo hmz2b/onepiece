@@ -1,3 +1,20 @@
+{%- if section.settings.photo != blank -%}
+<pose-scene class="scene" data-photo="{{ section.settings.photo }}">
+  <div class="scene__grid wrap">
+    <div class="scene__sticky">
+      <div class="scene__stage"><div class="hand" data-hand>{% render 'visual', photo: section.settings.base, alt: '', sizes: '(min-width: 990px) 55vw, 100vw' %}</div></div>
+    </div>
+    <div class="scene__text">
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      <ol class="scene__steps">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><h3 class="h3">{{ block.settings.title }}</h3><p class="muted">{{ block.settings.text }}</p></li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</pose-scene>
+{%- else -%}
 <section class="section wrap">
   <div class="section__head"><h2 class="h2">{{ section.settings.title }}</h2></div>
   <ol class="steps">
@@ -12,13 +29,18 @@
     {%- endfor -%}
   </ol>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Étapes de pose",
   "max_blocks": 6,
   "disabled_on": { "groups": ["header", "footer"] },
-  "settings": [{ "type": "text", "id": "title", "label": "Titre", "default": "La pose, en quatre gestes" }],
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "La pose, en quatre gestes" },
+    { "type": "text", "id": "photo", "label": "Modèle posé pendant le défilement", "default": "ewma-101", "info": "Photo du thème, par exemple ewma-101. Vide : liste simple, avec vos photos." },
+    { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066" }
+  ],
   "blocks": [
     {
       "type": "etape",

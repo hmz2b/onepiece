@@ -8,14 +8,15 @@ Thème Online Store 2.0, sans dépendance. Les dossiers du thème sont à la rac
 2. **Produits > Importer**, avec `produits-pose-cherie.csv` : 24 modèles, prix provisoires, stock non suivi.
 3. Mettre la boutique en français : **Paramètres > Langues**.
 
-Le ZIP livré contient les photos des modèles (`assets/pose-*.jpg`). Elles ne sont pas dans ce dépôt, car elles appartiennent au fournisseur : l'archive téléchargée depuis GitHub n'a donc pas de photos.
+Le ZIP livré contient les photos des modèles (`assets/pose-*`). Elles ne sont pas dans ce dépôt, car elles appartiennent au fournisseur : l'archive téléchargée depuis GitHub n'a donc pas de photos.
 
 ## Les photos des modèles
 
 Toutes les images montrent la même main, au même cadrage. Seuls les ongles changent. L'accueil et la fiche produit reposent là-dessus.
 
-- Le thème cherche d'abord la photo du produit dans Shopify. À défaut, il affiche `pose-xxx.jpg`, désignée par l'étiquette `photo-xxx` du produit.
+- Le thème affiche `pose-xxx.jpg` quand le produit porte l'étiquette `photo-xxx`. Sinon, il prend la photo du produit dans Shopify.
 - Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Première photo : la main entière. Seconde : le gros plan.
+- **Animation et teint** : pour les produits qui portent une étiquette `photo-xxx`, le thème utilise ses propres fichiers. `pose-xxx.jpg` est la photo, `-t1`, `-t2`, `-t4` et `-t5` les autres teints de peau, `-n` les ongles seuls, `-o` un ongle détouré. Le réglage **Produits > Mains du thème** coupe le tout et revient aux photos des fiches.
 - Un nouveau modèle doit reprendre le même cadrage carré.
 
 **Étiquettes lues par le thème** : `teinte-07` (numéro), `forme-amande`, `forme-ovale`, `forme-carre`, `forme-squoval`, `longueur-tres-courte`, `longueur-courte`, `longueur-moyenne`, `finition-brillant`, etc. Les liens du menu ouvrent `/collections/all/forme-amande` : aucune collection n'est à créer.

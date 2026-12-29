@@ -4,7 +4,13 @@
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 45vw, 100vw' }}
       {%- else -%}
-        {% render 'visual', photo: section.settings.photo, kind: 'detail', alt: '', sizes: '(min-width: 990px) 45vw, 100vw' %}
+        {%- assign nail = section.settings.photo | prepend: 'pose-' | append: '-o.webp' | asset_url -%}
+        <div class="tray" role="img" aria-label="{{ 'box.tray' | t }}" data-tray>
+          {%- for i in (0..31) -%}
+            {%- assign pair = i | divided_by: 2 | times: 0.024 -%}
+            <span style="--s: {{ 1 | minus: pair }}; --i: {{ i }}"><img src="{{ nail }}" width="260" height="460" alt=""></span>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
     <div class="box__text">
@@ -28,7 +34,7 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "1400 x 1400 px. Idéalement la boîte ouverte, vue de dessus." },
-    { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewsa-006", "info": "Utilisée sans photo, par exemple ewsa-006." },
+    { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewsa-006", "info": "Sans photo, 32 ongles de ce modèle, par exemple ewsa-006." },
     { "type": "text", "id": "title", "label": "Titre", "default": "Tout est dans la boîte" }
   ],
   "blocks": [

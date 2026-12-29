@@ -1,0 +1,124 @@
+/* La main : pose animée, teint, défilement. Tout reste lisible sans JavaScript. */
+:root { --long: 700ms; }
+
+/* Carré de la main, posé sur son cadre comme « object-fit: cover » */
+.picker__stage, .scene__stage { container-type: size; }
+.hand { position: relative; }
+.picker__stage .hand, .scene__stage .hand {
+  --w: max(100cqw, 100cqh); position: absolute; width: var(--w); height: var(--w);
+  left: calc((100cqw - var(--w)) * 0.3); top: calc((100cqh - var(--w)) * 0.25);
+}
+.gallery__item--hand { position: relative; }
+.gallery__item--hand > .hand { width: 100%; height: 100%; }
+.gallery__item--hand > .tones { width: auto; height: auto; }
+.hand > img, .picker__stage .hand > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 1; transition: none; }
+.hand > .hand__base { z-index: 0; }
+.motion .picker:not(.is-posed) .hand__base ~ img { opacity: 0; }
+.hand__patch, .hand__nail { position: absolute; pointer-events: none; background-repeat: no-repeat; }
+.hand__patch { opacity: 0; }
+.hand__nail { opacity: 0; will-change: transform, opacity; }
+.hand__nail > i { position: absolute; inset: 0; background-repeat: no-repeat; }
+.is-crop { transform: scale(1.764); transform-origin: 38.2% 35.8%; }
+
+/* Fond du nuancier : un soupçon de la teinte choisie */
+.picker { --shade: var(--paper); background: color-mix(in srgb, var(--shade) 11%, var(--paper)); transition: background-color var(--long) var(--ease); }
+.picker__name, .picker__result { overflow: clip; overflow-clip-margin: 4px; }
+
+/* Teint */
+.tones { display: inline-flex; align-items: center; min-height: 44px; border-radius: var(--r); background: var(--paper); }
+.tones__label { padding-left: 16px; padding-right: 4px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.tone { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
+.tone span { width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
+.tone[aria-pressed='true'] span { transform: scale(0.8); box-shadow: 0 0 0 5px var(--paper), 0 0 0 7px var(--ink); }
+.tone:active span { transform: scale(0.7); }
+.tones--stage { position: absolute; z-index: 3; right: 12px; bottom: 12px; }
+.page-head__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.page-head__row .tones { background: var(--tint); }
+.page-head__row .tone[aria-pressed='true'] span { box-shadow: 0 0 0 5px var(--tint), 0 0 0 7px var(--ink); }
+@media (max-width: 749px) {
+  .tones__label { padding-left: 12px; }
+  .page-head__row .tones { margin-inline: -4px; }
+}
+
+/* Pastilles : l'ongle détouré */
+.swatch--nail { aspect-ratio: 3 / 4; }
+.swatch--nail img { position: static; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; padding: 4px 0 7px; transform: scale(0.96); transform-origin: 50% 90%; transition: transform var(--slow) var(--ease); }
+input:checked + .swatch--nail img, .swatch--nail.is-current img { transform: scale(1.04); }
+.picker .swatch { background: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+@media (max-width: 989px) { .picker .swatches { grid-template-rows: repeat(2, 72px); } .picker .swatch--nail { height: 72px; width: 56px; } }
+@media (min-width: 990px) { .picker .swatches { min-height: 250px; } }
+@media (hover: hover) and (pointer: fine) { .swatch--nail:hover img { transform: translateY(-1px) scale(1.04); } }
+
+/* Mur d'ongles */
+.wall { padding-block: var(--section); overflow: clip; }
+.wall__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 40px; }
+.wall__row { display: flex; width: max-content; padding-inline: var(--gutter); gap: clamp(8px, 1.6vw, 28px); will-change: transform; }
+.wall__row + .wall__row { margin-top: 24px; }
+.wall__row a { display: grid; justify-items: center; gap: 8px; width: clamp(92px, 11vw, 168px); text-decoration: none; }
+.wall__row img { width: 100%; height: auto; transition: transform var(--long) var(--ease); transform-origin: 50% 100%; }
+.wall__row span { font-size: 15px; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  .wall__row a:hover img { transform: translateY(-14px) rotate(-5deg) scale(1.05); }
+  .wall__row a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+html:not(.motion) .wall__row { width: auto; overflow-x: auto; }
+
+/* La pose, au défilement */
+.scene { display: block; }
+.scene__grid { padding-block: var(--section); }
+.scene__stage { position: relative; overflow: hidden; border-radius: var(--r-media); background: var(--tint); }
+.scene__steps { padding: 0; list-style: none; counter-reset: s; }
+.scene__steps li { counter-increment: s; display: grid; align-content: center; gap: 8px; }
+.scene__steps h3::before { content: counter(s) '. '; }
+@media (min-width: 990px) { .scene__steps h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.12; } }
+.scene__steps p { max-width: 36ch; font-size: 18px; }
+@media (max-width: 989px) {
+  .scene__grid { padding-inline: 0; }
+  .scene__text { padding-inline: var(--gutter); }
+  .scene__sticky { position: sticky; z-index: 1; top: var(--header); padding: 0; background: var(--paper); }
+  .scene__stage { height: 46svh; border-radius: 0; }
+  .scene__text > .h2 { padding-top: 32px; }
+  .scene__steps li { min-height: 44svh; }
+}
+@media (min-width: 990px) {
+  .scene__grid { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: start; }
+  .scene__sticky { position: sticky; top: calc(var(--header) + 24px); }
+  .scene__stage { height: calc(100svh - var(--header) - 48px); min-height: 480px; }
+  .scene__text > .h2 { font-size: clamp(36px, 4vw, 60px); padding-top: 12svh; }
+  .scene__steps li { min-height: 62svh; }
+}
+.motion .scene__steps li { transition: opacity 400ms var(--ease), transform var(--long) var(--ease); }
+.motion .scene.is-live .scene__steps li:not(.is-now) { opacity: 0.25; transform: translateX(16px); }
+html:not(.motion) .scene__steps li { min-height: 0; padding-block: 24px; }
+
+/* Les 32 ongles */
+.box__media:has(.tray) { background: var(--paper); }
+.tray { display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; gap: 2% 1.5%; height: 100%; padding: 9% 8% 7%; align-content: space-evenly; }
+.tray span { display: block; }
+.tray .tray img, .tray img { width: 100%; height: auto; transform: scale(calc(var(--s) * 1.5)); transform-origin: 50% 100%; }
+.motion .tray.is-waiting span { opacity: 0; transform: translateY(-140px) rotate(calc((var(--i) - 16) * 1.6deg)); }
+.motion .tray span { transition: transform 800ms var(--ease) calc(var(--i) * 26ms), opacity 300ms linear calc(var(--i) * 26ms); }
+
+/* Arrivées au défilement : posées par pose.js, seulement sous l'écran */
+.rise { opacity: 0; transform: translateY(36px); }
+.rise.is-in { opacity: 1; transform: none; transition: opacity 600ms var(--ease) var(--wait, 0ms), transform 900ms var(--ease) var(--wait, 0ms); }
+.rise .card__media > img:first-child, .rise .cat__media img { transform: scale(1.14); }
+.rise.is-in .card__media > img:first-child, .rise.is-in .cat__media img { transform: none; transition: transform 1100ms var(--ease) var(--wait, 0ms); }
+.words { display: inline-block; overflow: clip; overflow-clip-margin: 2px; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.words > span { display: inline-block; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card__media img, .cat__media img { transition: transform 900ms var(--ease), opacity var(--slow) var(--ease); }
+  .card:hover .card__media > img:first-child, .cat:hover .cat__media img { transform: scale(1.04); }
+}
+
+/* L'ongle qui part au panier */
+.flight { position: fixed; z-index: 90; left: 0; top: 0; width: 56px; pointer-events: none; }
+.flight img { width: 100%; height: auto; }
+
+/* D'une page à l'autre */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .header { view-transition-name: entete; }
+  ::view-transition-group(pose) { animation-duration: 550ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 250ms; }
+}

@@ -1,0 +1,11 @@
+{%- doc -%}
+  Nom de la photo livrée avec le thème, lu dans l'étiquette « photo-xxx » du produit.
+  Vide si le réglage « Mains du thème » est coupé.
+  @param {product} [product]
+{%- enddoc -%}
+{%- if settings.theme_photos -%}
+  {%- for tag in product.tags -%}
+    {%- assign prefix = tag | slice: 0, 6 -%}
+    {%- if prefix == 'photo-' -%}{{- tag | remove_first: 'photo-' -}}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

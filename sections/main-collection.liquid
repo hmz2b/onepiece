@@ -21,7 +21,10 @@
   endfor
 -%}
 <div class="page-head wrap">
-  <h1 class="h1">{{ heading }}</h1>
+  <div class="page-head__row">
+    <h1 class="h1">{{ heading }}</h1>
+    {%- if settings.theme_photos -%}{% render 'tone-picker' %}{%- endif -%}
+  </div>
   {%- if collection.description != blank -%}<div class="rte muted">{{ collection.description }}</div>{%- endif -%}
 </div>
 {%- paginate collection.products by section.settings.per_page -%}

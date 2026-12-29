@@ -13,7 +13,8 @@
       "tag_bestseller": "best-seller",
       "tag_new": "nouveau",
       "cart_note": false,
-      "support_email": ""
+      "support_email": "",
+      "theme_photos": true
     }
   }
 }

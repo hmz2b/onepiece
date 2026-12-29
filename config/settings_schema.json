@@ -29,6 +29,7 @@
   {
     "name": "Produits",
     "settings": [
+      { "type": "checkbox", "id": "theme_photos", "label": "Mains du thème", "default": true, "info": "Pour les produits avec une étiquette photo-xxx : pose animée et choix du teint. Coupé : photos des fiches produit." },
       { "type": "checkbox", "id": "show_shade", "label": "Afficher le numéro de teinte", "default": true, "info": "Lu dans le métachamp custom.numero_teinte, sinon dans une étiquette comme teinte-07." },
       { "type": "text", "id": "tag_bestseller", "label": "Étiquette du badge Best-seller", "default": "best-seller" },
       { "type": "text", "id": "tag_new", "label": "Étiquette du badge Nouveau", "default": "nouveau" },

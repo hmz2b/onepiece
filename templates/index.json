@@ -5,7 +5,8 @@
       "settings": {
         "title": "Touchez une teinte, elle se pose sur la main",
         "text": "Sets de 32 ongles, kit de pose inclus.",
-        "limit": 24
+        "limit": 24,
+        "base": "ewxs-066"
       }
     },
     "selection": {
@@ -158,7 +159,9 @@
         "etape-4"
       ],
       "settings": {
-        "title": "La pose, en quatre gestes"
+        "title": "La pose, en quatre gestes",
+        "photo": "ewma-101",
+        "base": "ewxs-066"
       }
     },
     "presse": {
@@ -314,10 +317,19 @@
         "title": "Bien choisir ses faux ongles à coller",
         "intro": "<p>Un faux ongle à coller est une capsule déjà mise en forme et colorée. Trois choix comptent : la forme, la longueur et la largeur de la capsule.</p>"
       }
+    },
+    "mur": {
+      "type": "nail-wall",
+      "settings": {
+        "title": "Laquelle est la vôtre ?",
+        "link_label": "Voir la collection",
+        "link": "/collections/all"
+      }
     }
   },
   "order": [
     "nuancier",
+    "mur",
     "selection",
     "formes",
     "boite",

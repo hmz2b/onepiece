@@ -1,6 +1,16 @@
+{%- capture photo -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
+{%- assign skip = 0 -%}
+{%- if photo != blank -%}{%- assign skip = 2 -%}{%- endif -%}
 <product-info class="product wrap" data-url="{{ product.url }}" data-section="{{ section.id }}" data-history>
   <div class="gallery" role="region" aria-label="{{ 'product.gallery' | t }}" data-gallery tabindex="0">
-    {%- for media in product.media -%}
+    {%- if photo != blank -%}
+      <div class="gallery__item gallery__item--hand">
+        <div class="hand" data-hand>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
+        {% render 'tone-picker', class: 'tones--stage' %}
+      </div>
+      <div class="gallery__item">{% render 'visual', photo: photo, kind: 'detail', alt: '' %}</div>
+    {%- endif -%}
+    {%- for media in product.media offset: skip -%}
       {%- assign loading = 'lazy' -%}
       {%- assign priority = 'auto' -%}
       {%- if forloop.first -%}
@@ -20,8 +30,9 @@
         {%- endcase -%}
       </div>
     {%- else -%}
-      <div class="gallery__item">{% render 'visual', product: product, sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high' %}</div>
-      <div class="gallery__item">{% render 'visual', product: product, kind: 'detail', alt: '' %}</div>
+      {%- if photo == blank and product.featured_image != blank -%}
+        <div class="gallery__item">{% render 'visual', product: product, sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high' %}</div>
+      {%- endif -%}
     {%- endfor -%}
   </div>
 

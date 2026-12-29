@@ -147,5 +147,16 @@
     "shapes": "Formes",
     "shades": "Teinte",
     "details": "Voir la fiche"
+  },
+  "tone": {
+    "label": "Votre teint",
+    "t1": "Peau très claire",
+    "t2": "Peau claire",
+    "t3": "Peau mate",
+    "t4": "Peau foncée",
+    "t5": "Peau très foncée"
+  },
+  "box": {
+    "tray": "32 ongles rangés du plus large au plus étroit"
   }
 }

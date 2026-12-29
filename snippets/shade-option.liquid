@@ -10,6 +10,8 @@
   @param {string} shape - Forme, pour les onglets
   @param {string} small - Photo réduite
   @param {string} large - Grande photo
+  @param {string} [photo] - Nom de la photo livrée avec le thème
+  @param {string} [color] - Couleur dominante de l'ongle
   @param {number} [variant] - Variante à ajouter au panier
   @param {boolean} [available]
   @param {boolean} [checked]
@@ -17,9 +19,13 @@
 <li data-shape="{{ shape | escape }}">
   <input class="visually-hidden" type="radio" name="{{ group }}" id="{{ key }}" value="{{ key }}"{% if checked %} checked{% endif %}
     data-name="{{ name | escape }}" data-number="{{ number | escape }}" data-facts="{{ facts | escape }}" data-price="{{ price | escape }}"
-    data-url="{{ url }}" data-large="{{ large }}" data-small="{{ small }}" data-variant="{{ variant }}" data-available="{{ available }}">
-  <label for="{{ key }}" class="swatch" title="{{ name | escape }}">
-    <img src="{{ small }}" width="480" height="480" alt="" loading="lazy">
+    data-photo="{{ photo }}" data-color="{{ color }}" data-url="{{ url }}" data-large="{{ large }}" data-small="{{ small }}" data-variant="{{ variant }}" data-available="{{ available }}">
+  <label for="{{ key }}" class="swatch{% if photo != blank %} swatch--nail{% endif %}" title="{{ name | escape }}">
+    {%- if photo != blank -%}
+      <img src="{{ photo | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="">
+    {%- else -%}
+      <img src="{{ small }}" width="480" height="480" alt="" loading="lazy">
+    {%- endif -%}
     <span class="visually-hidden">{{ name }}</span>
   </label>
 </li>
