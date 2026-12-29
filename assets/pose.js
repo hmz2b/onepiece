@@ -65,7 +65,12 @@
       const src = file(ref);
       const sheet = address(ref, '-n.webp');
       const nails = Promise.race([load(sheet).catch(() => null), new Promise((done) => { setTimeout(done, 900); })]);
-      try { await load(src); } catch { return; }
+      try { await load(src); } catch {
+        // Photo introuvable : la main de départ laisse la place à la photo de la page.
+        $('.hand__base', hand)?.remove();
+        hand.closest('.picker')?.classList.add('is-posed');
+        return;
+      }
       const ready = motion && await nails;
       if (hand.run !== run) return;
       $$('.hand__patch, .hand__nail', hand).forEach((node) => node.remove());
