@@ -21,5 +21,9 @@
 {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
 {{ 'pose.css' | asset_url | stylesheet_tag }}
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+{%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
+{%- assign rows = catalogue | split: '~' -%}
+{%- capture mirrors -%}{%- for row in rows -%}{%- assign c = row | split: '|' -%}{%- if c[3] contains 'Hologramme' -%}{{ c[1] }}:holo {% elsif c[6] == 'Chromé' or c[6] == 'Œil de chat' -%}{{ c[1] }}:chrome {% endif -%}{%- endfor -%}{%- endcapture -%}
+<script>window.poseMirrors = {{ mirrors | strip | json }};</script>
 <script src="{{ 'pose.js' | asset_url }}" defer></script>
 <script src="{{ 'theme.js' | asset_url }}" defer></script>

@@ -1,0 +1,57 @@
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank
+    assign collection = collections.all
+  endif
+  assign sides = 'a,b' | split: ','
+-%}
+{%- capture test -%}{% render 'nail-options', collection: collection, group: 'x' %}{%- endcapture -%}
+{%- assign parts = test | split: '<li' -%}
+{%- if settings.theme_photos and parts.size > 2 and section.settings.left != blank and section.settings.right != blank -%}
+<nail-compare class="versus section">
+  <div class="wrap">
+    <div class="versus__head">
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="versus__grid">
+      <div class="versus__stage" data-stage-compare>
+        <div class="hand" data-hand="b">{% render 'visual', photo: section.settings.right, alt: '', sizes: '(min-width: 990px) 45vw, 100vw' %}</div>
+        <div class="versus__top"><div class="hand" data-hand="a">{% render 'visual', photo: section.settings.left, alt: '', sizes: '(min-width: 990px) 45vw, 100vw' %}</div></div>
+        <span class="versus__line" aria-hidden="true"></span>
+        <input class="visually-hidden" type="range" min="0" max="100" value="39" step="1" aria-label="{{ 'compare.slider' | t }}" data-split>
+        <span class="versus__knob" aria-hidden="true">{% render 'icon', name: 'left' %}{% render 'icon', name: 'right' %}</span>
+        {% render 'tone-picker', class: 'tones--stage' %}
+      </div>
+      {%- for side in sides -%}
+        {%- assign group = 'cote-' | append: side | append: '-' | append: section.id -%}
+        {%- if side == 'a' -%}{%- assign start = section.settings.left -%}{%- else -%}{%- assign start = section.settings.right -%}{%- endif -%}
+        <div class="versus__side versus__side--{{ side }}" data-side="{{ side }}">
+          <div aria-live="polite"><p class="h3" data-name></p><p class="muted" data-facts></p></div>
+          <p class="tnum" data-price></p>
+          <fieldset class="versus__field">
+            <legend class="visually-hidden">{% if side == 'a' %}{{ 'compare.left' | t }}{% else %}{{ 'compare.right' | t }}{% endif %}</legend>
+            <ul class="versus__nails" role="list">{% render 'nail-options', collection: collection, group: group, checked: start %}</ul>
+          </fieldset>
+          <a class="arrow-link" data-link href="{{ collection.url | default: routes.all_products_collection_url }}">{{ 'picker.details' | t }}{% render 'icon', name: 'arrow' %}</a>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</nail-compare>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Comparateur sur la main",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Vous hésitez entre deux ?" },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Choisissez deux modèles et glissez la ligne sur la main." },
+    { "type": "text", "id": "left", "label": "Modèle à gauche", "default": "ewsa-159", "info": "Photo du thème, par exemple ewsa-159." },
+    { "type": "text", "id": "right", "label": "Modèle à droite", "default": "ewsa-006" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Utilise les produits avec une étiquette photo-xxx, 24 au plus. Vide : tous les produits." }
+  ],
+  "presets": [{ "name": "Comparateur sur la main" }]
+}
+{% endschema %}

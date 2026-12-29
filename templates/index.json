@@ -318,19 +318,29 @@
         "intro": "<p>Un faux ongle à coller est une capsule déjà mise en forme et colorée. Trois choix comptent : la forme, la longueur et la largeur de la capsule.</p>"
       }
     },
-    "mur": {
-      "type": "nail-wall",
+    "roue": {
+      "type": "nail-wheel",
       "settings": {
-        "title": "Laquelle est la vôtre ?",
-        "link_label": "Voir la collection",
-        "link": "/collections/all"
+        "title": "Faites tourner le nuancier",
+        "text": "Lancez la roue. Là où elle s’arrête, les ongles se posent.",
+        "photo": "ewso-083"
+      }
+    },
+    "duel": {
+      "type": "nail-compare",
+      "settings": {
+        "title": "Vous hésitez entre deux ?",
+        "text": "Choisissez deux modèles et glissez la ligne sur la main.",
+        "left": "ewsa-159",
+        "right": "ewsa-006"
       }
     }
   },
   "order": [
     "nuancier",
-    "mur",
+    "roue",
     "selection",
+    "duel",
     "formes",
     "boite",
     "pose",

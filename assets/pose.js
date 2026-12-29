@@ -84,11 +84,13 @@
         const clean = () => { if (hand.run === run) $$('.hand__patch, .hand__nail', hand).forEach((node) => node.remove()); };
         next.decode().then(clean, clean);
         picker?.classList.add('is-posed');
+        shine(hand, ref, true);
       };
       if (shown?.dataset.pose === ref && picker?.classList.contains('is-posed')) return;
       if (!ready || !shown || document.hidden) { settle(); return; }
 
       const unit = hand.clientWidth / 100;
+      $('.hand__shine', hand)?.remove();
       const landings = FINGERS.map((finger, index) => {
         const patch = document.createElement('div');
         patch.className = 'hand__patch';
@@ -117,7 +119,7 @@
 
     /* Un ongle part du bouton et rejoint le panier. */
     fly(form) {
-      const scope = form.closest('.picker, .card, product-info');
+      const scope = form.closest('.picker, .wheel, .card, product-info');
       const ref = scope?.dataset.photo || $('[data-pose]', scope || form)?.dataset.pose;
       const target = $('[data-cart-count]')?.parentElement;
       if (!motion || !ref || !target || document.hidden) return null;
@@ -154,6 +156,42 @@
       nodes.forEach((node, index) => node.animate([{ opacity: 0, transform: 'translateY(70%)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: index * 50, easing: EASE, fill: 'backwards' }));
     },
   };
+
+  /* ---------- Reflet : une lumière qui glisse sur les ongles, plus vive sur les chromés ---------- */
+  const mirrors = Object.fromEntries((window.poseMirrors || '').split(' ').map((item) => item.split(':')));
+  const lit = new Set();
+  const light = { goal: 0, now: 0, live: false, pointer: 0, tilt: 0 };
+  const paintLight = (node) => {
+    if (!node.isConnected) { lit.delete(node); return; }
+    const span = node.parentElement.clientWidth * 0.242;
+    node.firstElementChild.style.transform = `translateX(${((light.now % 1) * span).toFixed(1)}px)`;
+  };
+  const moveLight = () => {
+    light.now += (light.goal - light.now) * 0.09;
+    lit.forEach(paintLight);
+    light.live = Math.abs(light.goal - light.now) > 0.002 && lit.size > 0;
+    if (light.live) requestAnimationFrame(moveLight);
+  };
+  const aimLight = () => {
+    light.goal = light.pointer + light.tilt + (scrollY / innerHeight) * 0.9;
+    if (!light.live && lit.size) { light.live = true; requestAnimationFrame(moveLight); }
+  };
+  const watchLight = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) { lit.add(target); paintLight(target); } else lit.delete(target);
+  }));
+  function shine(hand, ref, glint) {
+    if (!motion || !CSS.supports('mask-size', '1px')) return;
+    const old = $('.hand__shine', hand);
+    if (old) { lit.delete(old); watchLight.unobserve(old); old.remove(); }
+    const node = document.createElement('div');
+    node.className = `hand__shine ${mirrors[ref] ? `hand__shine--${mirrors[ref]}` : ''}`;
+    node.style.maskImage = `url("${address(ref, '-n.webp')}")`;
+    node.append(document.createElement('i'));
+    hand.append(node);
+    watchLight.observe(node);
+    if (glint) node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+    if (glint) node.firstElementChild.animate([{ translate: '-18% 0' }, { translate: '0 0' }], { duration: 1300, easing: EASE });
+  }
 
   /* ---------- Teint ---------- */
   const KEY = 'pose-teint';
@@ -221,6 +259,262 @@
     if (tones) paintTones();
   }).observe(document.body, { childList: true, subtree: true });
 
+  /* ---------- Fiche courte, commune à la roue et au comparateur ---------- */
+  const describe = (scope, input) => {
+    const { name, facts, price, url, variant, available, photo: ref } = input.dataset;
+    const put = (key, value) => { const node = $(`[data-${key}]`, scope); if (node && node.textContent !== value) node.textContent = value; };
+    put('name', name);
+    put('facts', facts ? facts[0].toUpperCase() + facts.slice(1) : '');
+    put('price', price);
+    $('[data-link]', scope).href = url;
+    scope.dataset.photo = ref;
+    const buy = $('[data-buy]', scope);
+    if (!buy) return;
+    $('[data-variant-input]', scope).value = variant;
+    buy.disabled = !variant || available === 'false';
+    buy.textContent = variant && available === 'false' ? buy.dataset.tOut : buy.dataset.tAdd;
+    const error = $('[data-error]', scope);
+    error.hidden = true;
+  };
+
+  /* ---------- Roue de nuancier ---------- */
+  if (!customElements.get('nail-wheel')) customElements.define('nail-wheel', class extends HTMLElement {
+    connectedCallback() {
+      if (this.items) return;
+      this.items = $$('.wheel__ring li', this);
+      if (!this.items.length) return;
+      this.inputs = this.items.map((item) => $('input', item));
+      this.step = 360 / this.items.length;
+      this.hand = $('[data-hand]', this);
+      this.stage = $('[data-wheel]', this);
+      this.disc = $('.wheel__disc', this);
+      this.index = Math.max(0, this.inputs.findIndex((input) => input.checked));
+      this.posed = $('img', this.hand).dataset.pose;
+      this.angle = this.goal = -this.index * this.step;
+      this.speed = 0;
+      this.spread = motion ? 0 : 1;
+      this.panel = $('.wheel__panel', this);
+      this.tell(this.index);
+      this.draw();
+      this.addEventListener('change', (event) => { const next = this.inputs.indexOf(event.target); if (next >= 0) this.turnTo(next); });
+      this.addEventListener('click', (event) => {
+        const turn = event.target.closest('[data-turn]');
+        if (turn) this.turnTo(Math.round(-this.goal / this.step) + Number(turn.dataset.turn), true);
+      });
+      this.grab();
+      if (!motion) return;
+      const open = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        open.disconnect();
+        this.opening = performance.now();
+        this.run();
+      }, { threshold: 0.3 });
+      open.observe(this.stage);
+    }
+    tell(place) {
+      describe(this.panel, this.inputs[place]);
+      this.dataset.photo = this.inputs[place].dataset.photo;
+    }
+    /* Une place dans la liste, ou un cran de plus ou de moins (steps). */
+    turnTo(place, steps) {
+      if (steps) this.goal = -place * this.step;
+      else {
+        const gap = ((-place * this.step - this.goal) % 360 + 540) % 360 - 180;
+        this.goal += gap;
+      }
+      if (!motion) { this.angle = this.goal; this.draw(); this.land(); return; }
+      this.run();
+    }
+    grab() {
+      let last = null; let moved = 0; let trail = [];
+      const at = (event) => {
+        const box = this.disc.getBoundingClientRect();
+        return Math.atan2(event.clientY - box.top - box.height / 2, event.clientX - box.left - box.width / 2) * 180 / Math.PI;
+      };
+      this.stage.addEventListener('pointerdown', (event) => {
+        if (event.button) return;
+        last = at(event); moved = 0; trail = [];
+      });
+      this.stage.addEventListener('pointermove', (event) => {
+        if (last === null) return;
+        const now = at(event);
+        const delta = ((now - last) % 360 + 540) % 360 - 180;
+        last = now;
+        moved += Math.abs(delta);
+        if (moved < 1.2) return;
+        if (!this.held) { this.held = true; this.stage.setPointerCapture(event.pointerId); this.classList.add('is-held'); }
+        this.angle += delta; this.goal = this.angle; this.speed = 0;
+        trail.push([event.timeStamp, this.angle]);
+        trail = trail.filter(([time]) => event.timeStamp - time < 100);
+        this.draw();
+      });
+      const drop = (event) => {
+        last = null;
+        if (!this.held) return;
+        this.held = false;
+        this.classList.remove('is-held');
+        const [first] = trail; const end = trail.at(-1);
+        const rate = trail.length > 1 && event.timeStamp - end[0] < 80 ? (end[1] - first[1]) / Math.max(8, end[0] - first[0]) * 1000 : 0;
+        this.speed = motion ? Math.max(-900, Math.min(900, rate)) : 0;
+        this.goal = Math.round((this.angle + this.speed * 0.38) / this.step) * this.step;
+        if (motion) this.run(); else { this.angle = this.goal; this.draw(); this.land(); }
+      };
+      this.stage.addEventListener('pointerup', drop);
+      this.stage.addEventListener('pointercancel', drop);
+      // Le relâché d'un tour de roue n'est pas un choix.
+      this.stage.addEventListener('click', (event) => { if (moved >= 1.2) { event.preventDefault(); event.stopPropagation(); moved = 0; } }, true);
+    }
+    run() {
+      if (this.running) return;
+      this.running = true;
+      let before = performance.now();
+      const frame = (time) => {
+        const lapse = Math.min(0.034, Math.max(0.001, (time - before) / 1000));
+        before = time;
+        if (this.opening) {
+          const t = Math.min(1, Math.max(0, (time - this.opening) / 1500));
+          this.spread = 1 - (1 - t) ** 4;
+          if (t === 1) this.opening = 0;
+        }
+        if (!this.held) {
+          // Ressort sans rebond, plus souple quand la roue est loin du cran.
+          this.speed += ((this.goal - this.angle) * 42 - this.speed * 12.5) * lapse;
+          this.angle += this.speed * lapse;
+        }
+        const rest = Math.abs(this.goal - this.angle) < 0.05 && Math.abs(this.speed) < 0.5;
+        if (rest && !this.held) { this.angle = this.goal; this.speed = 0; }
+        this.draw();
+        if (!this.held && Math.abs(this.goal - this.angle) < this.step * 0.35) this.land();
+        if ((!rest || this.opening) && !this.held) requestAnimationFrame(frame); else this.running = false;
+      };
+      requestAnimationFrame(frame);
+    }
+    draw() {
+      const count = this.items.length;
+      const size = this.disc.clientWidth;
+      const front = ((Math.round(-this.angle / this.step) % count) + count) % count;
+      this.items.forEach((item, place) => {
+        const turn = ((place * this.step + this.angle) % 360 + 540) % 360 - 180;
+        const near = Math.max(0, 1 - Math.abs(turn) / (this.step * 1.4));
+        const rise = near * near * (3 - 2 * near);
+        item.style.transform = `rotate(${(turn * this.spread).toFixed(3)}deg) translateY(${(-size * (0.418 + rise * 0.028)).toFixed(1)}px) scale(${(1 + rise * 0.34).toFixed(3)})`;
+        item.style.zIndex = place === front ? 2 : 1;
+      });
+      if (front !== this.index) {
+        this.index = front;
+        this.tell(front);
+      }
+    }
+    land() {
+      const count = this.items.length;
+      const place = ((Math.round(-this.goal / this.step) % count) + count) % count;
+      const input = this.inputs[place];
+      input.checked = true;
+      if (this.posed === input.dataset.photo) return;
+      this.posed = input.dataset.photo;
+      Pose.press(this.hand, this.posed, input.dataset.name);
+    }
+  });
+
+  /* ---------- Comparateur : la ligne suit l'axe des doigts ---------- */
+  const LEAN = 0.42;
+  if (!customElements.get('nail-compare')) customElements.define('nail-compare', class extends HTMLElement {
+    connectedCallback() {
+      if (this.stage) return;
+      this.stage = $('[data-stage-compare]', this);
+      this.range = $('[data-split]', this);
+      this.top = $('.versus__top', this);
+      this.line = $('.versus__line', this);
+      this.knob = $('.versus__knob', this);
+      this.range.addEventListener('input', () => { this.sweep = null; this.split(Number(this.range.value)); });
+      $$('[data-side]', this).forEach((side) => {
+        const hand = $(`[data-hand="${side.dataset.side}"]`, this);
+        const current = $('input:checked', side) || $('input', side);
+        if (!current) return;
+        current.checked = true;
+        describe(side, current);
+        if ($('img', hand).dataset.pose !== current.dataset.photo) Pose.press(hand, current.dataset.photo, current.dataset.name);
+        side.addEventListener('change', (event) => {
+          describe(side, event.target);
+          this.reveal(side.dataset.side);
+          Pose.press(hand, event.target.dataset.photo, event.target.dataset.name);
+        });
+        const list = $('.versus__nails', side);
+        const item = current.closest('li');
+        list.scrollLeft = item.offsetLeft - list.clientWidth / 2 + item.offsetWidth / 2;
+      });
+      this.drag();
+      this.split(Number(this.range.value));
+      if (!motion) return;
+      this.split(100);
+      const show = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        show.disconnect();
+        this.glide(100, Number(this.range.value), 1500);
+      }, { threshold: 0.5 });
+      show.observe(this.stage);
+    }
+    split(value) {
+      this.value = value;
+      const middle = value * 1.42 - 21;
+      const high = middle - 50 * LEAN; const low = middle + 50 * LEAN;
+      this.top.style.clipPath = `polygon(-60% 0, ${high}% 0, ${low}% 100%, -60% 100%)`;
+      this.line.style.transform = `translateX(${middle / 100 * this.stage.clientWidth}px) rotate(${-Math.atan(LEAN)}rad)`;
+      // La poignée reste dans la photo.
+      const x = Math.min(94, Math.max(6, middle + 16 * LEAN));
+      this.knob.style.transform = `translate(${x / 100 * this.stage.clientWidth}px, ${0.66 * this.stage.clientWidth}px) translate(-50%, -50%)`;
+    }
+    glide(from, to, time) {
+      const token = this.sweep = {};
+      const start = performance.now();
+      const frame = (now) => {
+        if (this.sweep !== token) return;
+        const t = Math.min(1, Math.max(0, (now - start) / time));
+        this.split(from + (to - from) * (1 - (1 - t) ** 4));
+        if (t < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+    /* On choisit un modèle presque caché : la ligne lui fait de la place. */
+    reveal(side) {
+      const shown = side === 'a' ? this.value : 100 - this.value;
+      if (shown > 38) return;
+      const next = side === 'a' ? 55 : 39;
+      this.range.value = next;
+      if (motion) this.glide(this.value, next, 700); else this.split(next);
+    }
+    drag() {
+      let held = false; let start = null;
+      const follow = (event) => {
+        const box = this.stage.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width * 100;
+        const y = (event.clientY - box.top) / box.height * 100;
+        const value = Math.min(100, Math.max(0, (x - (y - 50) * LEAN + 21) / 1.42));
+        this.range.value = value;
+        this.split(value);
+      };
+      this.stage.addEventListener('pointerdown', (event) => {
+        if (event.button || event.target.closest('[data-tones]')) return;
+        this.sweep = null;
+        start = [event.clientX, event.clientY];
+        // À la souris, la ligne vient tout de suite ; au doigt, on attend de savoir si la page défile.
+        if (event.pointerType === 'mouse') { event.preventDefault(); this.range.focus({ preventScroll: true }); held = true; this.stage.setPointerCapture(event.pointerId); follow(event); }
+      });
+      this.stage.addEventListener('pointermove', (event) => {
+        if (!start) return;
+        if (!held && Math.abs(event.clientX - start[0]) > 5) { held = true; this.stage.setPointerCapture(event.pointerId); }
+        if (held) follow(event);
+      });
+      const drop = (event) => { if (start && !held && event.type === 'pointerup') follow(event); held = false; start = null; };
+      this.stage.addEventListener('pointerup', drop);
+      this.stage.addEventListener('pointercancel', drop);
+    }
+  });
+  addEventListener('resize', () => {
+    $$('nail-wheel').forEach((node) => node.disc && node.draw());
+    $$('nail-compare').forEach((node) => node.split(node.value));
+  });
+
   if (!motion) return;
 
   /* ---------- Arrivées ---------- */
@@ -264,6 +558,29 @@
   const first = $('.picker h1');
   if (first) words(first);
   $$('.picker .swatches li').forEach((node, index) => node.animate([{ opacity: 0, transform: 'translateY(-28px) rotate(-6deg)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 250 + index * 24, easing: EASE, fill: 'backwards' }));
+
+  /* ---------- Lumière : pointeur, inclinaison, défilement ---------- */
+  const wake = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    wake.unobserve(target);
+    const image = $$('img', target).at(-1);
+    if (image?.dataset.pose && !$('.hand__shine, .hand__nail', target)) shine(target, image.dataset.pose, true);
+  }), { rootMargin: '200px' });
+  $$('[data-hand]').filter((hand) => !hand.closest('pose-scene')).forEach((hand) => wake.observe(hand));
+  addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    light.pointer = (event.clientX / innerWidth) * 1.3 + (event.clientY / innerHeight) * 0.5;
+    aimLight();
+  }, { passive: true });
+  addEventListener('scroll', aimLight, { passive: true });
+  // Sur iPhone, l'inclinaison demande une autorisation : on ne la demande pas, le défilement suffit.
+  if (window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission && matchMedia('(pointer: coarse)').matches) {
+    addEventListener('deviceorientation', (event) => {
+      if (event.gamma === null) return;
+      light.tilt = event.gamma / 40 + event.beta / 60;
+      aimLight();
+    }, { passive: true });
+  }
 
   /* ---------- Défilement ---------- */
   const mix = (a, b, t) => a + (b - a) * t;

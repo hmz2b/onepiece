@@ -1,0 +1,57 @@
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank
+    assign collection = collections.all
+  endif
+  assign group = 'roue-' | append: section.id
+-%}
+{%- capture items -%}{% render 'nail-options', collection: collection, group: group, checked: section.settings.photo %}{%- endcapture -%}
+{%- assign parts = items | split: '<li' -%}
+{%- assign count = parts.size | minus: 1 -%}
+{%- if settings.theme_photos and count > 5 and section.settings.photo != blank -%}
+<nail-wheel class="wheel" style="--n: {{ count }}">
+  <div class="wheel__grid wrap">
+    <div class="wheel__stage" data-wheel>
+      <div class="wheel__disc">
+        <div class="wheel__hand"><div class="hand" data-hand>{% render 'visual', photo: section.settings.photo, alt: '', sizes: '(min-width: 990px) 40vw, 100vw' %}</div></div>
+        <fieldset class="wheel__ring">
+          <legend class="visually-hidden">{{ 'picker.shades' | t }}</legend>
+          <ul role="list">{{ items }}</ul>
+        </fieldset>
+      </div>
+    </div>
+    <div class="wheel__panel">
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<p class="muted wheel__text">{{ section.settings.text }}</p>{%- endif -%}
+      <div class="wheel__result">
+        <div aria-live="polite"><p class="h3" data-name></p><p class="muted" data-facts></p></div>
+        <p class="tnum" data-price></p>
+      </div>
+      <div class="wheel__actions">
+        <button type="button" class="icon-btn icon-btn--line" data-turn="-1" aria-label="{{ 'wheel.previous' | t }}">{% render 'icon', name: 'left' %}</button>
+        <button type="button" class="icon-btn icon-btn--line" data-turn="1" aria-label="{{ 'wheel.next' | t }}">{% render 'icon', name: 'right' %}</button>
+        <form method="post" action="{{ routes.cart_add_url }}" data-ajax-cart="true">
+          <input type="hidden" name="id" value="" data-variant-input>
+          <button type="submit" class="btn btn--primary" data-buy data-t-add="{{ 'product.add_to_cart' | t }}" data-t-out="{{ 'product.sold_out' | t }}" disabled>{{ 'product.add_to_cart' | t }}</button>
+          <p class="form-error" role="alert" data-error hidden></p>
+        </form>
+      </div>
+      <a class="arrow-link" data-link href="{{ collection.url | default: routes.all_products_collection_url }}">{{ 'picker.details' | t }}{% render 'icon', name: 'arrow' %}</a>
+    </div>
+  </div>
+</nail-wheel>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Roue de nuancier",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Faites tourner le nuancier" },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Lancez la roue. Là où elle s’arrête, les ongles se posent." },
+    { "type": "text", "id": "photo", "label": "Modèle au départ", "default": "ewso-083", "info": "Photo du thème, par exemple ewso-083." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Utilise les produits avec une étiquette photo-xxx, 24 au plus. Vide : tous les produits." }
+  ],
+  "presets": [{ "name": "Roue de nuancier" }]
+}
+{% endschema %}

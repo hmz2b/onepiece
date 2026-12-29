@@ -158,5 +158,14 @@
   },
   "box": {
     "tray": "32 ongles rangés du plus large au plus étroit"
+  },
+  "wheel": {
+    "previous": "Modèle précédent",
+    "next": "Modèle suivant"
+  },
+  "compare": {
+    "slider": "Déplacer la séparation",
+    "left": "Modèle à gauche",
+    "right": "Modèle à droite"
   }
 }

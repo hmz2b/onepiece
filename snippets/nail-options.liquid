@@ -1,0 +1,30 @@
+{% doc %}
+  Liste d'ongles détourés à choisir (roue et comparateur). Sans produits, montre les 24 modèles livrés.
+  @param {collection} [collection]
+  @param {string} group - Nom commun aux boutons radio
+  @param {string} [checked] - Nom de la photo choisie au départ ; vide : la première
+{% enddoc %}
+{%- liquid
+  assign n = 0
+  assign max = 24
+-%}
+{%- if collection.products_count > 0 -%}
+  {%- for product in collection.products limit: 50 -%}
+    {%- capture photo -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
+    {%- if photo != blank and n < max -%}
+      {%- capture facts -%}{% render 'facts', product: product %}{%- endcapture -%}
+      {%- assign variant = product.selected_or_first_available_variant -%}
+      <li style="--i: {{ n }}"><input class="visually-hidden" type="radio" name="{{ group }}" id="{{ group }}-{{ n }}" value="{{ photo }}"{% if photo == checked or checked == blank and n == 0 %} checked{% endif %} data-photo="{{ photo }}" data-name="{{ product.title | escape }}" data-facts="{{ facts | escape }}" data-price="{{ variant.price | money | escape }}" data-url="{{ product.url }}" data-variant="{{ variant.id }}" data-available="{{ product.available }}"><label for="{{ group }}-{{ n }}" title="{{ product.title | escape }}"><img src="{{ photo | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="" loading="lazy" draggable="false"><span class="visually-hidden">{{ product.title }}</span></label></li>
+      {%- assign n = n | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
+  {%- assign rows = catalogue | split: '~' -%}
+  {%- for row in rows limit: max -%}
+    {%- assign c = row | split: '|' -%}
+    {%- assign facts = c[4] | append: ', ' | append: c[5] | append: ', ' | append: c[6] | downcase | replace: 'french', 'French' -%}
+    <li style="--i: {{ n }}"><input class="visually-hidden" type="radio" name="{{ group }}" id="{{ group }}-{{ n }}" value="{{ c[1] }}"{% if c[1] == checked or checked == blank and n == 0 %} checked{% endif %} data-photo="{{ c[1] }}" data-name="{{ c[3] | escape }}" data-facts="{{ facts }}" data-price="{{ c[8] }} €" data-url="{{ routes.all_products_collection_url }}" data-variant="" data-available="false"><label for="{{ group }}-{{ n }}" title="{{ c[3] | escape }}"><img src="{{ c[1] | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="" loading="lazy" draggable="false"><span class="visually-hidden">{{ c[3] }}</span></label></li>
+    {%- assign n = n | plus: 1 -%}
+  {%- endfor -%}
+{%- endif -%}
