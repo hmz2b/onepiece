@@ -33,14 +33,14 @@
       {% render 'visual', photo: first_row[1], alt: first_row[3], sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}
     {%- endif -%}
     </div>
-    {%- if first_photo != blank -%}{% render 'tone-picker', class: 'tones--stage' %}{%- endif -%}
   </div>
   <div class="picker__panel">
     <div class="picker__intro">
-      <h1 class="h1">{{ section.settings.title }}</h1>
+      <h2 class="h1">{{ section.settings.title }}</h2>
       {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
     </div>
 
+    {%- if first_photo != blank -%}{% render 'tone-picker' %}{%- endif -%}
     <div class="picker__choice">
       <div class="tabs" role="group" aria-label="{{ 'picker.shapes' | t }}">
         <button type="button" class="tab" data-shape-tab="" aria-pressed="true">{{ 'picker.all' | t }}</button>
@@ -49,7 +49,7 @@
         {%- endfor -%}
       </div>
       <fieldset class="picker__field">
-        <legend class="visually-hidden">{{ 'picker.shades' | t }}</legend>
+        <legend class="picker__step">{{ 'picker.shades' | t }}</legend>
         <ul class="swatches" role="list" data-swatches>
           {%- if has_products -%}
             {%- for product in collection.products limit: section.settings.limit -%}
@@ -109,6 +109,8 @@
       </fieldset>
     </div>
 
+    {%- if first_photo != blank and section.settings.jewels -%}{% render 'jewel-picker' %}{%- endif -%}
+
     <div class="picker__result">
       <div aria-live="polite">
         <p class="picker__name h3"><span data-name>{% if has_products %}{{ first.title }}{% else %}{{ first_row[3] }}{% endif %}</span></p>
@@ -130,15 +132,16 @@
 
 {% schema %}
 {
-  "name": "Nuancier sur la main",
+  "name": "Composez votre main",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "text", "id": "title", "label": "Titre", "default": "Touchez une teinte, elle se pose sur la main" },
-    { "type": "text", "id": "text", "label": "Texte", "default": "Sets de 32 ongles, kit de pose inclus." },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Composez votre main" },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Votre teint, vos ongles, vos bijoux. La main change sous vos yeux." },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Toutes les photos doivent avoir le même cadrage. Vide : tous les produits." },
     { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066", "info": "Photo du thème montrée avant la première pose. Vide : pas d’animation à l’arrivée." },
+    { "type": "checkbox", "id": "jewels", "label": "Proposer des bijoux à essayer", "default": true },
     { "type": "range", "id": "limit", "label": "Nombre de teintes", "min": 6, "max": 48, "step": 6, "default": 24 }
   ],
-  "presets": [{ "name": "Nuancier sur la main" }]
+  "presets": [{ "name": "Composez votre main" }]
 }
 {% endschema %}

@@ -3,7 +3,7 @@
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'banner__img', alt: '' }}
     {%- else -%}
-      {% render 'nail-fan', refs: section.settings.nails %}
+      {% render 'hand-cut', refs: section.settings.nails, jewels: 'jonc-or' %}
     {%- endif -%}
     <span class="banner__text">
       {%- if section.settings.label != blank -%}<span class="small">{{ section.settings.label }}</span>{%- endif -%}
@@ -19,7 +19,7 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "2400 x 900 px. Sans photo, des ongles du thème." },
-    { "type": "text", "id": "nails", "label": "Ongles montrés sans photo", "default": "ewss-029,ewxs-066,ewsa-006,ewss-031d,ewss-032d" },
+    { "type": "text", "id": "nails", "label": "Modèle porté, sans photo", "default": "ewss-029" },
     { "type": "text", "id": "label", "label": "Petite ligne" },
     { "type": "text", "id": "title", "label": "Titre", "default": "La French, en cinq versions" },
     { "type": "text", "id": "button", "label": "Lien", "default": "Voir les French" },

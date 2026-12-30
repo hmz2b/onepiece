@@ -1,5 +1,6 @@
 {
   "general": {
+    "photo_credit_html": "Main : d’après une photo de <a href=\"https://www.flickr.com/photos/majuferronato/4629219815\" rel=\"noopener\">Marjorie Ferronato</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/deed.fr\" rel=\"noopener\">CC BY 2.0</a>, retouchée. Ongles, teints et bijoux simulés.",
     "skip": "Aller au contenu",
     "menu": "Menu",
     "close": "Fermer",
@@ -56,7 +57,8 @@
     },
     "free_shipping": "Livraison offerte dès {{ amount }}.",
     "photo_worn": "Photo sur la main",
-    "photo_set": "Le set à plat",
+    "photo_set": "Les 32 ongles du set",
+    "photo_mood": "Photo avec bijoux",
     "photo_close": "Gros plan",
     "photo_n": "Photo {{ number }}"
   },
@@ -94,8 +96,8 @@
     "all": "Tous les ongles",
     "shape": "Forme {{ shape }}",
     "view": "Affichage",
-    "view_set": "Les ongles",
-    "view_worn": "Sur la main",
+    "view_bare": "Sans bijoux",
+    "view_worn": "Avec bijoux",
     "lead_all": "32 ongles et le kit de pose dans chaque set.",
     "lead_amande": "Une pointe arrondie, qui allonge les doigts.",
     "lead_ovale": "Une courbe régulière, proche de l’ongle naturel.",
@@ -165,7 +167,7 @@
   "picker": {
     "all": "Toutes",
     "shapes": "Formes",
-    "shades": "Teinte",
+    "shades": "Vos ongles",
     "details": "Voir la fiche"
   },
   "tone": {
@@ -175,6 +177,18 @@
     "t3": "Peau mate",
     "t4": "Peau foncée",
     "t5": "Peau très foncée"
+  },
+  "jewel": {
+    "label": "Bijoux",
+    "try": "Essayer des bijoux sur la main",
+    "metal": "Métal",
+    "or": "Doré",
+    "argent": "Argenté",
+    "solitaire": "Solitaire",
+    "jonc": "Jonc",
+    "duo": "Duo fin",
+    "phalange": "Phalange",
+    "note": "Pour l’essayage : les bijoux ne sont pas vendus."
   },
   "box": {
     "tray": "32 ongles rangés du plus large au plus étroit"

@@ -11,7 +11,7 @@
             "text": "32 ongles et le kit de pose dans chaque set.",
             "button": "Voir les sets",
             "link": "/collections/all",
-            "nails": "ewso-085,ewsa-159,ewsa-006,ewsa-164,ewma-101,ewso-080,ewsa-024",
+            "nails": "ewsa-164",
             "background": "#5a1020",
             "text_color": "paper"
           }
@@ -24,7 +24,7 @@
             "text": "3 sets : -15 %. 4 sets : -20 %. 6 sets : -30 %.",
             "button": "Composer un lot",
             "link": "/collections/all?view=lot",
-            "nails": "ewxs-133,ewma-102,ewss-032d,ewso-083,ewss-029,ewsa-165",
+            "nails": "ewso-083",
             "background": "#33272b",
             "text_color": "paper"
           }
@@ -69,7 +69,7 @@
         "title": "La French, en cinq versions",
         "button": "Voir les French",
         "link": "/collections/all/finition-french",
-        "nails": "ewss-029,ewxs-066,ewsa-006,ewss-031d,ewss-032d",
+        "nails": "ewsa-006",
         "background": "#e6d5d1",
         "color": "#1f1b16"
       }
@@ -83,7 +83,7 @@
             "title": "Amande",
             "text": "Une pointe arrondie, qui allonge les doigts.",
             "link": "/collections/all/forme-amande",
-            "nails": "ewsa-164,ewma-101,ewsa-006",
+            "nails": "ewma-101",
             "background": "#e6d5d1"
           }
         },
@@ -93,7 +93,7 @@
             "title": "Ovale",
             "text": "Une courbe régulière, proche de l’ongle naturel.",
             "link": "/collections/all/forme-ovale",
-            "nails": "ewso-080,ewso-085,ewso-084",
+            "nails": "ewso-080",
             "background": "#dfe3d8"
           }
         },
@@ -103,7 +103,7 @@
             "title": "Carré",
             "text": "Un bout droit, aux angles nets.",
             "link": "/collections/all/forme-carre",
-            "nails": "ewss-029,ewss-031d,ewss-032d",
+            "nails": "ewss-029",
             "background": "#e1dbe4"
           }
         },
@@ -113,7 +113,7 @@
             "title": "Squoval",
             "text": "Un carré adouci, très court.",
             "link": "/collections/all/forme-squoval",
-            "nails": "ewxs-133,ewxs-066,ewxs-131",
+            "nails": "ewxs-133",
             "background": "#ece2d0"
           }
         }
@@ -131,10 +131,11 @@
     "essai": {
       "type": "shade-picker",
       "settings": {
-        "title": "Essayez-les sur la main",
-        "text": "Touchez un modèle, il se pose. Changez aussi le teint.",
+        "title": "Composez votre main",
+        "text": "Votre teint, vos ongles, vos bijoux. La main change sous vos yeux.",
         "limit": 24,
-        "base": "ewxs-066"
+        "base": "ewxs-066",
+        "jewels": true
       }
     },
     "longueur": {
@@ -145,7 +146,7 @@
           "settings": {
             "title": "Courte",
             "text": "La capsule dépasse à peine le doigt.",
-            "nails": "ewxs-133,ewsa-164,ewso-080",
+            "nails": "ewxs-066",
             "background": "#f5f3ef",
             "rows": "Formes | Amande, ovale, carré, squoval\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
             "button": "Voir les sets courts",
@@ -157,7 +158,7 @@
           "settings": {
             "title": "Moyenne",
             "text": "La forme se voit mieux. Comptez un temps d’habitude pour les gestes fins.",
-            "nails": "ewma-099,ewma-101,ewma-102",
+            "nails": "ewma-102",
             "background": "#f5f3ef",
             "rows": "Formes | Amande\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
             "button": "Voir les sets moyens",
@@ -316,11 +317,11 @@
   "order": [
     "diapo",
     "phrase",
+    "essai",
     "presse",
     "sets",
     "french",
     "formes",
-    "essai",
     "longueur",
     "clientes",
     "chromes",

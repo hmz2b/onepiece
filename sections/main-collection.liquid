@@ -21,20 +21,20 @@
   endfor
 -%}
 {%- liquid
-  assign nails = 'ewsa-164,ewsa-006,ewso-080,ewma-101,ewxs-133'
+  assign nails = 'ewsa-164'
   assign lead = ''
   case picked
     when 'forme-amande'
-      assign nails = 'ewsa-164,ewma-101,ewsa-006,ewma-102,ewsa-024'
+      assign nails = 'ewsa-164'
       assign lead = 'collection.lead_amande' | t
     when 'forme-ovale'
-      assign nails = 'ewso-080,ewso-085,ewso-083,ewso-084,ewso-082'
+      assign nails = 'ewso-080'
       assign lead = 'collection.lead_ovale' | t
     when 'forme-carre'
-      assign nails = 'ewss-029,ewss-031d,ewss-032d'
+      assign nails = 'ewss-029'
       assign lead = 'collection.lead_carre' | t
     when 'forme-squoval'
-      assign nails = 'ewxs-066,ewxs-133,ewxs-131,ewxs-128'
+      assign nails = 'ewxs-066'
       assign lead = 'collection.lead_squoval' | t
     when blank
       assign lead = 'collection.lead_all' | t
@@ -44,7 +44,7 @@
   {%- if collection.image != blank and picked == blank -%}
     {{ collection.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'cover__img', alt: '' }}
   {%- else -%}
-    {% render 'nail-fan', refs: nails, loading: 'eager' %}
+    {% render 'hand-cut', refs: nails, loading: 'eager', jewels: 'duo-or,phalange-or' %}
   {%- endif -%}
   <div class="cover__in wrap">
     <nav class="crumbs small" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ heading }}</span></nav>
@@ -65,7 +65,7 @@
   {%- if settings.theme_photos -%}
     <div class="viewbar wrap js-only">
       <div class="segments" role="group" aria-label="{{ 'collection.view' | t }}">
-        <button type="button" class="segment" data-view="set" aria-pressed="true">{{ 'collection.view_set' | t }}</button>
+        <button type="button" class="segment" data-view="bare" aria-pressed="true">{{ 'collection.view_bare' | t }}</button>
         <button type="button" class="segment" data-view="worn" aria-pressed="false">{{ 'collection.view_worn' | t }}</button>
       </div>
       {% render 'tone-picker' %}

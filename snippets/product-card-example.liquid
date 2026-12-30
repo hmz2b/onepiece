@@ -6,8 +6,8 @@
 {%- assign parts = c[3] | split: ', ' -%}
 <article class="card">
   <div class="card__media">
-    {%- render 'visual', photo: c[1], alt: c[3], kind: 'set' -%}
-    {%- render 'visual', photo: c[1], alt: '', sizes: '(min-width: 990px) 25vw, 50vw', class: 'card__alt' -%}
+    {%- render 'visual', photo: c[1], alt: c[3], sizes: '(min-width: 990px) 25vw, 50vw' -%}
+    {%- render 'visual', photo: c[1], alt: '', kind: 'mood', class: 'card__alt' -%}
   </div>
   <div class="card__meta"><span class="shade">{{ 'product.shade' | t: number: c[0] }}</span></div>
   <h3 class="card__title">{{ parts[0] }}</h3>

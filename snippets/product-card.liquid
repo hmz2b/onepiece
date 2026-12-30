@@ -31,8 +31,8 @@
 -%}
 <article class="card">
   <div class="card__media">
-    {% render 'visual', product: product, kind: 'set', sizes: image_sizes, loading: loading %}
-    {% render 'visual', product: product, alt: '', sizes: image_sizes, class: 'card__alt' %}
+    {% render 'visual', product: product, sizes: image_sizes, loading: loading %}
+    {% render 'visual', product: product, kind: 'mood', alt: '', sizes: image_sizes, class: 'card__alt' %}
     {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}
     {% render 'favorite-button', product: product %}
   </div>

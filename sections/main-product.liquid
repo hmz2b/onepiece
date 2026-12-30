@@ -11,12 +11,13 @@
   <div class="thumbs js-only" role="group" aria-label="{{ 'product.gallery' | t }}">
     {%- if photo != blank -%}
       <button type="button" data-thumb="0" aria-current="true" aria-label="{{ 'product.photo_worn' | t }}">{% render 'visual', photo: photo, alt: '', sizes: '80px' %}</button>
-      <button type="button" data-thumb="1" aria-label="{{ 'product.photo_set' | t }}">{% render 'visual', photo: photo, kind: 'set', alt: '' %}</button>
+      <button type="button" data-thumb="1" aria-label="{{ 'product.photo_mood' | t }}">{% render 'visual', photo: photo, kind: 'mood', alt: '' %}</button>
       <button type="button" data-thumb="2" aria-label="{{ 'product.photo_close' | t }}">{% render 'visual', photo: photo, kind: 'detail', alt: '' %}</button>
+      <button type="button" data-thumb="3" aria-label="{{ 'product.photo_set' | t }}">{% render 'visual', photo: photo, kind: 'set', alt: '' %}</button>
     {%- endif -%}
     {%- for media in product.media offset: skip -%}
       {%- assign place = forloop.index0 -%}
-      {%- if photo != blank -%}{%- assign place = place | plus: 3 -%}{%- endif -%}
+      {%- if photo != blank -%}{%- assign place = place | plus: 4 -%}{%- endif -%}
       <button type="button" data-thumb="{{ place }}"{% if place == 0 %} aria-current="true"{% endif %} aria-label="{{ 'product.photo_n' | t: number: place }}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '80px', alt: '' }}</button>
     {%- endfor -%}
   </div>
@@ -26,8 +27,9 @@
         <div class="hand" data-hand>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
         {% render 'tone-picker', class: 'tones--stage' %}
       </div>
-      <div class="gallery__item">{% render 'visual', photo: photo, kind: 'set', alt: '' %}</div>
+      <div class="gallery__item">{% render 'visual', photo: photo, kind: 'mood', alt: '' %}</div>
       <div class="gallery__item">{% render 'visual', photo: photo, kind: 'detail', alt: '' %}</div>
+      <div class="gallery__item">{% render 'visual', photo: photo, kind: 'set', alt: '' %}</div>
     {%- endif -%}
     {%- for media in product.media offset: skip -%}
       {%- assign loading = 'lazy' -%}
@@ -54,6 +56,12 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
+  {%- if photo != blank and section.settings.jewels -%}
+    <details class="try js-only" data-try>
+      <summary>{{ 'jewel.try' | t }}{% render 'icon', name: 'down', px: 18 %}</summary>
+      {% render 'jewel-picker' %}
+    </details>
+  {%- endif -%}
   </div>
 
   <div class="product__info">
@@ -118,6 +126,7 @@
 {
   "name": "Fiche produit",
   "settings": [
+    { "type": "checkbox", "id": "jewels", "label": "Proposer des bijoux à essayer sur la main", "default": true },
     { "type": "textarea", "id": "checks", "label": "Points forts", "default": "32 ongles, en 15 à 16 tailles\nColle gel et adhésifs fournis\nSans lampe ni vernis" },
     { "type": "textarea", "id": "trust", "label": "Réassurance", "default": "Livraison offerte | dès 49 €\n14 jours | pour changer d’avis\nPaiement | sécurisé", "info": "Trois lignes : Titre | précision. À accorder avec vos conditions." },
     { "type": "text", "id": "guide_text", "label": "Question sur la taille", "default": "Un doute sur la taille ?" },

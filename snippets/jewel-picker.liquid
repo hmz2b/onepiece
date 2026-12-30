@@ -1,0 +1,20 @@
+{% doc %}
+  Bijoux à essayer sur la main. Le choix est gardé d'une page à l'autre.
+{% enddoc %}
+{%- assign metals = 'or,argent' | split: ',' -%}
+{%- assign jewels = 'solitaire,duo,jonc,phalange' | split: ',' -%}
+<div class="jewels" role="group" aria-label="{{ 'jewel.label' | t }}" data-jewels hidden>
+  <div class="jewels__top">
+    <span class="picker__step">{{ 'jewel.label' | t }}</span>
+    <div class="segments" role="group" aria-label="{{ 'jewel.metal' | t }}">
+      {%- for metal in metals -%}{%- assign key = 'jewel.' | append: metal -%}<button type="button" class="segment" data-metal="{{ metal }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ key | t }}</button>{%- endfor -%}
+    </div>
+  </div>
+  <div class="jewels__list">
+    {%- for jewel in jewels -%}
+      {%- assign key = 'jewel.' | append: jewel -%}
+      <button type="button" class="jewel" data-jewel="{{ jewel }}" aria-pressed="false"><span class="jewel__view jewel__view--{{ jewel }}">{%- for metal in metals -%}<i data-metal-of="{{ metal }}" style="background-image: url('{{ jewel | prepend: 'pose-j-' | append: '-' | append: metal | append: '.webp' | asset_url }}')"></i>{%- endfor -%}</span>{{ key | t }}</button>
+    {%- endfor -%}
+  </div>
+  <p class="small muted">{{ 'jewel.note' | t }}</p>
+</div>

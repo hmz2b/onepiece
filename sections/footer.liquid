@@ -47,6 +47,7 @@
     </div>
     <div class="footer__legal small">
       <p>© {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}. {{ section.settings.copyright }}</p>
+      {%- if settings.theme_photos -%}<p>{{ 'general.photo_credit_html' | t }}</p>{%- endif -%}
       <a href="{{ shop.privacy_policy.url | default: '#' }}" data-cookies>{{ 'general.cookies' | t }}</a>
     </div>
   </div>

@@ -4,7 +4,7 @@
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw' }}
     {%- else -%}
-      {% render 'visual', photo: section.settings.photo, kind: 'detail', alt: '', sizes: '(min-width: 990px) 50vw, 100vw' %}
+      {% render 'visual', photo: section.settings.photo, kind: 'mood', alt: '', sizes: '(min-width: 990px) 50vw, 100vw' %}
     {%- endif -%}
   </div>
   <div class="spot__panel">
@@ -16,7 +16,7 @@
         {%- if product.tags contains tag and shown < 3 -%}
           {%- assign shown = shown | plus: 1 -%}
           {%- assign parts = product.title | split: ', ' -%}
-          <li><a href="{{ product.url }}"><span class="spot__item">{% render 'visual', product: product, kind: 'set', sizes: '200px' %}</span>{{ parts[0] }}</a></li>
+          <li><a href="{{ product.url }}"><span class="spot__item">{% render 'visual', product: product, kind: 'detail', sizes: '200px' %}</span>{{ parts[0] }}</a></li>
         {%- endif -%}
       {%- endfor -%}
       {%- if shown == 0 -%}
@@ -28,7 +28,7 @@
           {%- if finish == tag and shown < 3 -%}
             {%- assign shown = shown | plus: 1 -%}
             {%- assign parts = c[3] | split: ', ' -%}
-            <li><span class="spot__item">{% render 'visual', photo: c[1], kind: 'set', alt: '' %}</span>{{ parts[0] }}</li>
+            <li><span class="spot__item">{% render 'visual', photo: c[1], kind: 'detail', alt: '' %}</span>{{ parts[0] }}</li>
           {%- endif -%}
         {%- endfor -%}
       {%- endif -%}

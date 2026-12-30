@@ -24,7 +24,7 @@
               <span class="hero__veil" style="opacity: {{ block.settings.veil | divided_by: 100.0 }}"></span>
             {%- endif -%}
           {%- else -%}
-            <span class="hero__flat" style="background: {{ block.settings.background }}">{% render 'nail-fan', refs: block.settings.nails, loading: loading %}</span>
+            <span class="hero__flat" style="background: {{ block.settings.background }}">{% render 'hand-cut', refs: block.settings.nails, loading: loading, jewels: 'solitaire-or,duo-or' %}</span>
           {%- endif -%}
         </div>
         <div class="hero__inner wrap">
@@ -92,7 +92,7 @@
         { "type": "select", "id": "position", "label": "Position du texte", "default": "left", "options": [{ "value": "left", "label": "Gauche" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Droite" }] },
         { "type": "select", "id": "text_color", "label": "Couleur du texte", "default": "paper", "options": [{ "value": "ink", "label": "Encre" }, { "value": "paper", "label": "Papier" }] },
         { "type": "range", "id": "veil", "label": "Voile sur la photo", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 0, "info": "Aplat uni, pour garder le texte lisible." },
-        { "type": "text", "id": "nails", "label": "Ongles montrés sans photo", "default": "ewso-085,ewsa-159,ewsa-006,ewsa-164,ewma-101,ewso-080,ewsa-024", "info": "Noms de photos du thème, séparés par des virgules." },
+        { "type": "text", "id": "nails", "label": "Modèle porté, sans photo", "default": "ewso-085", "info": "Noms de photos du thème, séparés par des virgules." },
         { "type": "color", "id": "background", "label": "Fond sans photo", "default": "#5a1020" }
       ]
     }

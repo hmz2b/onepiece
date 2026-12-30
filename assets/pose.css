@@ -6,7 +6,7 @@
 .hand { position: relative; }
 .picker__stage .hand, .scene__stage .hand {
   --w: max(100cqw, 100cqh); position: absolute; width: var(--w); height: var(--w);
-  left: calc((100cqw - var(--w)) * 0.3); top: calc((100cqh - var(--w)) * 0.25);
+  left: calc((100cqw - var(--w)) * 0.06); top: calc((100cqh - var(--w)) * 0.68);
 }
 .gallery__item--hand { position: relative; }
 .gallery__item--hand > .hand { width: 100%; height: 100%; }
@@ -18,7 +18,9 @@
 .hand__patch { opacity: 0; }
 .hand__nail { opacity: 0; will-change: transform, opacity; }
 .hand__nail > i { position: absolute; inset: 0; background-repeat: no-repeat; }
-.is-crop { transform: scale(1.764); transform-origin: 38.2% 35.8%; }
+.is-crop { transform: scale(2.4); transform-origin: 8.57% 29.3%; }
+
+.hand__jewel { position: absolute; z-index: 2; inset: 0; background-size: 100% 100%; pointer-events: none; }
 
 /* Fond du nuancier : un soupçon de la teinte choisie */
 .picker { --shade: var(--paper); background: color-mix(in srgb, var(--shade) 11%, var(--paper)); transition: background-color var(--long) var(--ease); }
@@ -39,6 +41,27 @@
   .tones__label { padding-left: 12px; }
   .page-head__row .tones { margin-inline: -4px; }
 }
+
+/* Bijoux */
+.picker .tones { justify-self: start; background: none; }
+.picker .tones__label { padding-left: 0; padding-right: 12px; }
+.picker__step, .picker .tones__label { font-size: 16px; font-weight: 500; }
+.picker__field { display: flex; flex-direction: column; }
+legend.picker__step { padding: 0; margin-bottom: 12px; }
+.jewels { display: grid; gap: 12px; }
+.jewels__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.jewels__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.jewel { display: grid; gap: 6px; padding: 0 0 4px; border: 0; background: none; font-size: 14px; text-align: center; }
+.jewel__view { position: relative; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--paper)); border: 1px solid var(--line); }
+.jewel__view i { position: absolute; inset: 0; background-size: 600% 600%; }
+.jewel__view--solitaire i { background-position: 45.8% 85.4%; }
+.jewel__view--jonc i { background-position: 53.3% 66.7%; }
+.jewel__view--duo i { background-position: 69.1% 55.1%; }
+.jewel__view--phalange i { background-position: 28.8% 97.3%; }
+.jewels:not([data-metal='argent']) [data-metal-of='argent'], .jewels[data-metal='argent'] [data-metal-of='or'] { display: none; }
+.jewel[aria-pressed='true'] .jewel__view { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.jewel[aria-pressed='true'] { font-weight: 500; }
+@media (min-width: 990px) { .picker .picker__panel { gap: 22px; } .jewels, .picker__result, .picker__buy { max-width: 560px; } }
 
 /* Pastilles : l'ongle détouré */
 .swatch--nail { aspect-ratio: 3 / 4; }

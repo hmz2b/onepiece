@@ -1,6 +1,6 @@
 /* Pose Chérie : la main. Teint, pose des ongles un par un, scènes au défilement.
    Les photos sont pose-<modèle>.jpg, -t1/-t2/-t4/-t5.webp (teints), -n.webp (ongles seuls), -o.webp (un ongle).
-   Les positions ci-dessous sont en % du carré de la photo : elles valent pour tous les modèles. */
+   Les positions ci-dessous sont en % du carré de la photo, de l'index au pouce : elles valent pour tous les modèles. */
 (() => {
   const root = document.documentElement;
   const motion = root.classList.contains('motion');
@@ -10,10 +10,11 @@
 
   // x, y, largeur, hauteur de la zone de l'ongle ; zone de peau à renouveler ; axe du doigt ; angle retiré
   const FINGERS = [
-    { nail: [51.5, 9, 17.5, 28], skin: [43, 0, 30, 43], axis: [-0.354, -0.935] },
-    { nail: [24, 13.5, 20, 27], skin: [20, 4, 31, 43], axis: [-0.388, -0.921], cut: 'polygon(0 0, 100% 0, 100% 100%, 42% 100%, 0 62%)' },
-    { nail: [13, 28, 19.5, 30], skin: [7, 21, 32, 43], axis: [-0.404, -0.915], cut: 'polygon(0 0, 55% 0, 100% 48%, 100% 100%, 0 100%)' },
-    { nail: [3.5, 69, 20.5, 23], skin: [0, 59, 29, 38], axis: [-0.491, -0.871] },
+    { nail: [27.5, 16, 15.5, 14.5], skin: [24, 12, 23, 23], axis: [-0.725, -0.688] },
+    { nail: [7, 24, 17, 15.2], skin: [4, 20, 24, 23], axis: [-0.763, -0.647] },
+    { nail: [4, 46.4, 17, 12.6], skin: [1, 43, 24, 19], axis: [-0.86, -0.511] },
+    { nail: [7, 76.4, 15, 10.2], skin: [4, 73, 22, 16], axis: [-0.914, -0.407] },
+    { nail: [84.4, 24.7, 11.4, 16.6], skin: [81, 21, 18.5, 26], axis: [-0.407, -0.914] },
   ];
 
   /* Adresses : Shopify garde le nom du fichier, seul le suffixe change. */
@@ -100,7 +101,7 @@
         const far = 17 * unit;
         const spin = index % 2 ? 16 : -14;
         hand.append(patch, nail);
-        const delay = index * 95;
+        const delay = index * 80;
         nail.animate([
           { opacity: 0, transform: `translate(${ax * far + 10 * unit}px, ${ay * far}px) rotate(${spin}deg) scale(1.5)`, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
           { opacity: 1, offset: 0.3 },
@@ -223,7 +224,7 @@
     $$('.hand__patch, .hand__nail', hand).forEach((node) => node.remove());
     const next = photo(pose, src, current.alt);
     hand.append(next);
-    if (motion) await next.animate([{ clipPath: 'circle(0% at 78% 108%)' }, { clipPath: 'circle(135% at 78% 108%)' }], { duration: 900, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }).finished.catch(() => {});
+    if (motion) await next.animate([{ clipPath: 'circle(0% at 96% 104%)' }, { clipPath: 'circle(150% at 96% 104%)' }], { duration: 900, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }).finished.catch(() => {});
     if (hand.run === run) $$('img', hand).forEach((image) => image !== next && image.remove());
   };
   const paintTones = () => $$('[data-tone]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.tone) === Pose.tone)));
@@ -248,6 +249,59 @@
     });
   }
 
+  /* ---------- Bijoux : des calques posés sur la main, au même cadrage que les photos ---------- */
+  const TRAY = 'pose-bijoux';
+  const RINGS = { solitaire: [-0.83, -0.557], duo: [-0.72, -0.69], jonc: [-0.76, -0.65], phalange: [-0.915, -0.405] };
+  let unfolded = innerWidth >= 990;
+  const enableJewels = (box) => {
+    const hand = $('.hand', box.closest('.picker, .show') || box);
+    if (!sample || !hand || !box.hidden) return;
+    let worn = { metal: 'or', list: ['solitaire', 'duo'] };
+    try { worn = { ...worn, ...JSON.parse(localStorage.getItem(TRAY)) }; } catch { /* stockage bloqué */ }
+    const fold = box.closest('[data-try]');
+    if (fold) {
+      fold.open = unfolded;
+      fold.addEventListener('toggle', () => { if (fold.isConnected) unfolded = fold.open; });
+    }
+    const draw = (fresh) => {
+      box.dataset.metal = worn.metal;
+      $$('[data-metal]', box).forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.metal === worn.metal)));
+      $$('[data-jewel]', box).forEach((button) => {
+        const name = button.dataset.jewel;
+        const on = worn.list.includes(name);
+        button.setAttribute('aria-pressed', String(on));
+        let layer = $(`[data-layer="${name}"]`, hand);
+        if (!on) { layer?.remove(); return; }
+        if (!layer) {
+          layer = document.createElement('i');
+          layer.className = 'hand__jewel'; layer.dataset.layer = name;
+          hand.append(layer);
+        }
+        const src = address(`j-${name}-${worn.metal}`, '.webp');
+        load(src).then(() => {
+          layer.style.backgroundImage = `url("${src}")`;
+          if (!motion || fresh !== name) return;
+          // La bague glisse depuis le bout du doigt.
+          const [x, y] = RINGS[name].map((side) => side * hand.clientWidth * 0.07);
+          layer.animate([{ opacity: 0, transform: `translate(${x}px, ${y}px)` }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE });
+        }, () => layer.remove());
+      });
+    };
+    box.hidden = false;
+    box.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const { metal, jewel } = button.dataset;
+      if (metal) worn.metal = metal;
+      if (jewel) worn.list = worn.list.includes(jewel) ? worn.list.filter((name) => name !== jewel) : [...worn.list, jewel];
+      $('[data-gallery]', box.closest('.show') || box)?.scrollTo({ left: 0 });
+      try { localStorage.setItem(TRAY, JSON.stringify(worn)); } catch { /* stockage bloqué */ }
+      draw(jewel);
+    });
+    draw();
+  };
+  $$('[data-jewels]').forEach(enableJewels);
+
   /* ---------- Contenu ajouté après coup (panier, filtres, recherche) ---------- */
   new MutationObserver((records) => {
     let tones = false;
@@ -255,6 +309,7 @@
       if (node.nodeType !== 1 || node.closest('.hand')) return;
       if (Pose.tone !== 3) (node.matches('[data-pose]') ? [node] : $$('[data-pose]', node)).forEach((image) => dress(image));
       if (sample && (node.matches('[data-tones]') || $('[data-tones]', node))) { enableTones(node.parentElement || node); tones = true; }
+      $$('[data-jewels]', node).forEach(enableJewels);
     }));
     if (tones) paintTones();
   }).observe(document.body, { childList: true, subtree: true });
@@ -555,8 +610,6 @@
   // Un lien du clavier ne doit jamais arriver sur un élément encore caché.
   document.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible')) event.target.closest('.rise')?.classList.remove('rise'); });
 
-  const first = $('.picker h1');
-  if (first) words(first);
   $$('.picker .swatches li').forEach((node, index) => node.animate([{ opacity: 0, transform: 'translateY(-28px) rotate(-6deg)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 250 + index * 24, easing: EASE, fill: 'backwards' }));
 
   /* ---------- Lumière : pointeur, inclinaison, défilement ---------- */

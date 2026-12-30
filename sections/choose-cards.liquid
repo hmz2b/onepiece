@@ -10,7 +10,7 @@
           {%- if block.settings.image != blank -%}
             {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 50vw, 100vw' }}
           {%- else -%}
-            {% render 'nail-fan', refs: block.settings.nails %}
+            {% render 'hand-cut', refs: block.settings.nails %}
           {%- endif -%}
         </div>
         <div class="choice-card__body">
@@ -45,7 +45,7 @@
       "name": "Carte",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Photo" },
-        { "type": "text", "id": "nails", "label": "Ongles montrés sans photo", "default": "ewxs-133,ewsa-164,ewso-080" },
+        { "type": "text", "id": "nails", "label": "Modèle porté, sans photo", "default": "ewxs-133" },
         { "type": "color", "id": "background", "label": "Fond", "default": "#f5f3ef" },
         { "type": "text", "id": "title", "label": "Titre", "default": "Courte" },
         { "type": "textarea", "id": "text", "label": "Texte", "default": "La capsule dépasse à peine le doigt." },
