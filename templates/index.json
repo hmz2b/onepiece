@@ -8,7 +8,7 @@
           "settings": {
             "label": "",
             "title": "Dix ongles posés, sans passer par le salon",
-            "text": "32 ongles et le kit de pose dans chaque set.",
+            "text": "Un set, 32 ongles, la colle et les adhésifs. Posé chez vous, il tient jusqu’à 7 jours.",
             "button": "Voir les sets",
             "link": "/collections/all",
             "nails": "ewsa-164",
@@ -28,14 +28,6 @@
         "autoplay": false,
         "delay": 7,
         "scroll_hint": false
-      }
-    },
-    "phrase": {
-      "type": "brand-statement",
-      "settings": {
-        "text": "<p>Vous choisissez une forme, une longueur, une teinte. Vous posez le set chez vous.</p>",
-        "photo": "cafe",
-        "photo_alt": "Deux mains autour d’une tasse, ongles carrés roses à bout blanc."
       }
     },
     "presse": {
@@ -132,43 +124,6 @@
         "color": "#1f1b16",
         "photo": "french",
         "layout": "full"
-      }
-    },
-    "longueur": {
-      "type": "choose-cards",
-      "blocks": {
-        "c1": {
-          "type": "carte",
-          "settings": {
-            "title": "Courte",
-            "text": "La capsule dépasse à peine le doigt.",
-            "nails": "ewxs-066",
-            "background": "#f5f3ef",
-            "rows": "Formes | Amande, ovale, carré, squoval\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
-            "button": "Voir les sets courts",
-            "link": "/collections/all/longueur-courte"
-          }
-        },
-        "c2": {
-          "type": "carte",
-          "settings": {
-            "title": "Moyenne",
-            "text": "La forme se voit mieux. Comptez un temps d’habitude pour les gestes fins.",
-            "nails": "ewma-102",
-            "background": "#f5f3ef",
-            "rows": "Formes | Amande\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
-            "button": "Voir les sets moyens",
-            "link": "/collections/all/longueur-moyenne"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2"
-      ],
-      "settings": {
-        "title": "Quelle longueur vous va ?",
-        "text": "Le même kit de pose dans les deux cas. Seule la longueur change."
       }
     },
     "clientes": {
@@ -362,20 +317,18 @@
   },
   "order": [
     "diapo",
-    "essai",
-    "phrase",
     "presse",
     "sets",
+    "essai",
     "lots",
     "formes",
-    "french",
-    "longueur",
-    "clientes",
-    "chromes",
-    "garantie",
     "pose",
-    "texte",
+    "french",
+    "chromes",
+    "clientes",
+    "garantie",
     "trouver",
+    "texte",
     "newsletter"
   ]
 }

@@ -32,10 +32,10 @@ product-info { position: relative; }
 @media (max-width: 989px) { .tones { --b: 60px; } .cutout > .tones, .tones--stage { left: 12px; top: 12px; gap: 8px; } .tones__label { font-size: 14px; } }
 
 /* Essayer : l'éventail d'ongles tourne sur un disque, la main est derrière */
-.picker { --n: clamp(84px, 14svh, 112px); position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(740px, calc(100svh - var(--header)), 860px); overflow: clip; background: var(--shade, var(--tint)); transition: background-color var(--long) var(--ease); }
+.picker { --n: clamp(72px, 11.5svh, 92px); position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(660px, calc(100svh - var(--header) - 40px), 780px); overflow: clip; background: var(--shade, var(--tint)); transition: background-color var(--long) var(--ease); }
 .picker__intro { z-index: 1; display: grid; gap: 4px; padding: 28px var(--gutter) 0; }
 .picker__stage { position: relative; grid-area: 2 / 1; margin-bottom: -7vw; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
-.picker__stage .hand { --w: min(108cqw, 104cqh); position: absolute; right: 0; bottom: 0; width: var(--w); height: var(--w); }
+.picker__stage .hand { --w: min(96cqw, 98cqh); position: absolute; right: 0; bottom: 0; width: var(--w); height: var(--w); }
 .picker__stage img { -webkit-user-drag: none; pointer-events: none; }
 .picker__intro { grid-row: 1; }
 .picker__side { --b: clamp(46px, 7svh, 60px); position: relative; z-index: 3; grid-area: 2 / 1; justify-self: start; align-self: start; display: grid; justify-items: center; gap: 10px; padding: 12px; font-size: 14px; font-weight: 600; }
@@ -54,7 +54,7 @@ product-info { position: relative; }
 .picker .is-fan li { position: absolute; left: 0; top: 0; will-change: transform; }
 .picker .is-fan .swatch { cursor: inherit; }
 .picker__result { width: 100%; overflow: clip; overflow-clip-margin: 4px; }
-.picker__name { font-size: clamp(32px, 9vw, 42px); line-height: 1.12; }
+.picker__name { font-size: clamp(26px, 7vw, 32px); line-height: 1.2; }
 .picker__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
 .picker__price { font-weight: 600; white-space: nowrap; }
 .picker__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; width: 100%; }
@@ -66,21 +66,21 @@ product-info { position: relative; }
 @media (max-width: 374px) { .picker > .picker__panel .picker__buy .btn { min-width: 0; padding-inline: 14px; } .picker__buy { gap: 4px 14px; } }
 @media (max-width: 989px) {
   .picker__intro { padding-top: 18px; }
-  .picker__intro .h1 { font-size: clamp(28px, 8.4vw, 44px); white-space: nowrap; }
+  .picker__intro .h1 { font-size: clamp(25px, 7vw, 34px); white-space: nowrap; }
   .picker__intro p { display: none; }
 }
 @media (min-width: 990px) {
-  .picker { --n: clamp(104px, 16.5svh, 158px); grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(640px, calc(100svh - var(--header)), 940px); }
+  .picker { --n: clamp(88px, 13svh, 124px); grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(600px, calc(100svh - var(--header) - 80px), 800px); }
   .picker__stage { grid-area: 1 / 1 / 4 / 3; margin: 0; }
-  .picker__stage .hand { --w: min(66cqw, 112cqh); }
+  .picker__stage .hand { --w: min(56cqw, 98cqh); }
   .picker__intro { grid-area: 1 / 1; padding: clamp(24px, 4svh, 48px) 0 0 var(--gutter); pointer-events: none; }
-  .picker__side { --b: clamp(68px, 10svh, 92px); grid-area: 2 / 1; display: flex; align-items: center; gap: 12px; padding: 16px 0 0 var(--gutter); font-size: 15px; }
+  .picker__side { --b: clamp(56px, 8svh, 72px); grid-area: 2 / 1; display: flex; align-items: center; gap: 12px; padding: 16px 0 0 var(--gutter); font-size: 15px; }
   .picker__side .tones { flex-direction: row; gap: 12px; }
   .picker__side .tones__label { text-align: left; }
   .picker__panel { grid-area: 3 / 1; padding: 0 0 clamp(20px, 3svh, 32px); }
   .picker__panel::before { width: 1280px; height: 1280px; margin-left: -640px; }
   .picker .swatches { margin-inline: 0; }
-  .picker__name { font-size: clamp(44px, 4.4vw, 64px); }
+  .picker__name { font-size: clamp(30px, 2.8vw, 40px); }
 }
 
 /* Fiche : les autres teintes, des ongles debout, sans cadre */
@@ -132,7 +132,7 @@ product-info { position: relative; }
 .metal[aria-pressed='true'] { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
 
 /* Toucher un doigt pour y mettre sa bague */
-.fingers { --w: min(108cqw, 104cqh); position: absolute; z-index: 2; right: 0; bottom: 0; width: var(--w); height: var(--w); pointer-events: none; transition: opacity var(--slow) var(--ease); }
+.fingers { --w: min(96cqw, 98cqh); position: absolute; z-index: 2; right: 0; bottom: 0; width: var(--w); height: var(--w); pointer-events: none; transition: opacity var(--slow) var(--ease); }
 .finger { position: absolute; width: 48px; height: 48px; margin: -24px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: auto; }
 .finger::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: linear-gradient(var(--ink), var(--ink)) 50% / 10px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) 50% / 2px 10px no-repeat, var(--paper); transition: transform var(--slow) var(--ease); }
 .finger[aria-pressed='true']::before { transform: scale(0); }
@@ -156,7 +156,7 @@ product-info { position: relative; }
 .picker:is([data-group='forme'], [data-group='bagues']) .picker__back { display: block; }
 .picker__back .btn { min-width: 230px; }
 @media (min-width: 990px) {
-  .fingers { --w: min(66cqw, 112cqh); }
+  .fingers { --w: min(56cqw, 98cqh); }
   .forms, .jewels__list { --near: 8px; --far: 30px; max-width: 560px; }
   .form, .jewel { font-size: 16px; }
   .picker__stage .hand, .fingers { transition: translate 700ms var(--ease), opacity var(--slow) var(--ease); }
@@ -197,8 +197,8 @@ html:not(.motion) .wall__row { width: auto; overflow-x: auto; }
 .scene__steps { padding: 0; list-style: none; counter-reset: s; }
 .scene__steps li { counter-increment: s; display: grid; align-content: center; gap: 8px; }
 .scene__steps h3::before { content: counter(s) '. '; }
-@media (min-width: 990px) { .scene__steps h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.12; } }
-.scene__steps p { max-width: 36ch; font-size: 18px; }
+@media (min-width: 990px) { .scene__steps h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.25; } }
+.scene__steps p { max-width: 42ch; font-size: 16px; }
 @media (max-width: 989px) {
   .scene__grid { padding-inline: 0; }
   .scene__text { padding-inline: var(--gutter); }
@@ -211,7 +211,7 @@ html:not(.motion) .wall__row { width: auto; overflow-x: auto; }
   .scene__grid { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: start; }
   .scene__sticky { position: sticky; top: calc(var(--header) + 24px); }
   .scene__stage { height: calc(100svh - var(--header) - 48px); min-height: 480px; }
-  .scene__text > .h2 { font-size: clamp(36px, 4vw, 60px); padding-top: 12svh; }
+  .scene__text > .h2 { font-size: clamp(27px, 2.6vw, 38px); padding-top: 12svh; }
   .scene__steps li { min-height: 62svh; }
 }
 .motion .scene__steps li { transition: opacity 400ms var(--ease), transform var(--long) var(--ease); }

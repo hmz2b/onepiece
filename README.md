@@ -36,7 +36,7 @@ Les 24 descriptions sont dans le CSV. Le reste se modifie dans l'éditeur, modè
 
 À confirmer avant d'ouvrir :
 
-- **7 jours de tenue** avec la colle gel : dans les descriptions, les points forts, la section de tenue, la boîte et les deux FAQ. À garder seulement si vos essais ou le fournisseur le prouvent.
+- **7 jours de tenue** avec la colle gel : dans les descriptions, les points forts, le bandeau d'accueil, la section de tenue, la boîte et les deux FAQ. À garder seulement si vos essais ou le fournisseur le prouvent.
 - Durée des adhésifs (« une soirée ou un week-end »), eau après la pose, méthode de retrait, réutilisation : à aligner sur la notice du kit.
 - Contenu de la boîte, tailles, délais et retours.
 

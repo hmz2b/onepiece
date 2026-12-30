@@ -1,9 +1,9 @@
 /* Boutique : grille blanche, angles droits, titres en serif, bandeaux foncés. Complète theme.css. */
 :root { --r: 0px; --r-media: 0px; --serif: 'Gloock', Georgia, serif; }
-h1, h2, .h1, .h2, .display, .serif, .statement__text { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
-.display { font-size: clamp(40px, 6.6vw, 100px); line-height: 0.98; }
-.h1 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
-.h2 { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.02; }
+h1, h2, .h1, .h2, .display, .serif, .statement__text { font-family: var(--serif); font-weight: 400; letter-spacing: 0; }
+.display { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.1; }
+.h1 { font-size: clamp(30px, 3vw, 44px); line-height: 1.14; }
+.h2 { font-size: clamp(27px, 2.6vw, 38px); line-height: 1.16; }
 html:not(.js) .js-only { display: none; }
 
 .btn--primary { background: var(--ink); color: var(--paper); }
@@ -66,7 +66,7 @@ html:not(.js) .js-only { display: none; }
 .dot[aria-current] span { background: currentColor; opacity: 1; }
 @media (max-width: 989px) { .hero__inner { padding-bottom: 72px; } .hero__slide:has(.cut) .hero__inner { justify-content: start; padding-top: calc(var(--header) + 72px); } .hero--medium .hero__slide:has(.cut) { min-height: max(700px, 88svh, calc(100vw + 385px)); } .hero__slide .cut { --cut: 100%; } }
 @media (min-width: 990px) {
-  .hero--medium .hero__slide { min-height: clamp(560px, 82svh, 860px); }
+  .hero--medium .hero__slide { min-height: clamp(520px, 76svh, 760px); }
   .hero__slide .cut { width: auto; height: 100%; }
   .hero__text { max-width: 560px; }
 }
@@ -109,7 +109,7 @@ html:not(.js) .js-only { display: none; }
 .banner__text { position: relative; display: grid; gap: 12px; justify-items: start; padding: 32px var(--gutter); }
 .banner__go { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 500; }
 @media (min-width: 990px) {
-  .banner, .banner:has(.cut) { min-height: 560px; align-items: center; }
+  .banner, .banner:has(.cut) { min-height: 460px; align-items: center; }
   .banner .cut { --cut: min(56%, 760px); }
   .banner__text { max-width: 44%; }
 }
@@ -146,7 +146,7 @@ html:not(.js) .js-only { display: none; }
 .spot__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; margin-block: 12px; }
 .spot__list a { display: block; text-decoration: none; }
 .spot__item { display: block; aspect-ratio: 1; overflow: hidden; margin-bottom: 8px; background: var(--paper); }
-@media (min-width: 990px) { .spot { grid-template-columns: 1fr 1fr; } .spot__media { aspect-ratio: auto; max-height: 720px; } .spot__media img { min-height: 560px; } .spot__panel { padding: 64px; } }
+@media (min-width: 990px) { .spot { grid-template-columns: 1fr 1fr; } .spot__media { aspect-ratio: auto; max-height: 560px; } .spot__media img { min-height: 460px; } .spot__panel { padding: 64px; } }
 
 /* Bandeaux du bas */
 .guarantee { display: block; padding-block: clamp(56px, 7vw, 96px); text-align: center; }
@@ -208,7 +208,7 @@ facet-results.is-worn .viewbar .tones { display: none; }
 .checks { display: grid; gap: 6px; }
 .checks li { display: flex; align-items: start; gap: 10px; }
 .checks .icon { flex: none; margin-top: 3px; }
-.buy > .price { font-size: 26px; }
+.buy > .price { font-size: 22px; }
 .siblings__title { margin-bottom: 0; }
 .siblings .small { margin-bottom: 12px; }
 .siblings .swatch, .siblings .swatch::after { border-radius: 0; }
@@ -335,8 +335,8 @@ input:focus-visible + .tier { outline: 2px solid var(--ink); outline-offset: 3px
 @media (min-width: 990px) {
   .banner--full .shot { position: absolute; inset: 0; }
   .banner--full .shot img { object-position: 50% 62%; }
-  .banner--shot.banner--full { min-height: clamp(560px, 48vw, 760px); }
-  .banner--side { grid-template-columns: 5fr 8fr; min-height: clamp(520px, 40vw, 680px); }
+  .banner--shot.banner--full { min-height: clamp(440px, 36vw, 580px); }
+  .banner--side { grid-template-columns: 5fr 8fr; min-height: clamp(420px, 32vw, 520px); }
   .banner--side .shot { order: 2; min-height: 0; position: relative; }
   .banner--side .shot img { position: absolute; inset: 0; }
   .banner--side .banner__text { max-width: none; padding-right: 40px; }
@@ -356,26 +356,26 @@ input:focus-visible + .tier { outline: 2px solid var(--ink); outline-offset: 3px
 /* Typographie : Gloock porte la voix, DM Sans gras porte l'action et le prix */
 strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot__bar strong { font-weight: 700; }
 .line-link, .arrow-link, .banner__go, .tab, .tier__off, .specs dd, .footer__social a, .steps h3, .tag, .badge, .header__nav a, .accordion summary, .try summary, .picker__step, .picker .tones__label { font-weight: 600; }
-.hero__sub { font-size: clamp(18px, 1.5vw, 22px); }
+.hero__sub { font-size: 17px; }
 .statement__text { font-size: clamp(38px, 5vw, 80px); line-height: 1.02; color: var(--accent); }
-.brand { font-size: 30px; letter-spacing: -0.02em; }
-.card__title { font-size: 24px; line-height: 1.12; }
-.card__price, .price { font-size: 17px; }
-.cat__title { font-size: clamp(28px, 3vw, 46px); line-height: 1; }
-.choice-card__body .h3 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1; }
-.steps h3 { font-size: 22px; line-height: 1.2; }
+.brand { font-size: 26px; letter-spacing: 0; }
+.card__title { font-size: 19px; line-height: 1.25; }
+.card__price, .price { font-size: 16px; }
+.cat__title { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.15; }
+.choice-card__body .h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
+.steps h3 { font-size: 18px; line-height: 1.3; }
 .spot__list a { font-weight: 600; }
 .muted { text-wrap: pretty; }
-@media (max-width: 479px) { .brand { font-size: 24px; } .card__title { font-size: 22px; } }
-@media (min-width: 990px) { .hero__text { max-width: min(50vw, 800px); } .cat__text { top: calc(24px + clamp(28px, 3vw, 46px)); } }
-.statement__text { font-size: clamp(34px, 4.2vw, 66px); line-height: 1.05; }
+@media (max-width: 479px) { .brand { font-size: 22px; } .card__title { font-size: 18px; } }
+@media (min-width: 990px) { .hero__text { max-width: min(50vw, 800px); } .cat__text { top: calc(26px + clamp(20px, 1.9vw, 28px)); } }
+.statement__text { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.25; }
 .hero__sub, .banner__sub, .banner__go { margin-top: 8px; }
 .banner__sub + .banner__go { margin-top: 0; }
 .h1 + p, .h2 + p, .h2 + .rte, .choice-card__body .h3 + p { margin-top: 12px; }
-.footer .h3, .footer .h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; }
-@media (min-width: 360px) and (max-width: 666px) { .display { font-size: 44px; } }
+.footer .h3, .footer .h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(23px, 2vw, 30px); line-height: 1.2; }
+@media (min-width: 360px) and (max-width: 666px) { .display { font-size: 36px; } }
 @media (max-width: 359px) { .brand { font-size: 20px; } }
-.product__info > .h1 { font-size: clamp(36px, 3.7vw, 56px); }
+.product__info > .h1 { font-size: clamp(28px, 2.6vw, 38px); }
 
 /* Le fond prend la couleur du modèle */
 .cutout { position: relative; background: var(--shade, var(--tint)); }
@@ -384,7 +384,7 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
 
 /* La main tient toujours en entier, calée en bas à droite */
 .match__stage, .gallery__item--hand { container-type: size; }
-.cutout > .hand { --w: min(100cqw, 100cqh); position: absolute; inset: auto 0 0 auto; width: var(--w); height: var(--w); }
+.cutout > .hand { --w: min(90cqw, 90cqh); position: absolute; inset: auto 0 0 auto; width: var(--w); height: var(--w); }
 .gallery__item--hand > .hand { width: var(--w); height: var(--w); }
 
 /* Fiche : essayer */
@@ -453,9 +453,9 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
 /* Fiche : la tenue en chiffres */
 .wear { display: grid; background: color-mix(in srgb, var(--shade, var(--tint)) 45%, var(--paper)); }
 .wear__text { padding: var(--section) var(--gutter); }
-.wear__text .rte { margin-top: 16px; max-width: 46ch; font-size: 18px; }
+.wear__text .rte { margin-top: 16px; max-width: 52ch; font-size: 16px; }
 .wear__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 36px; }
-.wear__facts dt { font-family: 'Gloock', Georgia, serif; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.1; white-space: nowrap; }
+.wear__facts dt { font-family: 'Gloock', Georgia, serif; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.2; white-space: nowrap; }
 .wear__facts dd { margin: 6px 0 0; }
 .wear__media { position: relative; overflow: hidden; aspect-ratio: 1; }
 .wear__media img { width: 100%; height: 100%; object-fit: cover; }
@@ -463,5 +463,9 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
 @media (min-width: 990px) {
   .wear { grid-template-columns: 1fr 1fr; }
   .wear__text { align-self: center; }
-  .wear__media { aspect-ratio: auto; min-height: 640px; }
+  .wear__media { aspect-ratio: auto; min-height: 500px; }
 }
+
+/* De l'air autour de la main, dans les vignettes */
+:is(.card__media, .cat).cutout > img[data-pose]:not(.is-crop), .cat .cutout > img[data-pose] { scale: 0.88; transform-origin: 100% 100%; }
+@media (min-width: 990px) { .steps__shot { aspect-ratio: auto; height: clamp(380px, 32vw, 500px); } .steps__shot img { width: 100%; height: 100%; object-fit: cover; } }
