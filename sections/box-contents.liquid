@@ -20,6 +20,7 @@
     </div>
     <div class="box__text">
       <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<div class="rte box__intro">{{ section.settings.text }}</div>{%- endif -%}
       <dl class="box__list">
         {%- for block in section.blocks -%}
           <div {{ block.shopify_attributes }}>
@@ -41,6 +42,7 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "1400 x 1400 px. Idéalement la boîte ouverte, vue de dessus." },
     { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewsa-006", "info": "Sans photo, 32 ongles de ce modèle, par exemple ewsa-006. Sur une fiche produit, ce sont ceux de la fiche." },
+    { "type": "richtext", "id": "text", "label": "Texte" },
     { "type": "text", "id": "note", "label": "Précision sous la liste" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Tout est dans la boîte" }
   ],

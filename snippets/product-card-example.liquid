@@ -8,10 +8,13 @@
   <div class="card__media">
     {%- render 'visual', photo: c[1], alt: c[3], sizes: '(min-width: 990px) 25vw, 50vw' -%}
     {%- render 'visual', photo: c[1], alt: '', kind: 'mood', class: 'card__alt' -%}
+    <img class="card__nail" src="{{ c[1] | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="" loading="lazy">
   </div>
   <div class="card__meta"><span class="shade">{{ 'product.shade' | t: number: c[0] }}</span></div>
   <h3 class="card__title">{{ parts[0] }}</h3>
   <p class="card__text">{{ parts[1] | capitalize }}</p>
+  <p class="card__more">{{ c[9] }}</p>
+  {%- if settings.card_note != blank -%}<p class="card__note">{% render 'icon', name: 'check', px: 16 %}{{ settings.card_note }}</p>{%- endif -%}
   <div class="card__foot">
     <div class="price"><span class="price__now">{{ c[8] }} €</span></div>
     <span class="btn btn--secondary card__add" aria-disabled="true">{{ 'product.add' | t }}</span>

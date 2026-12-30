@@ -1,5 +1,5 @@
 {%- assign collection = section.settings.collection | default: collections.all -%}
-{% render 'picker', id: section.id, collection: collection, title: section.settings.title, text: section.settings.text, limit: section.settings.limit, jewels: section.settings.jewels, loading: 'lazy' %}
+<div id="essayer" class="anchor">{% render 'picker', id: section.id, collection: collection, title: section.settings.title, text: section.settings.text, limit: section.settings.limit, jewels: section.settings.jewels, loading: 'lazy' %}</div>
 
 {% schema %}
 {

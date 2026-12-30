@@ -33,7 +33,7 @@
 <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
 {%- assign rows = catalogue | split: '~' -%}
-{%- if settings.theme_photos -%}
+{%- if settings.theme_photos and settings.shade_color -%}
 <style>
 {%- for row in rows -%}{%- assign c = row | split: '|' -%}
 [data-shade='{{ c[1] }}'] { --shade: {{ c[7] }}; }

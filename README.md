@@ -20,7 +20,9 @@ Chaque modèle est montré sur trois vraies mains (claire, mate, foncée), au m�
 
 - Le thème affiche `pose-xxx-t2.webp` quand le produit porte l'étiquette `photo-xxx`. Sinon, il prend la photo du produit dans Shopify.
 - Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Quatre photos par modèle sont livrées à part : portée, avec bijoux, gros plan, les 32 ongles.
-- **Fond de couleur** : les images de mains n'ont pas de fond. Elles prennent la couleur du modèle, notée dans `snippets/catalogue.liquid`.
+- **Fond** : les images de mains n'ont pas de fond. Il est neutre partout. Le réglage **Produits > Fond de la couleur du modèle** remet une couleur par modèle, notée dans `snippets/catalogue.liquid`.
+- **Ligne sous chaque produit** : « 32 ongles, colle et adhésifs inclus », dans **Paramètres du thème > Produits**. À confirmer avec le contenu réel.
+- **Bandeau d'essayage** : sous les produits de l'accueil, il descend jusqu'à « Essayer sur votre main ».
 - **Essayer sur votre main** : section sur l'accueil (`sections/shade-picker.liquid`) et bouton de la fiche. On fait tourner l'éventail ou on glisse la main ; l'ongle choisi s'envole et se pose. Le menu a trois onglets, au même endroit : **Modèles**, **Forme** et **Vos bagues**. Les bulles changent de main.
 - **Trouver ses ongles** : section en bas de l'accueil (`sections/nail-match.liquid`). Quatre questions, trois modèles. Les réponses et leurs points se règlent dans l'éditeur ; ils lisent les étiquettes `envie-`, `forme-` et `longueur-` des produits.
 - **Fichiers d'un modèle** : `-t1`, `-t2`, `-t3` la main claire, mate, foncée (fond transparent) ; `-t1-s` la version réduite ; `-t1-n` les ongles sans reflet ; `-t1-r` les reflets, qui suivent la lumière ; `-o` un ongle à plat ; `-b` la main avec bijoux ; `-k` les 32 ongles (une illustration : à remplacer par une photo du vrai contenu). La place des ongles sur chaque main est dans `NAILS`, en haut de `assets/pose.js`. Le réglage **Produits > Mains du thème** coupe le tout et revient aux photos des fiches.

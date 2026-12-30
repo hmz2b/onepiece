@@ -80,15 +80,17 @@
     {%- endif -%}
     {%- if short_text != blank -%}<p class="muted">{{ short_text }}</p>{%- endif -%}
 
+    {%- assign first_variant = product.selected_or_first_available_variant -%}
+    {%- if product.has_only_default_variant -%}<div class="product__price">{% render 'price', product: product, variant: first_variant %}</div>{%- endif -%}
     {%- assign checks = section.settings.checks | newline_to_br | strip_newlines | split: '<br />' -%}
     <ul class="checks" role="list">{%- for check in checks -%}<li>{% render 'icon', name: 'check', px: 18 %}{{ check }}</li>{%- endfor -%}</ul>
 
     {% render 'siblings', product: product %}
+    {% render 'product-buy', product: product, section_id: section.id, dynamic_checkout: section.settings.dynamic_checkout, full: true %}
     {%- if settings.size_guide_url != blank or section.settings.guide_label != blank -%}
       <p class="hint"><span>{{ section.settings.guide_text }}</span><a href="{{ settings.size_guide_url | default: '/pages/guide-des-tailles' }}">{{ section.settings.guide_label }}</a></p>
     {%- endif -%}
 
-    {% render 'product-buy', product: product, section_id: section.id, dynamic_checkout: section.settings.dynamic_checkout, full: true %}
 
     {%- if settings.lot_active -%}
       <a class="ladder" href="{% render 'lot-url' %}" aria-label="{{ 'lot.make' | t }}">

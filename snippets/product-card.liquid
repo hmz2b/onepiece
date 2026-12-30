@@ -34,6 +34,7 @@
   <div class="card__media{% if photo != blank %} cutout{% endif %}" data-shade="{{ photo }}">
     {% render 'visual', product: product, sizes: image_sizes, loading: loading %}
     {% render 'visual', product: product, kind: 'mood', alt: '', sizes: image_sizes, class: 'card__alt' %}
+    {%- if photo != blank -%}<img class="card__nail" src="{{ photo | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="" loading="lazy">{%- endif -%}
     {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}
     {% render 'favorite-button', product: product %}
   </div>
@@ -43,6 +44,11 @@
   </div>
   <h3 class="card__title"><a href="{{ product.url }}">{{ name }}</a></h3>
   {%- if shape != blank -%}<p class="card__text">{{ shape }}</p>{%- endif -%}
+  {%- if photo != blank -%}
+    {%- assign phrase = text | default: product.description | split: '</p>' | first | strip_html -%}
+    {%- if phrase != blank and phrase != shape -%}<p class="card__more">{{ phrase }}</p>{%- endif -%}
+    {%- if settings.card_note != blank -%}<p class="card__note">{% render 'icon', name: 'check', px: 16 %}{{ settings.card_note }}</p>{%- endif -%}
+  {%- endif -%}
   <div class="card__foot">
     {% render 'price', product: product %}
     {%- if product.available == false -%}

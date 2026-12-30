@@ -32,7 +32,7 @@ product-info { position: relative; }
 @media (max-width: 989px) { .tones { --b: 60px; } .cutout > .tones, .tones--stage { left: 12px; top: 12px; gap: 8px; } .tones__label { font-size: 14px; } }
 
 /* Essayer : l'éventail d'ongles tourne sur un disque, la main est derrière */
-.picker { --n: clamp(72px, 11.5svh, 92px); position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(660px, calc(100svh - var(--header) - 40px), 780px); overflow: clip; background: var(--shade, var(--tint)); transition: background-color var(--long) var(--ease); }
+.picker { --n: clamp(72px, 11.5svh, 92px); position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(620px, calc(100svh - var(--header) - 90px), 700px); overflow: clip; background: var(--shade, var(--tint)); transition: background-color var(--long) var(--ease); }
 .picker__intro { z-index: 1; display: grid; gap: 4px; padding: 28px var(--gutter) 0; }
 .picker__stage { position: relative; grid-area: 2 / 1; margin-bottom: -7vw; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .picker__stage .hand { --w: min(96cqw, 98cqh); position: absolute; right: 0; bottom: 0; width: var(--w); height: var(--w); }

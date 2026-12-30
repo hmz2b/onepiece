@@ -42,7 +42,7 @@
       "settings": {
         "collection": "all",
         "title": "Nos sets",
-        "subtitle": "32 ongles et le kit de pose dans chaque set.",
+        "subtitle": "Prêts à coller, sans lampe ni vernis. La colle et les adhésifs sont dans la boîte.",
         "link_label": "Tout voir"
       }
     },
@@ -55,7 +55,7 @@
         "text": "3 sets : -15 %. 4 sets : -20 %. 6 sets : -30 %.",
         "button": "Composer un lot",
         "link": "/collections/all?view=lot",
-        "background": "#b5122f",
+        "background": "#43000e",
         "color": "#ffffff"
       }
     },
@@ -69,7 +69,7 @@
             "text": "Une pointe arrondie, qui allonge les doigts.",
             "link": "/collections/all/forme-amande",
             "nails": "ewma-101",
-            "background": "#e6d5d1"
+            "background": "#f4f3f1"
           }
         },
         "categorie-2": {
@@ -79,7 +79,7 @@
             "text": "Une courbe régulière, proche de l’ongle naturel.",
             "link": "/collections/all/forme-ovale",
             "nails": "ewso-080",
-            "background": "#dfe3d8"
+            "background": "#f4f3f1"
           }
         },
         "categorie-3": {
@@ -89,7 +89,7 @@
             "text": "Un bout droit, aux angles nets.",
             "link": "/collections/all/forme-carre",
             "nails": "ewss-029",
-            "background": "#e1dbe4"
+            "background": "#f4f3f1"
           }
         },
         "categorie-4": {
@@ -99,7 +99,7 @@
             "text": "Un carré adouci, très court.",
             "link": "/collections/all/forme-squoval",
             "nails": "ewxs-133",
-            "background": "#ece2d0"
+            "background": "#f4f3f1"
           }
         }
       },
@@ -120,10 +120,11 @@
         "button": "Voir les French",
         "link": "/collections/all/finition-french",
         "nails": "ewsa-006",
-        "background": "#d39da2",
+        "background": "#f4f3f1",
         "color": "#1f1b16",
         "photo": "french",
-        "layout": "full"
+        "layout": "full",
+        "text": "Bout blanc, noir, lilas ou rouge, sur une base rosée. Du très court à l’amande."
       }
     },
     "clientes": {
@@ -155,18 +156,6 @@
       "settings": {
         "title": "Posés par nos clientes",
         "text": "Photos envoyées et publiées avec leur accord."
-      }
-    },
-    "chromes": {
-      "type": "spotlight",
-      "settings": {
-        "photo": "ewso-083",
-        "title": "Les reflets chromés",
-        "text": "La couleur change quand la main bouge.",
-        "tag": "finition-chrome",
-        "button": "Voir les chromés",
-        "link": "/collections/all/finition-chrome",
-        "shot": "chrome"
       }
     },
     "garantie": {
@@ -313,20 +302,208 @@
         "jewels": true,
         "limit": 24
       }
+    },
+    "reperes": {
+      "type": "facts",
+      "blocks": {
+        "repere-1": {
+          "type": "repere",
+          "settings": {
+            "title": "32 ongles par set",
+            "text": "15 à 16 tailles, pour chaque doigt"
+          }
+        },
+        "repere-2": {
+          "type": "repere",
+          "settings": {
+            "title": "Colle et adhésifs inclus",
+            "text": "Rien d’autre à acheter"
+          }
+        },
+        "repere-3": {
+          "type": "repere",
+          "settings": {
+            "title": "Jusqu’à 7 jours",
+            "text": "de tenue avec la colle gel"
+          }
+        },
+        "repere-4": {
+          "type": "repere",
+          "settings": {
+            "title": "14 jours pour changer d’avis",
+            "text": "Livraison offerte dès 49 €"
+          }
+        }
+      },
+      "block_order": [
+        "repere-1",
+        "repere-2",
+        "repere-3",
+        "repere-4"
+      ],
+      "settings": {}
+    },
+    "bandeau": {
+      "type": "try-strip",
+      "settings": {}
+    },
+    "longueur": {
+      "type": "choose-cards",
+      "blocks": {
+        "c1": {
+          "type": "carte",
+          "settings": {
+            "title": "Courte",
+            "text": "La capsule dépasse à peine le doigt.",
+            "nails": "ewxs-066",
+            "background": "#f4f3f1",
+            "rows": "Formes | Amande, ovale, carré, squoval\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
+            "button": "Voir les sets courts",
+            "link": "/collections/all/longueur-courte"
+          }
+        },
+        "c2": {
+          "type": "carte",
+          "settings": {
+            "title": "Moyenne",
+            "text": "La forme se voit mieux. Comptez un temps d’habitude pour les gestes fins.",
+            "nails": "ewma-102",
+            "background": "#f4f3f1",
+            "rows": "Formes | Amande\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
+            "button": "Voir les sets moyens",
+            "link": "/collections/all/longueur-moyenne"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ],
+      "settings": {
+        "title": "Quelle longueur vous va ?",
+        "text": "Le même kit de pose dans les deux cas. Seule la longueur change."
+      }
+    },
+    "boite": {
+      "type": "box-contents",
+      "blocks": {
+        "element-1": {
+          "type": "element",
+          "settings": {
+            "title": "32 ongles",
+            "text": "En 15 à 16 tailles, rangés du plus large au plus étroit."
+          }
+        },
+        "element-2": {
+          "type": "element",
+          "settings": {
+            "title": "Colle gel",
+            "text": "Pour une tenue jusqu’à 7 jours."
+          }
+        },
+        "element-3": {
+          "type": "element",
+          "settings": {
+            "title": "Adhésifs",
+            "text": "Pour une soirée ou un week-end."
+          }
+        },
+        "element-4": {
+          "type": "element",
+          "settings": {
+            "title": "Lime, bâtonnet et lingette",
+            "text": "Pour préparer l’ongle, ajuster et enlever."
+          }
+        },
+        "element-5": {
+          "type": "element",
+          "settings": {
+            "title": "Boîte rigide transparente",
+            "text": "Pour ranger le set entre deux poses."
+          }
+        }
+      },
+      "block_order": [
+        "element-1",
+        "element-2",
+        "element-3",
+        "element-4",
+        "element-5"
+      ],
+      "settings": {
+        "title": "Dans chaque boîte",
+        "note": "Les bagues visibles sur les photos ne sont ni fournies ni vendues.",
+        "photo": "ewsa-006",
+        "text": "<p>Un set, c’est des ongles déjà mis en forme et déjà colorés. Vous choisissez dix ongles à votre taille, vous les collez, c’est fini. Il en reste pour remplacer un ongle perdu ou recommencer.</p>"
+      }
+    },
+    "questions": {
+      "type": "faq",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Je n’ai jamais posé de faux ongles. Par quoi commencer ?",
+            "answer": "<p>Par une forme courte et les adhésifs. Vous prenez le geste, puis vous passez à la colle gel quand vous voulez que ça dure.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je me doucher avec ?",
+            "answer": "<p>Oui, une fois la pose bien prise. Évitez seulement les longs bains, qui ramollissent la colle.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Un ongle s’est décollé, que faire ?",
+            "answer": "<p>Nettoyez l’ongle et la capsule, séchez bien, puis recollez. Il reste des ongles de rechange dans la boîte.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je reporter le même set ?",
+            "answer": "<p>Oui, si les ongles sont en bon état. Retirez la colle qui reste, nettoyez-les et rangez-les dans leur boîte.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Mes ongles sont très courts, est-ce que ça marche ?",
+            "answer": "<p>Oui. Choisissez une version très courte ou courte, plus proche de la longueur de vos ongles.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ],
+      "settings": {
+        "title": "Vos questions"
+      }
     }
   },
   "order": [
     "diapo",
+    "reperes",
     "presse",
     "sets",
-    "essai",
+    "bandeau",
+    "boite",
     "lots",
     "formes",
+    "longueur",
     "pose",
     "french",
-    "chromes",
     "clientes",
     "garantie",
+    "questions",
+    "essai",
     "trouver",
     "texte",
     "newsletter"
