@@ -20,11 +20,11 @@ product-info { position: relative; }
 .tones { display: inline-flex; align-items: center; gap: 10px; }
 .tones[hidden], .tones [aria-pressed='true'] { display: none; }
 .tones__label { order: 9; width: min-content; font-size: 15px; line-height: 1.2; font-weight: 600; }
-.tone, .bubble { padding: 0; border: 0; background: none; border-radius: 50%; }
-.tone i, .bubble i { display: block; width: var(--b, 72px); height: var(--b, 72px); border-radius: 50%; background: 47% 45% / 140% no-repeat; background-color: color-mix(in srgb, var(--shade, var(--tint)) 38%, var(--paper)); transition: transform var(--slow) var(--ease), background-color var(--long) var(--ease); }
-.tone:active i, .bubble:active i { transform: scale(0.94); }
-.tone:focus-visible, .bubble:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .tone:hover i, .bubble:hover i { transform: scale(1.06); } .tone:active i, .bubble:active i { transform: scale(0.97); } }
+.tone { padding: 0; border: 0; background: none; border-radius: 50%; }
+.tone i { display: block; width: var(--b, 72px); height: var(--b, 72px); border-radius: 50%; background: 47% 45% / 140% no-repeat; background-color: color-mix(in srgb, var(--shade, var(--tint)) 38%, var(--paper)); transition: transform var(--slow) var(--ease), background-color var(--long) var(--ease); }
+.tone:active i { transform: scale(0.94); }
+.tone:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .tone:hover i { transform: scale(1.06); } .tone:active i { transform: scale(0.97); } }
 .cutout > .tones, .tones--stage { position: absolute; z-index: 3; left: 16px; top: 16px; flex-direction: column; align-items: center; }
 .cutout > .tones .tones__label, .tones--stage .tones__label, .picker__side .tones__label { text-align: center; }
 .page-head__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
@@ -40,13 +40,6 @@ product-info { position: relative; }
 .picker__intro { grid-row: 1; }
 .picker__side { --b: clamp(46px, 7svh, 60px); position: relative; z-index: 3; grid-area: 2 / 1; justify-self: start; align-self: start; display: grid; justify-items: center; gap: 10px; padding: 12px; font-size: 14px; font-weight: 600; }
 .picker__side .tones { --b: inherit; flex-direction: column; gap: 8px; }
-.bubble { display: grid; justify-items: center; gap: 4px; border-radius: var(--r); font-size: 14px; font-weight: 600; }
-.bubble[hidden] { display: none; }
-.bubble i { background-position: 39% 42.8%; background-size: 420%; }
-.bubble b { display: none; font-weight: inherit; }
-.picker[data-group='bijoux'] .bubble b { display: block; }
-.picker[data-group='bijoux'] .bubble span { display: none; }
-.picker[data-group='bijoux'] .bubble i { background-position: 72% 74%; background-size: 330%; }
 .picker__panel { position: relative; z-index: 2; grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 0 var(--gutter) max(16px, env(safe-area-inset-bottom)); text-align: center; }
 .picker__panel::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 0; width: 400vw; height: 400vw; margin-left: -200vw; border-radius: 50%; background: color-mix(in srgb, var(--shade, var(--tint)) 22%, var(--paper)); transition: background-color var(--long) var(--ease); }
 .picker__choice, .picker .jewels { grid-area: 1 / 1; width: 100%; min-width: 0; }
@@ -64,17 +57,6 @@ product-info { position: relative; }
 .picker__name { font-size: clamp(32px, 9vw, 42px); line-height: 1.12; }
 .picker__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
 .picker__price { font-weight: 600; white-space: nowrap; }
-.picker .shapes { max-width: 100%; margin-block: 4px; padding: 0; gap: 0; }
-.shape { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 44px; padding: 0 9px; border: 0; background: none; font-size: 15px; color: var(--muted); }
-.shape::before { content: ''; width: 11px; height: 17px; border: 1.5px solid currentColor; }
-.shape[data-shape-tab='']::before { display: none; }
-.shape[data-shape-tab='amande']::before { border-radius: 50% 50% 45% 45% / 75% 75% 25% 25%; }
-.shape[data-shape-tab='ovale']::before { border-radius: 50% 50% 45% 45% / 42% 42% 28% 28%; }
-.shape[data-shape-tab='carre']::before { border-radius: 1px 1px 5px 5px; }
-.shape[data-shape-tab='squoval']::before { border-radius: 4px 4px 5px 5px; }
-.shape[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
-.shape[aria-pressed='true']::before { background: currentColor; }
-.shape:focus-visible { outline-offset: -2px; }
 .picker__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; width: 100%; }
 .picker__buy .form-error { width: 100%; }
 .picker > .picker__panel .picker__buy .btn { min-width: 190px; }
@@ -82,7 +64,6 @@ product-info { position: relative; }
 .match .picker__buy { justify-content: start; gap: 8px; }
 .match .picker__buy .btn { flex: 1 1 140px; padding-inline: 12px; }
 @media (max-width: 374px) { .picker > .picker__panel .picker__buy .btn { min-width: 0; padding-inline: 14px; } .picker__buy { gap: 4px 14px; } }
-@media (max-width: 430px) { .shape { padding-inline: 6px; gap: 5px; font-size: 14px; } }
 @media (max-width: 989px) {
   .picker__intro { padding-top: 18px; }
   .picker__intro .h1 { font-size: clamp(28px, 8.4vw, 44px); white-space: nowrap; }
@@ -96,8 +77,6 @@ product-info { position: relative; }
   .picker__side { --b: clamp(68px, 10svh, 92px); grid-area: 2 / 1; display: flex; align-items: center; gap: 12px; padding: 16px 0 0 var(--gutter); font-size: 15px; }
   .picker__side .tones { flex-direction: row; gap: 12px; }
   .picker__side .tones__label { text-align: left; }
-  .picker__side .bubble { display: flex; align-items: center; gap: 12px; }
-  .picker__side .bubble[hidden] { display: none; }
   .picker__panel { grid-area: 3 / 1; padding: 0 0 clamp(20px, 3svh, 32px); }
   .picker__panel::before { width: 1280px; height: 1280px; margin-left: -640px; }
   .picker .swatches { margin-inline: 0; }
@@ -113,28 +92,81 @@ product-info { position: relative; }
 @media (hover: hover) and (pointer: fine) { .siblings .swatch--nail:hover img { transform: scale(0.95); } }
 
 /* Bijoux */
-.picker__step { font-size: 16px; font-weight: 600; }
-.jewels { display: grid; gap: 12px; }
+.jewels { display: grid; justify-items: center; align-content: start; }
 .jewels[hidden] { display: none; }
-.jewels__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.jewels__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.jewel { display: grid; justify-items: center; gap: 6px; padding: 0 0 4px; border: 0; background: none; font-size: 14px; text-align: center; }
-.jewel__view { position: relative; width: 100%; max-width: 84px; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--shade, var(--tint)) 45%, var(--paper)); transition: transform var(--slow) var(--ease); }
-.jewel__view i { position: absolute; inset: 0; background-size: 600% 600%; }
-.jewel__view--anneau i { background-position: 26% 53%; }
-.jewel__view--jonc i { background-position: 39.2% 42.8%; }
-.jewel__view--duo i { background-position: 48% 17%; }
-.jewel__view--phalange i { background-position: 32.6% 80.6%; }
+.picker__choice, .forms, .picker .jewels { transition: opacity var(--slow) var(--ease); }
+.picker[data-group='forme'] .picker__choice, .picker[data-group='bagues'] .picker__choice,
+.picker:not([data-group='forme']) .forms, .picker:not([data-group='bagues']) .jewels, .picker:not([data-group='bagues']) .fingers { visibility: hidden; opacity: 0; }
+
+/* La forme et les doigts suivent le même arc que les ongles */
+.forms, .jewels__list { --near: 4px; --far: 15px; display: grid; width: 100%; max-width: 440px; justify-self: center; }
+.forms { grid-area: 1 / 1; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 14px; }
+.jewels__list { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 14px; }
+.form, .jewel { display: grid; align-content: start; justify-items: center; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; font-size: 15px; line-height: 1.3; text-align: center; color: var(--muted); }
+.form[hidden] { display: none; }
+.form[aria-pressed='true'], .jewel[aria-pressed='true'] { font-weight: 600; color: var(--ink); }
+.form:is(:first-child, :last-child), .jewel:is(:first-child, :last-child) { transform: translateY(var(--far)); }
+.form:is(:nth-child(2), :nth-child(4)) { transform: translateY(var(--near)); }
+.form__nail { position: relative; display: block; width: calc(var(--n) * 0.565); height: var(--n); transition: transform var(--slow) var(--ease); }
+.form__nail img { width: 100%; height: 100%; object-fit: contain; }
+.form--all img { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.form--all img:first-child { transform: translateX(-34%) rotate(-14deg) scale(0.86); }
+.form--all img:last-child { transform: translateX(34%) rotate(14deg) scale(0.86); }
+.form--all img:nth-child(2) { z-index: 1; }
+.form:not([aria-pressed='true']) .form__nail { transform: scale(0.84); }
+.form:active .form__nail { transform: scale(0.8); }
+.jewel__view { position: relative; width: min(100% - 8px, var(--n) * 0.72); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--shade, var(--tint)) 45%, var(--paper)); transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
+.jewel__view i { position: absolute; inset: 0; background-size: 520% 520%; }
+.jewel__view--anneau i { background-position: 28% 52.6%; }
+.jewel__view--jonc i { background-position: 39% 42.6%; }
+.jewel__view--duo i { background-position: 48% 16%; }
+.jewel__view--phalange i { background-position: 32% 81.6%; }
 .jewels:not([data-metal='argent']) [data-metal-of='argent'], .jewels[data-metal='argent'] [data-metal-of='or'] { display: none; }
 .jewel[aria-pressed='true'] .jewel__view { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
-.jewel[aria-pressed='true'] { font-weight: 600; }
-.jewel:active .jewel__view { transform: scale(0.95); }
-.picker .jewels { visibility: hidden; opacity: 0; align-content: start; justify-self: center; max-width: 460px; gap: 6px; padding-block: 14px 8px; }
-.picker .jewels .picker__step { display: none; }
-.picker .jewels__top { justify-content: center; order: 2; }
-.picker .jewel__view { max-width: clamp(52px, 8.4svh, 76px); }
-.picker[data-group='bijoux'] .jewels { visibility: visible; opacity: 1; transition: opacity var(--slow) var(--ease); }
-.picker[data-group='bijoux'] .picker__choice { visibility: hidden; }
+.jewel:not([aria-pressed='true']) .jewel__view { transform: scale(0.92); }
+.jewel:active .jewel__view { transform: scale(0.88); }
+.metals { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.metal { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 0; background: none; font-size: 15px; color: var(--muted); }
+.metal i { width: 18px; height: 18px; border: 4px solid #c79a3f; border-radius: 50%; }
+.metal--argent i { border-color: #a9adb3; }
+.metal[aria-pressed='true'] { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
+
+/* Toucher un doigt pour y mettre sa bague */
+.fingers { --w: min(108cqw, 104cqh); position: absolute; z-index: 2; right: 0; bottom: 0; width: var(--w); height: var(--w); pointer-events: none; transition: opacity var(--slow) var(--ease); }
+.finger { position: absolute; width: 48px; height: 48px; margin: -24px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: auto; }
+.finger::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: linear-gradient(var(--ink), var(--ink)) 50% / 10px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) 50% / 2px 10px no-repeat, var(--paper); transition: transform var(--slow) var(--ease); }
+.finger[aria-pressed='true']::before { transform: scale(0); }
+.finger--duo { left: 48.3%; top: 21.5%; }
+.finger--jonc { left: 41%; top: 44%; }
+.finger--anneau { left: 30%; top: 52.5%; }
+.finger--phalange { left: 35.5%; top: 75.5%; }
+@media (hover: hover) and (pointer: fine) { .finger:hover::before { transform: scale(1.15); } .finger[aria-pressed='true']:hover::before { transform: scale(0); } }
+
+/* Les trois onglets du menu */
+.modes { display: flex; justify-content: center; max-width: 100%; margin-block: 4px; }
+.mode { position: relative; min-height: 44px; padding: 0 12px; border: 0; background: none; font-size: 16px; font-weight: 500; white-space: nowrap; color: var(--muted); }
+.mode::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 7px; height: 3px; border-radius: 3px; background: var(--ink); transform: scaleX(0); transition: transform var(--slow) var(--ease); }
+.mode[aria-pressed='true'] { font-weight: 600; color: var(--ink); }
+.mode[aria-pressed='true']::after { transform: none; }
+.mode[hidden] { display: none; }
+@media (max-width: 374px) { .mode { padding: 0 8px; font-size: 15px; } .mode::after { left: 8px; right: 8px; } }
+.picker__say, .picker__back { display: none; }
+.picker[data-group='forme'] [data-for='forme'], .picker[data-group='bagues'] [data-for='bagues'] { display: block; }
+.picker:is([data-group='forme'], [data-group='bagues']) :is(.picker__model, .picker__buy) { display: none; }
+.picker:is([data-group='forme'], [data-group='bagues']) .picker__back { display: block; }
+.picker__back .btn { min-width: 230px; }
+@media (min-width: 990px) {
+  .fingers { --w: min(66cqw, 112cqh); }
+  .forms, .jewels__list { --near: 8px; --far: 30px; max-width: 560px; }
+  .form, .jewel { font-size: 16px; }
+  .picker__stage .hand, .fingers { transition: translate 700ms var(--ease), opacity var(--slow) var(--ease); }
+  .picker__panel::before { transform-origin: 50% 0; transition: transform 700ms var(--ease), background-color var(--long, 700ms) var(--ease); }
+  /* La main s'écarte pour montrer le petit doigt */
+  .picker[data-group='bagues'] :is(.picker__stage .hand, .fingers) { translate: 7% 0; }
+  .picker[data-group='bagues'] .picker__panel::before { transform: scale(0.82); }
+  .picker__panel { pointer-events: none; }
+  .picker__panel > * { pointer-events: auto; }
+}
 
 /* Vidéo du bandeau */
 .hero__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ease); }

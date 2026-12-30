@@ -24,7 +24,7 @@
     assign rows = catalogue | split: '~'
     assign first_row = rows[0] | split: '|'
   endif
-  assign shapes = 'Amande,Ovale,Carré,Squoval' | split: ','
+  assign shapes = 'Amande|ewsa-164|Effilée, elle allonge les doigts.~Ovale|ewso-084|Arrondie, proche d’un ongle naturel.~Toutes|ewso-084 ewsa-164 ewxs-133|Du très court au moyen.|Toutes les formes~Carré|ewss-029|Bout droit, coins nets.~Squoval|ewxs-133|Bout droit, coins arrondis.' | split: '~'
 -%}
 {%- if has_products -%}
   {%- capture first_photo -%}{% render 'pose-ref', product: first %}{%- endcapture -%}
@@ -39,6 +39,12 @@
       {% render 'visual', photo: first_row[1], alt: first_row[3], sizes: '(min-width: 990px) 55vw, 100vw', loading: loading, class: 'is-on' %}
     {%- endif -%}
     </div>
+    {%- if first_photo != blank and jewels -%}
+      <div class="fingers" aria-hidden="true">
+        {%- assign spots = 'duo,jonc,anneau,phalange' | split: ',' -%}
+        {%- for spot in spots -%}<button type="button" class="finger finger--{{ spot }}" data-jewel="{{ spot }}" aria-pressed="false" tabindex="-1"></button>{%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
   <div class="picker__intro">
     <h2 class="h1">{{ title }}</h2>
@@ -47,9 +53,6 @@
   {%- if first_photo != blank -%}
     <div class="picker__side js-only">
       {% render 'tone-picker', photo: first_photo %}
-      {%- if jewels -%}
-        <button type="button" class="bubble" data-jewel-tab aria-pressed="false" hidden><i style="background-image: url('{{ 'pose-j-jonc-or-t2.webp' | asset_url }}'), url('{{ 'pose-ewsa-164-t2.webp' | asset_url }}')"></i><span>{{ 'jewel.label' | t }}</span><b>{{ 'picker.nails' | t }}</b></button>
-      {%- endif -%}
     </div>
   {%- endif -%}
   <div class="picker__panel">
@@ -118,19 +121,36 @@
         </ul>
       </fieldset>
     </div>
+    <div class="forms js-only" role="group" aria-label="{{ 'picker.shapes' | t }}">
+      {%- for shape in shapes -%}
+        {%- assign part = shape | split: '|' -%}
+        {%- assign handle = part[0] | handleize -%}
+        {%- assign nails = part[1] | split: ' ' -%}
+        {%- if nails.size > 1 -%}{%- assign handle = '' -%}{%- endif -%}
+        <button type="button" class="form{% if handle == '' %} form--all{% endif %}" data-shape-tab="{{ handle }}" data-say="{{ part[2] | escape }}" data-title="{{ part[3] | default: part[0] | escape }}" aria-pressed="{% if handle == '' %}true{% else %}false{% endif %}"><span class="form__nail">{%- for nail in nails -%}<img src="{{ nail | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="" loading="lazy">{%- endfor -%}</span>{{ part[0] }}</button>
+      {%- endfor -%}
+    </div>
     {%- if first_photo != blank and jewels -%}{% render 'jewel-picker' %}{%- endif -%}
     <div class="picker__result">
-      <div aria-live="polite">
+      <div class="picker__say js-only" data-for="forme" aria-live="polite">
+        <p class="picker__name h1" data-shape-title>{{ 'picker.all_shapes' | t }}</p>
+        <p class="picker__facts" data-shape-say></p>
+      </div>
+      <div class="picker__say js-only" data-for="bagues">
+        <p class="picker__name h1">{{ 'jewel.title' | t }}</p>
+        <p class="picker__facts">{{ 'jewel.note' | t }}</p>
+      </div>
+      <div class="picker__model" aria-live="polite">
         <p class="picker__name h1"><span data-name>{% if has_products %}{{ first.title | split: ',' | first }}{% else %}{{ first_row[3] | split: ',' | first }}{% endif %}</span></p>
         <p class="picker__facts"><span data-facts></span><span class="picker__price tnum" data-price>{% if has_products %}{{ first.selected_or_first_available_variant.price | money }}{% else %}{{ first_row[8] }} €{% endif %}</span></p>
       </div>
     </div>
-    <div class="shapes" role="group" aria-label="{{ 'picker.shapes' | t }}">
-      <button type="button" class="shape" data-shape-tab="" aria-pressed="true">{{ 'picker.all' | t }}</button>
-      {%- for shape in shapes -%}
-        <button type="button" class="shape" data-shape-tab="{{ shape | handleize }}" aria-pressed="false">{{ shape }}</button>
-      {%- endfor -%}
+    <div class="modes js-only" role="group" aria-label="{{ 'picker.modes' | t }}">
+      <button type="button" class="mode" data-mode="" aria-pressed="true">{{ 'picker.models' | t }}</button>
+      <button type="button" class="mode" data-mode="forme" aria-pressed="false">{{ 'picker.shape' | t }}<span data-shape-now></span></button>
+      {%- if first_photo != blank and jewels -%}<button type="button" class="mode" data-mode="bagues" data-jewel-tab aria-pressed="false" hidden>{{ 'jewel.label' | t }}</button>{%- endif -%}
     </div>
+    <div class="picker__back js-only"><button type="button" class="btn btn--primary btn--large" data-mode="" data-back data-t-count="{{ 'picker.see' | t: count: '%n' }}" data-t-back="{{ 'picker.back' | t }}"></button></div>
     <form method="post" action="{{ routes.cart_add_url }}" class="picker__buy" data-ajax-cart="true">
       <input type="hidden" name="id" value="{% if has_products %}{{ first.selected_or_first_available_variant.id }}{% endif %}" data-variant-input>
       <button type="submit" class="btn btn--primary btn--large" data-buy data-t-add="{{ 'product.add_to_cart' | t }}" data-t-out="{{ 'product.sold_out' | t }}"{% unless has_products %} disabled{% endunless %}>{{ 'product.add_to_cart' | t }}</button>

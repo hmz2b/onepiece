@@ -1,5 +1,10 @@
-{%- if section.settings.photo != blank -%}
-<pose-scene class="scene" data-photo="{{ section.settings.photo }}">
+{%- assign posed = section.settings.photo -%}
+{%- if product != blank and section.settings.follow -%}
+  {%- capture own -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
+  {%- if own != blank -%}{%- assign posed = own -%}{%- endif -%}
+{%- endif -%}
+{%- if posed != blank -%}
+<pose-scene class="scene" data-photo="{{ posed }}"{% if own != blank %} data-follow="{{ section.id }}"{% endif %}>
   <div class="scene__grid wrap">
     <div class="scene__sticky">
       <div class="scene__stage"><div class="hand" data-hand>{% render 'visual', photo: section.settings.base, alt: '', sizes: '(min-width: 990px) 55vw, 100vw' %}</div></div>
@@ -40,6 +45,7 @@
   "settings": [
     { "type": "text", "id": "title", "label": "Titre", "default": "La pose, en quatre gestes" },
     { "type": "text", "id": "photo", "label": "Modèle posé pendant le défilement", "default": "ewma-101", "info": "Photo du thème, par exemple ewma-101. Vide : liste simple, avec vos photos." },
+    { "type": "checkbox", "id": "follow", "label": "Sur une fiche produit, poser le modèle de la fiche", "default": true },
     { "type": "text", "id": "shot", "label": "Photo de campagne du thème", "info": "Au-dessus de la liste simple. Par exemple gestes." },
     { "type": "text", "id": "shot_alt", "label": "Description de cette photo" },
     { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066" }

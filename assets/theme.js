@@ -411,8 +411,13 @@
         tab.addEventListener('click', () => {
           tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
           this.filter(shape);
+          this.tell(tab, true);
+          const nail = $('.form__nail', tab);
+          if (!calm.matches) nail.animate([{ scale: 1 }, { scale: 0.84, offset: 0.25 }, { scale: 1 }], { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
         });
       });
+      this.tell(tabs.find((tab) => tab.getAttribute('aria-pressed') === 'true'));
+      $$('[data-mode]', this).forEach((button) => button.addEventListener('click', () => this.show(button)));
       new ResizeObserver(() => this.measure()).observe(this.fan);
       if (calm.matches) return;
       // L'éventail s'ouvre quand il arrive à l'écran.
@@ -423,6 +428,30 @@
         this.turn();
       }, { threshold: 0.4 });
       view.observe(this.fan);
+    }
+    // Un seul menu : les modèles, la forme ou les bagues, au même endroit.
+    show(button) {
+      const { mode } = button.dataset;
+      if ((this.dataset.group || '') === mode) return;
+      this.dataset.group = mode;
+      const modes = $$('.mode', this);
+      modes.forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.mode === mode)));
+      if (button.hasAttribute('data-back')) modes[0].focus({ preventScroll: true });
+      const back = $('[data-back]', this);
+      back.textContent = mode === 'forme' ? back.dataset.tCount.replace('%n', this.list.length) : back.dataset.tBack;
+      if (calm.matches) return;
+      if (!mode) { this.open = 0.25; this.born = performance.now() - 180; this.turn(); return; }
+      $$(mode === 'forme' ? '.form' : '.jewel', this).forEach((node, index) => node.animate([{ opacity: 0, translate: '0 34px', scale: 0.88 }, { opacity: 1, translate: 'none', scale: 1 }], { duration: 480, delay: index * 45, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }));
+    }
+    tell(tab, live) {
+      if (!tab) return;
+      const [title, say, back] = [$('[data-shape-title]', this), $('[data-shape-say]', this), $('[data-back]', this)];
+      title.textContent = tab.dataset.title;
+      say.textContent = tab.dataset.say;
+      $('[data-shape-now]', this).textContent = tab.dataset.shapeTab ? ` : ${tab.dataset.title.toLowerCase()}` : '';
+      if (!live) return;
+      back.textContent = back.dataset.tCount.replace('%n', this.list.length);
+      if (!calm.matches) [title, say].forEach((node, index) => node.animate([{ transform: 'translateY(90%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, delay: index * 50, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }));
     }
     filter(shape, first) {
       this.inputs.forEach((input) => { input.closest('li').hidden = Boolean(shape) && input.closest('li').dataset.shape !== shape; });
@@ -592,6 +621,7 @@
 
   /* Options d'un produit : Shopify renvoie le bloc à jour pour la combinaison choisie */
   let shownPath = location.pathname;
+  let followed = 0;
   define('product-info', class extends HTMLElement {
     connectedCallback() {
       this.addEventListener('change', (event) => { if (event.target.matches('[data-option-value]')) this.update(); });
@@ -672,9 +702,20 @@
         announce(title);
         $('[data-sibling][aria-current]', next)?.focus({ preventScroll: true });
         syncFavorites();
+        this.follow.call(next, link.href);
       } catch {
         location.href = link.href;
       }
+    }
+    // Plus bas dans la page, la pose et la boîte montrent aussi le nouveau modèle.
+    follow(href) {
+      const turn = (followed += 1);
+      $$('[data-follow]').forEach(async (node) => {
+        const url = new URL(href);
+        url.searchParams.set('section_id', node.dataset.follow);
+        const fresh = $('[data-follow]', await getHTML(url).catch(() => document.createElement('div')));
+        if (fresh && node.isConnected && turn === followed) node.replaceWith(document.importNode(fresh, true));
+      });
     }
     async update() {
       this.request?.abort();

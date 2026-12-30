@@ -6,18 +6,25 @@
         "accordeon-1": {
           "type": "accordeon",
           "settings": {
-            "title": "Contenu de la boîte",
-            "text": "<ul><li>32 ongles, en 15 à 16 tailles</li><li>Colle gel et adhésifs</li><li>Lime, bâtonnet et lingette</li><li>Boîte rigide transparente</li></ul>"
+            "title": "Tenue et entretien",
+            "text": "<p>Avec la colle gel, un set tient jusqu’à 7 jours. Les adhésifs conviennent mieux pour une soirée ou un week-end.</p><ul><li>Évitez l’eau dans les premières heures qui suivent la pose.</li><li>Portez des gants pour la vaisselle et le ménage.</li><li>N’utilisez pas vos ongles pour ouvrir ou gratter.</li></ul>"
           }
         },
         "accordeon-2": {
           "type": "accordeon",
           "settings": {
-            "title": "Pose",
-            "text": "<ol><li>Repoussez les cuticules, limez légèrement, passez la lingette.</li><li>Choisissez la taille de chaque ongle à sec.</li><li>Collez, puis posez l’ongle au ras de la cuticule.</li><li>Appuyez du centre vers les bords, en suivant la notice du kit.</li></ol><p>N’arrachez jamais une capsule qui résiste.</p>"
+            "title": "Trouver sa taille",
+            "text": "<p>Rien à choisir en commandant : la boîte contient 15 à 16 tailles, pour chaque doigt. Essayez les ongles à sec avant de coller. Entre deux tailles, prenez la plus grande et limez les côtés.</p>"
           }
         },
         "accordeon-3": {
+          "type": "accordeon",
+          "settings": {
+            "title": "Enlever le set",
+            "text": "<ol><li>Trempez vos mains dans de l’eau tiède savonneuse, une dizaine de minutes.</li><li>Glissez le bâtonnet sous les côtés, sans forcer.</li><li>Si un ongle résiste, trempez encore. Ne tirez jamais.</li></ol>"
+          }
+        },
+        "accordeon-4": {
           "type": "accordeon",
           "settings": {
             "title": "Livraison et retours",
@@ -28,12 +35,201 @@
       "block_order": [
         "accordeon-1",
         "accordeon-2",
-        "accordeon-3"
+        "accordeon-3",
+        "accordeon-4"
       ],
       "settings": {
         "dynamic_checkout": false,
         "show_description": true,
         "description_title": "Description"
+      }
+    },
+    "tenue": {
+      "type": "wear",
+      "blocks": {
+        "chiffre-1": {
+          "type": "chiffre",
+          "settings": {
+            "value": "7 jours",
+            "label": "de tenue avec la colle gel"
+          }
+        },
+        "chiffre-2": {
+          "type": "chiffre",
+          "settings": {
+            "value": "32 ongles",
+            "label": "en 15 à 16 tailles"
+          }
+        },
+        "chiffre-3": {
+          "type": "chiffre",
+          "settings": {
+            "value": "2 façons",
+            "label": "de poser : colle gel ou adhésifs"
+          }
+        },
+        "chiffre-4": {
+          "type": "chiffre",
+          "settings": {
+            "value": "0 lampe",
+            "label": "et pas de vernis à sécher"
+          }
+        }
+      },
+      "block_order": [
+        "chiffre-1",
+        "chiffre-2",
+        "chiffre-3",
+        "chiffre-4"
+      ],
+      "settings": {
+        "title": "Une pose pour la semaine",
+        "text": "<p>Vous posez le set le dimanche soir, il est encore là le vendredi. La couleur est déjà sur l’ongle : rien à faire sécher.</p>"
+      }
+    },
+    "pose": {
+      "type": "steps",
+      "blocks": {
+        "etape-1": {
+          "type": "etape",
+          "settings": {
+            "title": "Préparez",
+            "text": "Repoussez les cuticules, limez légèrement, passez la lingette."
+          }
+        },
+        "etape-2": {
+          "type": "etape",
+          "settings": {
+            "title": "Choisissez",
+            "text": "Essayez les ongles à sec, un par doigt, et rangez-les dans l’ordre."
+          }
+        },
+        "etape-3": {
+          "type": "etape",
+          "settings": {
+            "title": "Collez",
+            "text": "Une goutte de colle gel ou un adhésif, puis l’ongle au ras de la cuticule."
+          }
+        },
+        "etape-4": {
+          "type": "etape",
+          "settings": {
+            "title": "Appuyez",
+            "text": "Du centre vers les bords, en suivant la notice du kit."
+          }
+        }
+      },
+      "block_order": [
+        "etape-1",
+        "etape-2",
+        "etape-3",
+        "etape-4"
+      ],
+      "settings": {
+        "title": "La pose, en quatre gestes",
+        "photo": "ewma-101",
+        "base": "ewxs-066"
+      }
+    },
+    "boite": {
+      "type": "box-contents",
+      "blocks": {
+        "element-1": {
+          "type": "element",
+          "settings": {
+            "title": "32 ongles",
+            "text": "En 15 à 16 tailles, rangés du plus large au plus étroit."
+          }
+        },
+        "element-2": {
+          "type": "element",
+          "settings": {
+            "title": "Colle gel",
+            "text": "Pour une tenue jusqu’à 7 jours."
+          }
+        },
+        "element-3": {
+          "type": "element",
+          "settings": {
+            "title": "Adhésifs",
+            "text": "Pour une soirée ou un week-end."
+          }
+        },
+        "element-4": {
+          "type": "element",
+          "settings": {
+            "title": "Lime, bâtonnet et lingette",
+            "text": "Pour préparer l’ongle, ajuster et enlever."
+          }
+        },
+        "element-5": {
+          "type": "element",
+          "settings": {
+            "title": "Boîte rigide transparente",
+            "text": "Pour ranger le set entre deux poses."
+          }
+        }
+      },
+      "block_order": [
+        "element-1",
+        "element-2",
+        "element-3",
+        "element-4",
+        "element-5"
+      ],
+      "settings": {
+        "title": "Tout est dans la boîte",
+        "note": "Les bagues visibles sur les photos ne sont ni fournies ni vendues."
+      }
+    },
+    "questions": {
+      "type": "faq",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Je n’ai jamais posé de faux ongles. Par quoi commencer ?",
+            "answer": "<p>Par une forme courte et les adhésifs. Vous prenez le geste, puis vous passez à la colle gel quand vous voulez que ça dure.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je me doucher avec ?",
+            "answer": "<p>Oui, une fois la pose bien prise. Évitez seulement les longs bains, qui ramollissent la colle.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Un ongle s’est décollé, que faire ?",
+            "answer": "<p>Nettoyez l’ongle et la capsule, séchez bien, puis recollez. Il reste des ongles de rechange dans la boîte.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je reporter le même set ?",
+            "answer": "<p>Oui, si les ongles sont en bon état. Retirez la colle qui reste, nettoyez-les et rangez-les dans leur boîte.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Mes ongles sont très courts, est-ce que ça marche ?",
+            "answer": "<p>Oui. Choisissez une version très courte ou courte, plus proche de la longueur de vos ongles.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ],
+      "settings": {
+        "title": "Vos questions"
       }
     },
     "avant-apres": {
@@ -49,6 +245,10 @@
   },
   "order": [
     "main",
+    "tenue",
+    "pose",
+    "boite",
+    "questions",
     "avant-apres",
     "associes"
   ]

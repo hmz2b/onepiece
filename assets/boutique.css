@@ -197,8 +197,6 @@ facet-results.is-worn .viewbar .tones { display: none; }
 .try summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 500; cursor: pointer; list-style: none; }
 .try summary::-webkit-details-marker { display: none; }
 .try[open] summary .icon { transform: rotate(180deg); }
-.try .jewels { max-width: 560px; padding-bottom: 20px; }
-.try .jewels__top .picker__step { font-size: 15px; font-weight: 400; color: var(--muted); }
 .crumbs--product { grid-column: 1 / -1; padding-top: 4px; margin-bottom: -16px; }
 .thumbs:not(:has(:nth-child(2))) { display: none; }
 .show { min-width: 0; }
@@ -357,7 +355,7 @@ input:focus-visible + .tier { outline: 2px solid var(--ink); outline-offset: 3px
 
 /* Typographie : Gloock porte la voix, DM Sans gras porte l'action et le prix */
 strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot__bar strong { font-weight: 700; }
-.line-link, .arrow-link, .banner__go, .tab, .segment, .tier__off, .specs dd, .footer__social a, .steps h3, .tag, .badge, .header__nav a, .accordion summary, .try summary, .picker__step, .picker .tones__label { font-weight: 600; }
+.line-link, .arrow-link, .banner__go, .tab, .tier__off, .specs dd, .footer__social a, .steps h3, .tag, .badge, .header__nav a, .accordion summary, .try summary, .picker__step, .picker .tones__label { font-weight: 600; }
 .hero__sub { font-size: clamp(18px, 1.5vw, 22px); }
 .statement__text { font-size: clamp(38px, 5vw, 80px); line-height: 1.02; color: var(--accent); }
 .brand { font-size: 30px; letter-spacing: -0.02em; }
@@ -391,16 +389,9 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
 
 /* Fiche : essayer */
 .try { display: grid; gap: 12px; margin-top: 12px; border: 0; }
-.try .jewels { max-width: none; padding-bottom: 0; }
 .gallery__item--hand { touch-action: pan-x pan-y; }
-@media (max-width: 989px) { .try .jewels { display: none; } }
 @media (min-width: 990px) {
   .try { grid-template-columns: auto 1fr; align-items: center; gap: 12px 24px; }
-  .try .jewels { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; gap: 0 24px; }
-  .try .jewels__top { display: grid; justify-content: start; gap: 4px; }
-  .try .jewels__list { grid-template-columns: repeat(4, minmax(0, 88px)); }
-  .try .jewel__view { aspect-ratio: 5 / 3; }
-  .try .jewels .small { display: none; }
   .gallery .hand, .gallery__item { max-height: max(420px, calc(100svh - var(--header) - 270px)); }
 }
 
@@ -458,3 +449,19 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
   .match__pool { min-height: 132px; }
 }
 @media (hover: hover) and (pointer: fine) { .match__answer:not([aria-pressed='true']):hover { background: var(--tint); } }
+
+/* Fiche : la tenue en chiffres */
+.wear { display: grid; background: color-mix(in srgb, var(--shade, var(--tint)) 45%, var(--paper)); }
+.wear__text { padding: var(--section) var(--gutter); }
+.wear__text .rte { margin-top: 16px; max-width: 46ch; font-size: 18px; }
+.wear__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 36px; }
+.wear__facts dt { font-family: 'Gloock', Georgia, serif; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.1; white-space: nowrap; }
+.wear__facts dd { margin: 6px 0 0; }
+.wear__media { position: relative; overflow: hidden; aspect-ratio: 1; }
+.wear__media img { width: 100%; height: 100%; object-fit: cover; }
+.box__note { margin-top: 20px; }
+@media (min-width: 990px) {
+  .wear { grid-template-columns: 1fr 1fr; }
+  .wear__text { align-self: center; }
+  .wear__media { aspect-ratio: auto; min-height: 640px; }
+}

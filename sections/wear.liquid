@@ -1,0 +1,45 @@
+{%- capture own -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
+{%- assign worn = own | default: section.settings.photo -%}
+<section class="wear" data-shade="{{ worn }}"{% if own != blank %} data-follow="{{ section.id }}"{% endif %}>
+  <div class="wear__text">
+    <h2 class="h1">{{ section.settings.title }}</h2>
+    {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+    <dl class="wear__facts">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}><dt>{{ block.settings.value }}</dt><dd>{{ block.settings.label }}</dd></div>
+      {%- endfor -%}
+    </dl>
+  </div>
+  <div class="wear__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw' }}
+    {%- else -%}
+      {% render 'visual', photo: worn, kind: 'detail', alt: '' %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tenue en chiffres",
+  "max_blocks": 4,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Une pose pour la semaine" },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Vous posez le set le dimanche, il est encore là le vendredi.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "1600 x 1600 px. Vide : le gros plan du modèle." },
+    { "type": "text", "id": "photo", "label": "Modèle montré hors d’une fiche produit", "default": "ewsa-164" }
+  ],
+  "blocks": [
+    {
+      "type": "chiffre",
+      "name": "Chiffre",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Chiffre", "default": "7 jours", "info": "Uniquement une valeur vérifiée." },
+        { "type": "text", "id": "label", "label": "Précision", "default": "de tenue avec la colle gel" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Tenue en chiffres", "blocks": [{ "type": "chiffre" }] }]
+}
+{% endschema %}

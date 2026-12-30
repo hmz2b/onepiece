@@ -24,7 +24,7 @@
   <div class="gallery" role="region" aria-label="{{ 'product.gallery' | t }}" data-gallery tabindex="0">
     {%- if photo != blank -%}
       <div class="gallery__item gallery__item--hand cutout" data-shade="{{ photo }}">
-        <div class="hand" data-hand>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
+        <div class="hand" data-hand{% if section.settings.jewels %} data-worn{% endif %}>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
         {% render 'tone-picker', photo: photo %}
       </div>
       <div class="gallery__item">{% render 'visual', photo: photo, kind: 'mood', alt: '' %}</div>
@@ -56,10 +56,9 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
-  {%- if photo != blank and section.settings.jewels -%}
+  {%- if photo != blank -%}
     <div class="try js-only">
       <button type="button" class="btn btn--secondary btn--large try-open" data-try-open aria-haspopup="dialog">{{ 'picker.open' | t }}</button>
-      {% render 'jewel-picker' %}
     </div>
   {%- endif -%}
   </div>
@@ -72,7 +71,13 @@
     <h1 class="h1">{{ product.title }}</h1>
     {% render 'rating', product: product %}
     {%- assign short_text = product.metafields.custom.description_courte.value -%}
-    {%- if short_text == blank -%}{%- assign short_text = product.description | split: '</p>' | first | strip_html -%}{%- endif -%}
+    {%- assign description = product.description -%}
+    {%- if short_text == blank -%}
+      {%- assign short_text = product.description | split: '</p>' | first | strip_html -%}
+      {%- assign opening = product.description | split: '</p>' | first | append: '</p>' -%}
+      {%- assign rest = product.description | remove_first: opening -%}
+      {%- if rest != blank -%}{%- assign description = rest -%}{%- endif -%}
+    {%- endif -%}
     {%- if short_text != blank -%}<p class="muted">{{ short_text }}</p>{%- endif -%}
 
     {%- assign checks = section.settings.checks | newline_to_br | strip_newlines | split: '<br />' -%}
@@ -100,7 +105,7 @@
       {%- if product.description != blank and section.settings.show_description -%}
         <details class="accordion" open>
           <summary>{{ section.settings.description_title }}{% render 'icon', name: 'down', px: 18 %}</summary>
-          <div class="rte">{{ product.description }}</div>
+          <div class="rte">{{ description }}</div>
         </details>
       {%- endif -%}
       {%- for block in section.blocks -%}
@@ -134,8 +139,8 @@
 {
   "name": "Fiche produit",
   "settings": [
-    { "type": "checkbox", "id": "jewels", "label": "Proposer des bijoux à essayer sur la main", "default": true },
-    { "type": "textarea", "id": "checks", "label": "Points forts", "default": "32 ongles, en 15 à 16 tailles\nColle gel et adhésifs fournis\nSans lampe ni vernis" },
+    { "type": "checkbox", "id": "jewels", "label": "Proposer « Vos bagues » dans l’essayage", "info": "Pour que la main ressemble à celle de la cliente. Les bagues ne sont pas vendues.", "default": true },
+    { "type": "textarea", "id": "checks", "label": "Points forts", "default": "Jusqu’à 7 jours de tenue\n32 ongles, en 15 à 16 tailles\nColle gel et adhésifs fournis\nSans lampe ni vernis" },
     { "type": "textarea", "id": "trust", "label": "Réassurance", "default": "Livraison offerte | dès 49 €\n14 jours | pour changer d’avis\nPaiement | sécurisé", "info": "Trois lignes : Titre | précision. À accorder avec vos conditions." },
     { "type": "text", "id": "guide_text", "label": "Question sur la taille", "default": "Un doute sur la taille ?" },
     { "type": "text", "id": "guide_label", "label": "Lien du guide", "default": "Trouver la mienne" },

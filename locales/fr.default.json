@@ -168,12 +168,17 @@
   },
   "picker": {
     "all": "Toutes",
+    "all_shapes": "Toutes les formes",
     "shapes": "Formes",
+    "shape": "Forme",
+    "models": "Modèles",
+    "modes": "Ce que vous changez",
+    "see": "Voir les {{ count }} modèles",
+    "back": "Revenir aux ongles",
     "shades": "Vos ongles",
     "details": "Voir la fiche",
     "open": "Essayer sur ma main",
-    "title": "Essayez sur votre main",
-    "nails": "Ongles"
+    "title": "Essayez sur votre main"
   },
   "match": {
     "progress": "Question {{ step }} sur 4",
@@ -193,15 +198,17 @@
     "t3": "Peau foncée"
   },
   "jewel": {
-    "label": "Bijoux",
-    "metal": "Métal",
+    "label": "Vos bagues",
+    "title": "Et vos bagues ?",
+    "on": "Bague :",
+    "metal": "Vos bagues sont plutôt",
     "or": "Doré",
     "argent": "Argenté",
-    "anneau": "Torsadé",
-    "jonc": "Jonc",
-    "duo": "Duo fin",
-    "phalange": "Phalange",
-    "note": "Pour l’essayage : les bijoux ne sont pas vendus."
+    "index": "Index",
+    "majeur": "Majeur",
+    "annulaire": "Annulaire",
+    "auriculaire": "Auriculaire",
+    "note": "Juste pour vous y voir, pas à vendre."
   },
   "box": {
     "tray": "32 ongles rangés du plus large au plus étroit"

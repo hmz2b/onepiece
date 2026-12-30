@@ -490,25 +490,25 @@
   };
   const trays = new Set();
   const enableJewels = (box) => {
-    const el = $('.hand', box.closest('.picker, .show, .match') || box);
+    const scope = box.closest('.picker') || box;
+    const el = $('.hand', scope);
     if (!sample || !el || !box.hidden) return;
     const hand = handOf(el);
     hand.jewelry = true;
     const draw = (fresh) => {
       box.dataset.metal = worn.metal;
       $$('[data-metal]', box).forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.metal === worn.metal)));
-      $$('[data-jewel]', box).forEach((button) => button.setAttribute('aria-pressed', String(worn.list.includes(button.dataset.jewel))));
+      $$('[data-jewel]', scope).forEach((button) => button.setAttribute('aria-pressed', String(worn.list.includes(button.dataset.jewel))));
       hand.fitRings(fresh);
     };
     box.hidden = false;
-    $$('[data-jewel-tab]', box.closest('.picker') || box).forEach((button) => { button.hidden = false; });
-    box.addEventListener('click', (event) => {
-      const button = event.target.closest('button');
+    $$('[data-jewel-tab]', scope).forEach((button) => { button.hidden = false; });
+    scope.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-metal], button[data-jewel]');
       if (!button) return;
       const { metal, jewel } = button.dataset;
       if (metal) worn.metal = metal;
       if (jewel) worn.list = worn.list.includes(jewel) ? worn.list.filter((name) => name !== jewel) : [...worn.list, jewel];
-      $('[data-gallery]', box.closest('.show') || box)?.scrollTo({ left: 0 });
       try { localStorage.setItem(TRAY, JSON.stringify(worn)); } catch { /* stockage bloqué */ }
       trays.forEach((paint) => paint(metal ? true : jewel));
     });
@@ -516,8 +516,21 @@
     trays.add(paint);
     draw();
   };
+  // Les autres mains gardent les bagues choisies, sans proposer d'en changer.
+  const keepRings = (el) => {
+    const hand = handOf(el);
+    if (hand.jewelry || !el.hasAttribute('data-worn')) return;
+    hand.jewelry = true;
+    const paint = (fresh) => { if (el.isConnected) hand.fitRings(fresh); else trays.delete(paint); };
+    trays.add(paint);
+    paint();
+  };
+  // Les doigts du choix ont la peau de la main affichée.
+  const skin = (scope) => $$('.jewel i', scope).forEach((node) => { node.style.backgroundImage = node.style.backgroundImage.replace(/-t\d(?=\.webp)/g, `-t${Pose.tone}`); });
+  document.addEventListener('pose:tone', () => skin(document));
+  if (Pose.tone !== 2) skin(document);
   $$('[data-jewels]').forEach(enableJewels);
-  $$('[data-stage], [data-hand]').forEach((el) => { if ($('[data-pose]', el)) handOf(el); });
+  $$('[data-stage], [data-hand]').forEach((el) => { if ($('[data-pose]', el)) keepRings(el); });
 
   /* ---------- Contenu ajouté après coup (panier, filtres, recherche) ---------- */
   new MutationObserver((records) => {
@@ -525,7 +538,8 @@
     records.forEach(({ addedNodes }) => addedNodes.forEach((node) => {
       if (node.nodeType !== 1 || node.closest('.hand')) return;
       if (Pose.tone !== 2) (node.matches(TONAL) ? [node] : $$(TONAL, node)).forEach((image) => dress(image));
-      $$('[data-stage], [data-hand]', node).forEach((el) => { if ($('[data-pose]', el)) handOf(el); });
+      $$('[data-stage], [data-hand]', node).forEach((el) => { if ($('[data-pose]', el)) keepRings(el); });
+      if (Pose.tone !== 2) skin(node);
       if (sample && (node.matches('[data-tones]') || $('[data-tones]', node))) { enableTones(node.parentElement || node); $$('.tones', node).forEach((group) => { const [a, b] = [2, Pose.tone].map((tone) => $(`[data-tone="${tone}"]`, group)); if (a && b && a !== b) [a.style.order, b.style.order] = [Pose.tone, 2]; }); tones = true; }
       $$('[data-jewels]', node).forEach(enableJewels);
     }));
@@ -821,15 +835,6 @@
     const close = event.target.closest('[data-try-close]');
     if (close) { leave(close.closest('dialog')); return; }
     // La bulle « Bijoux » remplace l'éventail par les bagues, et revient.
-    const tab = event.target.closest('[data-jewel-tab]');
-    if (tab) {
-      const panel = tab.closest('.picker');
-      const open = panel.dataset.group !== 'bijoux';
-      panel.dataset.group = open ? 'bijoux' : '';
-      tab.setAttribute('aria-pressed', String(open));
-      if (open && motion) $$('.jewel', panel).forEach((node, index) => node.animate([{ opacity: 0, transform: 'translateY(28px) scale(0.9)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: index * 45, easing: EASE, fill: 'backwards' }));
-      return;
-    }
     // Même modèle : la fiche est déjà la bonne, on referme.
     const link = event.target.closest('[data-try-link]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;

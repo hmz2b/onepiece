@@ -1,5 +1,9 @@
 <section class="section wrap wrap--text">
-  <h1 class="h1">{{ page.title | default: section.settings.title }}</h1>
+  {%- if template.name == 'page' -%}
+    <h1 class="h1">{{ page.title | default: section.settings.title }}</h1>
+  {%- else -%}
+    <h2 class="h2">{{ section.settings.title }}</h2>
+  {%- endif -%}
   {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
   <div class="accordions">
     {%- for block in section.blocks -%}

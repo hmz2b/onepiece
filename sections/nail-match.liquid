@@ -6,7 +6,7 @@
 {%- if collection.products_count > 0 -%}
 <nail-match class="match" id="trouver" data-photo="{{ base }}">
   <div class="match__stage cutout" data-shade="{{ base }}">
-    <div class="hand" data-stage>{% render 'visual', photo: base, alt: '', sizes: '(min-width: 990px) 60vw, 130vw', class: 'is-on' %}</div>
+    <div class="hand" data-stage data-worn>{% render 'visual', photo: base, alt: '', sizes: '(min-width: 990px) 60vw, 130vw', class: 'is-on' %}</div>
   </div>
   <div class="match__panel">
     <div class="match__intro">
@@ -54,7 +54,6 @@
           <button type="button" class="btn btn--accent btn--large btn--full" data-lot>{{ 'match.lot' | t }}{% if settings.lot_active %}<span class="buy__sum">{{ 'product.discount' | t: percent: settings.lot_3 }}</span>{% endif %}</button>
           <p class="form-error" role="alert" data-error hidden></p>
         </form>
-        {% render 'jewel-picker' %}
         <button type="button" class="text-btn" data-restart>{{ 'match.restart' | t }}</button>
       </div>
     </div>

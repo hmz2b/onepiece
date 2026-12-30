@@ -16,12 +16,12 @@ Chaque modèle est montré sur trois vraies mains (claire, mate, foncée), au m�
 
 **Les mains.** Elles viennent de trois photos fournies par la marque, retournées et détourées. Les ongles d'origine ont été retirés ; les modèles et les bijoux sont ajoutés par ordinateur. Vérifier que la marque a bien le droit d'utiliser ces photos.
 
-**Bijoux.** Ils servent à l'essayage, sur l'accueil et la fiche, et ne sont pas vendus. Chaque section a une case pour les retirer. Fichiers : `pose-j-<bijou>-<or ou argent>-t<1 à 3>.webp`.
+**Vos bagues.** Elles ne sont pas vendues : la cliente met ses bagues de tous les jours sur la main, pour qu'elle ressemble à la sienne. On touche un doigt, ou son rond dans le menu. Le choix se fait seulement dans « Essayer sur votre main » ; les autres mains du site le gardent. Une case permet de le retirer. Fichiers : `pose-j-<bijou>-<or ou argent>-t<1 à 3>.webp`.
 
 - Le thème affiche `pose-xxx-t2.webp` quand le produit porte l'étiquette `photo-xxx`. Sinon, il prend la photo du produit dans Shopify.
 - Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Quatre photos par modèle sont livrées à part : portée, avec bijoux, gros plan, les 32 ongles.
 - **Fond de couleur** : les images de mains n'ont pas de fond. Elles prennent la couleur du modèle, notée dans `snippets/catalogue.liquid`.
-- **Essayer sur votre main** : section sur l'accueil (`sections/shade-picker.liquid`) et bouton de la fiche. On fait tourner l'éventail ou on glisse la main ; l'ongle choisi s'envole et se pose. Les bulles changent de main et ouvrent les bijoux.
+- **Essayer sur votre main** : section sur l'accueil (`sections/shade-picker.liquid`) et bouton de la fiche. On fait tourner l'éventail ou on glisse la main ; l'ongle choisi s'envole et se pose. Le menu a trois onglets, au même endroit : **Modèles**, **Forme** et **Vos bagues**. Les bulles changent de main.
 - **Trouver ses ongles** : section en bas de l'accueil (`sections/nail-match.liquid`). Quatre questions, trois modèles. Les réponses et leurs points se règlent dans l'éditeur ; ils lisent les étiquettes `envie-`, `forme-` et `longueur-` des produits.
 - **Fichiers d'un modèle** : `-t1`, `-t2`, `-t3` la main claire, mate, foncée (fond transparent) ; `-t1-s` la version réduite ; `-t1-n` les ongles sans reflet ; `-t1-r` les reflets, qui suivent la lumière ; `-o` un ongle à plat ; `-b` la main avec bijoux ; `-k` les 32 ongles (une illustration : à remplacer par une photo du vrai contenu). La place des ongles sur chaque main est dans `NAILS`, en haut de `assets/pose.js`. Le réglage **Produits > Mains du thème** coupe le tout et revient aux photos des fiches.
 - **Vidéo du bandeau** : `pose-film-accueil.mp4` et `-m.mp4` (téléphone), muettes. Le diaporama accepte aussi votre propre vidéo. Elle ne se charge pas si le visiteur a coupé les animations.
@@ -29,6 +29,18 @@ Chaque modèle est montré sur trois vraies mains (claire, mate, foncée), au m�
 - Un nouveau modèle doit reprendre le même cadrage carré.
 
 **Étiquettes lues par le thème** : `teinte-07` (numéro), `forme-amande`, `forme-ovale`, `forme-carre`, `forme-squoval`, `longueur-tres-courte`, `longueur-courte`, `longueur-moyenne`, `finition-brillant`, etc. Les liens du menu ouvrent `/collections/all/forme-amande` : aucune collection n'est à créer.
+
+## Les fiches produits : textes provisoires
+
+Les 24 descriptions sont dans le CSV. Le reste se modifie dans l'éditeur, modèle **Produit** : points forts, accordéons, « Une pose pour la semaine », « La pose, en quatre gestes », « Tout est dans la boîte » et « Vos questions ». La main, la pose et la boîte montrent toujours le modèle de la fiche.
+
+À confirmer avant d'ouvrir :
+
+- **7 jours de tenue** avec la colle gel : dans les descriptions, les points forts, la section de tenue, la boîte et les deux FAQ. À garder seulement si vos essais ou le fournisseur le prouvent.
+- Durée des adhésifs (« une soirée ou un week-end »), eau après la pose, méthode de retrait, réutilisation : à aligner sur la notice du kit.
+- Contenu de la boîte, tailles, délais et retours.
+
+Pour refaire les descriptions des produits déjà importés, réimporter le CSV en cochant le remplacement des produits existants.
 
 ## Les lots : à régler avant d'ouvrir
 
