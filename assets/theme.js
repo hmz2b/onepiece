@@ -362,7 +362,7 @@
 
   /* L'en-tête est posé sur la bannière, puis devient opaque au défilement */
   const header = $('.header');
-  if (header && $('[data-overlay]')) {
+  if (header && $('[data-overlay], .header__chips')) {
     const settle = () => header.classList.toggle('is-stuck', scrollY > 60);
     addEventListener('scroll', settle, { passive: true });
     settle();

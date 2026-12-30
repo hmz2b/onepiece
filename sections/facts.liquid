@@ -1,4 +1,5 @@
 <section class="facts" aria-label="{{ section.settings.label | escape }}">
+  {%- if section.settings.title != blank -%}<h2 class="h2 wrap facts__title">{{ section.settings.title }}</h2>{%- endif -%}
   <ul class="wrap facts__list" role="list">
     {%- for block in section.blocks -%}
       <li {{ block.shopify_attributes }}><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></li>
@@ -12,6 +13,7 @@
   "max_blocks": 4,
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "text", "id": "title", "label": "Titre" },
     { "type": "text", "id": "label", "label": "Nom lu par les lecteurs d’écran", "default": "L’essentiel" }
   ],
   "blocks": [

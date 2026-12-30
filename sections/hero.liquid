@@ -1,4 +1,4 @@
-<hero-slideshow class="hero hero--{{ section.settings.height }}" data-overlay role="region" aria-roledescription="carrousel" aria-label="À la une" data-delay="{% if section.settings.autoplay and section.blocks.size > 1 %}{{ section.settings.delay }}{% else %}0{% endif %}">
+<hero-slideshow class="hero hero--{{ section.settings.height }}"{% if section.blocks.first.settings.text_color == 'paper' %} data-overlay{% endif %} role="region" aria-roledescription="carrousel" aria-label="À la une" data-delay="{% if section.settings.autoplay and section.blocks.size > 1 %}{{ section.settings.delay }}{% else %}0{% endif %}">
   <div class="hero__slides">
     {%- for block in section.blocks -%}
       {%- liquid

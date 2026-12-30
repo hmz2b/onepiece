@@ -7,13 +7,13 @@
           "type": "slide",
           "settings": {
             "label": "",
-            "title": "Dix ongles posés, sans passer par le salon",
-            "text": "Un set, 32 ongles, la colle et les adhésifs. Posé chez vous, il tient jusqu’à 7 jours.",
+            "title": "Fini les manucures chères en salon",
+            "text": "Des ongles déjà colorés, à coller chez vous. 32 ongles, la colle et les adhésifs sont dans la boîte, pour 19,90 €.",
             "button": "Voir les sets",
             "link": "/collections/all",
             "nails": "ewsa-164",
-            "background": "#43000e",
-            "text_color": "paper",
+            "background": "#d9d2c9",
+            "text_color": "ink",
             "photo": "accueil",
             "photo_alt": "Une femme de trois quarts, la main posée le long de la mâchoire, porte des ongles amande rouge rubis.",
             "film": "accueil"
@@ -55,8 +55,8 @@
         "text": "3 sets : -15 %. 4 sets : -20 %. 6 sets : -30 %.",
         "button": "Composer un lot",
         "link": "/collections/all?view=lot",
-        "background": "#43000e",
-        "color": "#ffffff"
+        "background": "#d9d2c9",
+        "color": "#1f1b16"
       }
     },
     "formes": {
@@ -309,29 +309,29 @@
         "repere-1": {
           "type": "repere",
           "settings": {
-            "title": "32 ongles par set",
-            "text": "15 à 16 tailles, pour chaque doigt"
+            "title": "Moins cher",
+            "text": "19,90 € le set, à poser soi-même"
           }
         },
         "repere-2": {
           "type": "repere",
           "settings": {
-            "title": "Colle et adhésifs inclus",
-            "text": "Rien d’autre à acheter"
+            "title": "Rapide",
+            "text": "Ni rendez-vous, ni lampe, ni séchage"
           }
         },
         "repere-3": {
           "type": "repere",
           "settings": {
-            "title": "Jusqu’à 7 jours",
-            "text": "de tenue avec la colle gel"
+            "title": "Réutilisable",
+            "text": "Nettoyez-les, rangez-les, reposez-les"
           }
         },
         "repere-4": {
           "type": "repere",
           "settings": {
-            "title": "14 jours pour changer d’avis",
-            "text": "Livraison offerte dès 49 €"
+            "title": "Ça tient",
+            "text": "Jusqu’à 7 jours avec la colle gel"
           }
         }
       },
@@ -341,7 +341,10 @@
         "repere-3",
         "repere-4"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Pourquoi des ongles à coller ?",
+        "label": "Avantages"
+      }
     },
     "bandeau": {
       "type": "try-strip",

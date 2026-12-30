@@ -22,6 +22,8 @@ Chaque modèle est montré sur trois vraies mains (claire, mate, foncée), au m�
 - Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Quatre photos par modèle sont livrées à part : portée, avec bijoux, gros plan, les 32 ongles.
 - **Fond** : les images de mains n'ont pas de fond. Il est neutre partout. Le réglage **Produits > Fond de la couleur du modèle** remet une couleur par modèle, notée dans `snippets/catalogue.liquid`.
 - **Ligne sous chaque produit** : « 32 ongles, colle et adhésifs inclus », dans **Paramètres du thème > Produits**. À confirmer avec le contenu réel.
+- **Avantages** : juste sous la première image (`sections/facts.liquid`). Le prix de 19,90 € y est écrit à la main, comme dans le texte de la première image : à changer aux deux endroits si le prix change.
+- **Onglet « Essayez-les »** : dans les raccourcis de l'en-tête, il mène à l'essayage de l'accueil.
 - **Bandeau d'essayage** : sous les produits de l'accueil, il descend jusqu'à « Essayer sur votre main ».
 - **Essayer sur votre main** : section sur l'accueil (`sections/shade-picker.liquid`) et bouton de la fiche. On fait tourner l'éventail ou on glisse la main ; l'ongle choisi s'envole et se pose. Le menu a trois onglets, au même endroit : **Modèles**, **Forme** et **Vos bagues**. Les bulles changent de main.
 - **Trouver ses ongles** : section en bas de l'accueil (`sections/nail-match.liquid`). Quatre questions, trois modèles. Les réponses et leurs points se règlent dans l'éditeur ; ils lisent les étiquettes `envie-`, `forme-` et `longueur-` des produits.

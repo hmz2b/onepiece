@@ -85,7 +85,7 @@
       ],
       "settings": {
         "menu": "main-menu",
-        "quick": "Tous les ongles | /collections/all\nComposer un lot | /collections/all?view=lot\nAmande | /collections/all/forme-amande\nOvale | /collections/all/forme-ovale\nCarré | /collections/all/forme-carre\nSquoval | /collections/all/forme-squoval"
+        "quick": "Tous les ongles | /collections/all\nEssayez-les | /#essayer\nComposer un lot | /collections/all?view=lot\nAmande | /collections/all/forme-amande\nOvale | /collections/all/forme-ovale\nCarré | /collections/all/forme-carre\nSquoval | /collections/all/forme-squoval"
       }
     }
   },
