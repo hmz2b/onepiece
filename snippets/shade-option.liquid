@@ -22,7 +22,7 @@
     data-photo="{{ photo }}" data-color="{{ color }}" data-url="{{ url }}" data-large="{{ large }}" data-small="{{ small }}" data-variant="{{ variant }}" data-available="{{ available }}">
   <label for="{{ key }}" class="swatch{% if photo != blank %} swatch--nail{% endif %}" title="{{ name | escape }}">
     {%- if photo != blank -%}
-      <img src="{{ photo | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="">
+      <img src="{{ photo | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="" loading="lazy">
     {%- else -%}
       <img src="{{ small }}" width="480" height="480" alt="" loading="lazy">
     {%- endif -%}

@@ -26,7 +26,7 @@
       {%- capture photo -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
       <li data-shape="{{ shape }}">
         <button type="button" class="pick" data-pick="{{ variant.id }}" data-price="{{ variant.price }}" data-name="{{ product.title | escape }}" aria-label="{{ 'lot.add' | t: product: product.title | escape }}">
-          <span class="pick__media">
+          <span class="pick__media{% if photo != blank %} cutout{% endif %}" data-shade="{{ photo }}">
             {%- if photo != blank -%}{% render 'visual', photo: photo, kind: 'detail', alt: '' %}{%- else -%}{% render 'visual', product: product, alt: '', sizes: '160px' %}{%- endif -%}
             <span class="pick__count tnum" data-count hidden></span>
           </span>

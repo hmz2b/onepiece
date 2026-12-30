@@ -368,6 +368,7 @@
       };
       this.addEventListener('pointerover', warm);
       this.addEventListener('pointerdown', warm);
+      this.swipe();
       const tabs = $$('[data-shape-tab]', this);
       tabs.forEach((tab) => {
         tab.hidden = tab.dataset.shapeTab !== '' && !this.inputs.some((input) => input.closest('li').dataset.shape === tab.dataset.shapeTab);
@@ -375,6 +376,42 @@
       });
       const current = this.inputs.find((input) => input.checked) || this.inputs[0];
       if (current) this.show(current);
+    }
+    // Glisser la main passe au modèle suivant.
+    swipe() {
+      const frame = this.stage.parentElement;
+      let from = null;
+      const move = (x, quick) => {
+        this.stage.style.transition = quick ? 'none' : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)';
+        this.stage.style.transform = x ? `translateX(${x}px)` : '';
+      };
+      frame.addEventListener('pointerdown', (event) => { if (!event.button) from = [event.clientX, event.clientY]; });
+      frame.addEventListener('pointermove', (event) => {
+        if (!from) return;
+        const gap = event.clientX - from[0];
+        if (Math.abs(gap) < 8) return;
+        if (!frame.hasPointerCapture(event.pointerId)) frame.setPointerCapture(event.pointerId);
+        if (!calm.matches) move(Math.sign(gap) * 34 * (1 - Math.exp(-Math.abs(gap) / 90)), true);
+      });
+      const drop = (event) => {
+        if (!from) return;
+        const gap = event.clientX - from[0];
+        from = null;
+        move(0);
+        if (event.type === 'pointerup' && Math.abs(gap) > 44) this.step(gap < 0 ? 1 : -1);
+      };
+      frame.addEventListener('pointerup', drop);
+      frame.addEventListener('pointercancel', drop);
+    }
+    step(way) {
+      const list = this.inputs.filter((input) => !input.closest('li').hidden);
+      const next = list[(list.findIndex((input) => input.checked) + way + list.length) % list.length];
+      if (!next) return;
+      next.checked = true;
+      const row = $('[data-swatches]', this);
+      const item = next.closest('li');
+      row.scrollTo({ left: item.offsetLeft - row.clientWidth / 2 + item.clientWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+      this.show(next);
     }
     filter(tab, tabs) {
       const shape = tab.dataset.shapeTab;
@@ -385,11 +422,10 @@
       if (visible.length && !visible.some((input) => input.checked)) { visible[0].checked = true; this.show(visible[0]); }
     }
     show(input) {
-      const { name, number, facts, price, url, variant, available, large, small, photo, color } = input.dataset;
+      const { name, number, facts, price, url, variant, available, large, small, photo } = input.dataset;
       const label = $('.picker__name [data-name]', this);
       if (label.textContent !== name) window.Pose?.roll([label, $('[data-price]', this)]);
       label.textContent = name;
-      if (color) this.style.setProperty('--shade', color);
       this.dataset.photo = photo || '';
       $('.picker__result [data-number]', this).textContent = number ? `Nº ${number.padStart(2, '0')}. ` : '';
       $('.picker__result [data-facts]', this).textContent = facts ? facts[0].toUpperCase() + facts.slice(1) : '';
@@ -436,7 +472,7 @@
     connectedCallback() {
       this.addEventListener('change', (event) => { if (event.target.matches('[data-option-value]')) this.update(); });
       this.addEventListener('click', (event) => {
-        const link = event.target.closest('[data-sibling]');
+        const link = event.target.closest('[data-sibling], [data-try-link]');
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
         if (!link.hasAttribute('aria-current')) this.swapProduct(link);
@@ -494,10 +530,17 @@
           await image.decode().catch(() => {});
         }
         const ref = hand && $('img', hand)?.dataset.pose;
+        const box = hand?.closest('.cutout');
         const name = hand && $('img', hand)?.alt;
-        if (ref && before && window.Pose) hand.replaceChildren(before.cloneNode());
+        if (ref && before && window.Pose) {
+          hand.replaceChildren(before.cloneNode());
+          if (box) box.dataset.shade = before.dataset.pose;
+        }
+        const wide = $('dialog[open]', this);
+        if (box) box.style.viewTransitionName = 'pose';
         this.replaceWith(next);
         if (ref && before && window.Pose) window.Pose.press(hand, ref, name);
+        if (wide) scrollTo({ top: 0, behavior: 'instant' });
         history.pushState({ sibling: true }, '', link.href);
         shownPath = location.pathname;
         const title = $('h1', next).textContent.trim();

@@ -1,7 +1,7 @@
 {% doc %}
   La main détourée, sans fond : elle prend la couleur du bloc qui la porte.
   @param {string} refs - Nom de la photo, par exemple ewsa-164. S'il y en a plusieurs, la première compte.
-  @param {string} [jewels] - Bijoux à montrer, par exemple solitaire-or,duo-or
+  @param {string} [jewels] - Bijoux à montrer, par exemple anneau-or,duo-or
   @param {string} [loading]
 {% enddoc %}
 {%- assign ref = refs | remove: ' ' | split: ',' | first | default: 'ewsa-164' -%}

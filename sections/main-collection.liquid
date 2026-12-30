@@ -40,7 +40,7 @@
       assign lead = 'collection.lead_all' | t
   endcase
 -%}
-<div class="cover band" data-overlay>
+<div class="cover band" data-overlay="clair"{% if collection.image == blank or picked != blank %} data-shade="{{ nails }}"{% endif %}>
   {%- if collection.image != blank and picked == blank -%}
     {{ collection.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'cover__img', alt: '' }}
   {%- else -%}

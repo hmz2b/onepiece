@@ -23,8 +23,8 @@
       { "type": "color", "id": "color_ink", "label": "Encre (texte)", "default": "#1f1b16" },
       { "type": "color", "id": "color_tint", "label": "Teinte (fonds secondaires)", "default": "#f5f3ef" },
       { "type": "color", "id": "color_muted", "label": "Texte secondaire", "default": "#5e554a" },
-      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#9e1b32", "info": "Réservé aux lots et aux remises." },
-      { "type": "color", "id": "color_band", "label": "Bandeaux foncés", "default": "#5a1020", "info": "Bannière d’accueil, garantie et pied de page. Le texte y est blanc." }
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#b5122f", "info": "Réservé aux lots et aux remises." },
+      { "type": "color", "id": "color_band", "label": "Bandeaux clairs", "default": "#f8e0e3", "info": "Annonces, garantie et pied de page. Le texte y est foncé." }
     ]
   },
   {

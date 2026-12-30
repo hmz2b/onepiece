@@ -1,4 +1,4 @@
-<section class="band guarantee">
+<section class="band guarantee" style="background: {{ section.settings.background }}">
   <div class="wrap">
     <h2 class="h2">{{ section.settings.title }}</h2>
     <div class="rte">{{ section.settings.text }}</div>
@@ -11,6 +11,7 @@
   "name": "Garantie",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "color", "id": "background", "label": "Fond clair", "default": "#dfe8d6" },
     { "type": "text", "id": "title", "label": "Titre", "default": "14 jours pour changer d’avis" },
     { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Vous pouvez nous renvoyer un set non ouvert dans les 14 jours après la livraison.</p>" },
     { "type": "text", "id": "link_label", "label": "Lien", "default": "Lire les conditions de retour" },

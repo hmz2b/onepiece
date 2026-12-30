@@ -37,16 +37,6 @@
         "photo_alt": "Deux mains autour d’une tasse, ongles carrés roses à bout blanc."
       }
     },
-    "essai": {
-      "type": "shade-picker",
-      "settings": {
-        "title": "Composez votre main",
-        "text": "Votre teint, vos ongles, vos bijoux. La main change sous vos yeux.",
-        "limit": 24,
-        "base": "ewxs-066",
-        "jewels": true
-      }
-    },
     "presse": {
       "type": "press-marquee",
       "disabled": true,
@@ -72,7 +62,7 @@
         "text": "3 sets : -15 %. 4 sets : -20 %. 6 sets : -30 %.",
         "button": "Composer un lot",
         "link": "/collections/all?view=lot",
-        "background": "#33272b",
+        "background": "#b5122f",
         "color": "#ffffff"
       }
     },
@@ -320,12 +310,49 @@
         "text": "<p>Un e-mail quand un nouveau numéro rejoint le nuancier.</p>",
         "consent": "Désinscription possible à tout moment, depuis chaque e-mail."
       }
+    },
+    "trouver": {
+      "type": "nail-match",
+      "blocks": {
+        "envie": {
+          "type": "question",
+          "settings": {
+            "title": "De quoi avez-vous envie ?",
+            "answers": "Du discret | envie-discret:5 | Une teinte discrète.\nUne vraie couleur | envie-couleur:5 | Une couleur franche.\nDes reflets, des motifs | envie-effets:5 | Un effet qui attire l’œil.\nUne French | envie-french:5 | Une French."
+          }
+        },
+        "doigts": {
+          "type": "question",
+          "settings": {
+            "title": "Vos doigts sont plutôt…",
+            "answers": "Courts | forme-amande:3 forme-ovale:2 forme-squoval:1 | Une forme arrondie, qui allonge les doigts courts.\nLarges | forme-ovale:3 forme-amande:2 forme-squoval:1 | Des bords arrondis, qui affinent les doigts larges.\nLongs et fins | forme-carre:3 forme-squoval:3 forme-ovale:1 | Une forme qui équilibre les doigts longs.\nJe ne sais pas | forme-ovale:1 | L’ovale suit la forme de l’ongle naturel."
+          }
+        },
+        "quotidien": {
+          "type": "question",
+          "settings": {
+            "title": "Et vos journées ?",
+            "answers": "Clavier, cuisine, bricolage | longueur-tres-courte:3 longueur-courte:2 | Une longueur courte, qui dépasse à peine du doigt.\nUn peu de tout | longueur-courte:2 longueur-tres-courte:1 longueur-moyenne:1 | Une longueur facile à porter.\nJ’aime qu’on les voie | longueur-moyenne:4 longueur-courte:1 | Une longueur où la forme se voit."
+          }
+        }
+      },
+      "block_order": [
+        "envie",
+        "doigts",
+        "quotidien"
+      ],
+      "settings": {
+        "title": "Pas encore trouvé ?",
+        "text": "Quatre questions, et la main change à chaque réponse. À la fin, trois modèles choisis pour vous.",
+        "q_tone": "Quel teint ressemble au vôtre ?",
+        "note": "Des repères de manucure, pas des règles.",
+        "base": "ewxs-066"
+      }
     }
   },
   "order": [
     "diapo",
     "phrase",
-    "essai",
     "presse",
     "sets",
     "lots",
@@ -337,6 +364,7 @@
     "garantie",
     "pose",
     "texte",
+    "trouver",
     "newsletter"
   ]
 }

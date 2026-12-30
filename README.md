@@ -14,12 +14,15 @@ Le ZIP livré contient les photos des modèles (`assets/pose-*`). Elles ne sont 
 
 Toutes les images montrent la même main, au même cadrage. Seuls les ongles, le teint et les bijoux changent. L'essayage et la fiche produit reposent là-dessus.
 
-**Crédit obligatoire.** La main vient d'une photo de Marjorie Ferronato, [« Azul »](https://www.flickr.com/photos/majuferronato/4629219815), sous licence [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.fr). L'usage commercial est permis si l'autrice est citée. La photo a été détourée et retouchée ; ongles, teints et bijoux sont ajoutés par ordinateur. Le thème affiche ce crédit en bas de page tant que « Mains du thème » est coché. Reprendre aussi ce crédit si l'image sert ailleurs (réseaux sociaux, publicité).
+**La main.** Elle vient de la photo fournie par la marque, retournée et détourée. Les ongles d'origine ont été retirés ; les modèles, les autres teints et une partie des bijoux sont ajoutés par ordinateur. Vérifier que la marque a bien le droit d'utiliser cette photo.
 
 **Bijoux.** Ils servent à l'essayage, sur l'accueil et la fiche, et ne sont pas vendus. Chaque section a une case pour les retirer. Fichiers : `pose-j-<bijou>-<or ou argent>.webp`.
 
 - Le thème affiche `pose-xxx.jpg` quand le produit porte l'étiquette `photo-xxx`. Sinon, il prend la photo du produit dans Shopify.
 - Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Quatre photos par modèle sont livrées à part : portée, avec bijoux, gros plan, les 32 ongles.
+- **Fond de couleur** : la main est découpée par `-a` (grandes images) et `-m` (cartes), et posée sur la couleur du modèle, notée dans `snippets/catalogue.liquid`.
+- **Essayer sur ma main** : bouton de la fiche produit. Il ouvre l'essayage en grand : modèles, teint, bijoux. Sur téléphone, glisser la main change de modèle.
+- **Trouver ses ongles** : section en bas de l'accueil (`sections/nail-match.liquid`). Quatre questions, trois modèles. Les réponses et leurs points se règlent dans l'éditeur ; ils lisent les étiquettes `envie-`, `forme-` et `longueur-` des produits.
 - **Animation et teint** : pour les produits qui portent une étiquette `photo-xxx`, le thème utilise ses propres fichiers. `pose-xxx.jpg` est la photo, `-t1`, `-t2`, `-t4` et `-t5` les autres teints de peau, `-n` les ongles seuls, `-o` un ongle détouré, `-d` le gros plan, `-b` la main avec bijoux sur fond coloré, `-h` la main sans fond, `-k` les 32 ongles à plat (une illustration : à remplacer par une photo du vrai contenu). Le réglage **Produits > Mains du thème** coupe le tout et revient aux photos des fiches.
 - **Roue de nuancier**, **Comparateur sur la main** et **Contenu de la boîte** ne sont plus sur l'accueil, mais restent dans l'éditeur. Les deux premières sont des sections qui reprennent les produits portant une étiquette `photo-xxx` (24 au plus). On y choisit le modèle de départ. La section **Mur d'ongles** reste disponible dans l'éditeur.
 - Un nouveau modèle doit reprendre le même cadrage carré.

@@ -1,0 +1,107 @@
+{%- liquid
+  assign collection = section.settings.collection | default: collections.all
+  assign tones = '1|#e7c0a8,2|#d6a789,3|#c28e6c,4|#8d5c40,5|#58382a' | split: ','
+  assign base = section.settings.base
+-%}
+{%- if collection.products_count > 0 -%}
+<nail-match class="match" id="trouver" data-photo="{{ base }}">
+  <div class="match__stage cutout" data-shade="{{ base }}">
+    <div class="hand" data-stage>{% render 'visual', photo: base, alt: '', sizes: '(min-width: 990px) 60vw, 130vw', class: 'is-on' %}</div>
+  </div>
+  <div class="match__panel">
+    <div class="match__intro">
+      <h2 class="h1">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="match__top js-only" data-top>
+      <button type="button" class="text-btn" data-back hidden>{{ 'match.back' | t }}</button>
+      <p class="small muted" data-progress aria-live="polite" data-t="{{ 'match.progress' | t: step: '%n' }}">{{ 'match.progress' | t: step: 1 }}</p>
+    </div>
+    <div class="match__steps js-only">
+      <div class="match__step" data-ask="teint">
+        <h3 class="h3" tabindex="-1">{{ section.settings.q_tone }}</h3>
+        <div class="match__tones">
+          {%- for tone in tones -%}
+            {%- assign parts = tone | split: '|' -%}
+            {%- assign key = 'tone.t' | append: parts[0] -%}
+            <button type="button" class="match__tone" data-tone="{{ parts[0] }}" data-answer aria-pressed="{% if parts[0] == '3' %}true{% else %}false{% endif %}" aria-label="{{ key | t }}"><span style="background: {{ parts[1] }}"></span></button>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="match__step" data-ask="{{ block.id }}"{% if forloop.first %} data-keep="tag"{% endif %} hidden {{ block.shopify_attributes }}>
+          <h3 class="h3" tabindex="-1">{{ block.settings.title }}</h3>
+          <div class="match__answers">
+            {%- assign answers = block.settings.answers | newline_to_br | strip_newlines | split: '<br />' -%}
+            {%- for answer in answers -%}
+              {%- assign parts = answer | split: '|' -%}
+              <button type="button" class="match__answer" data-answer data-score="{{ parts[1] | strip }}" data-why="{{ parts[2] | strip | escape }}">{{ parts[0] | strip }}</button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+      <div class="match__step match__end" data-ask="fin" hidden>
+        <h3 class="h3" tabindex="-1">{{ 'match.yours' | t }}</h3>
+        <ul class="match__three" role="list" data-three></ul>
+        <div class="match__one" aria-live="polite">
+          <div class="match__line"><p class="h4" data-name></p><p class="picker__price tnum" data-price></p></div>
+          <p class="muted" data-why-list></p>
+        </div>
+        <form method="post" action="{{ routes.cart_add_url }}" class="picker__buy" data-ajax-cart="true">
+          <input type="hidden" name="id" value="" data-variant-input>
+          <button type="submit" class="btn btn--primary btn--large" data-buy data-t-add="{{ 'match.add' | t }}" data-t-out="{{ 'product.sold_out' | t }}">{{ 'match.add' | t }}</button>
+          <a class="btn btn--secondary btn--large" data-link href="{{ routes.all_products_collection_url }}">{{ 'picker.details' | t }}</a>
+          <button type="button" class="btn btn--accent btn--large btn--full" data-lot>{{ 'match.lot' | t }}{% if settings.lot_active %}<span class="buy__sum">{{ 'product.discount' | t: percent: settings.lot_3 }}</span>{% endif %}</button>
+          <p class="form-error" role="alert" data-error hidden></p>
+        </form>
+        {% render 'jewel-picker' %}
+        <button type="button" class="text-btn" data-restart>{{ 'match.restart' | t }}</button>
+      </div>
+    </div>
+    <div class="match__pool js-only" data-pool-box>
+      <p class="small muted" data-left data-t="{{ 'match.left' | t: count: '%n' }}"></p>
+      <ul class="match__nails" role="list" aria-label="{{ 'match.nails' | t }}" data-pool>
+        {%- for product in collection.products limit: 40 -%}
+          {%- capture photo -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
+          {%- if photo != blank and product.available -%}
+            {%- assign variant = product.selected_or_first_available_variant -%}
+            <li data-nail data-photo="{{ photo }}" data-tags="{{ product.tags | join: ' ' | escape }}" data-name="{{ product.title | escape }}" data-price="{{ variant.price | money | strip_html | escape }}" data-url="{{ product.url }}" data-variant="{{ variant.id }}" data-available="true">
+              <img src="{{ photo | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" loading="lazy" alt="{{ product.title | escape }}">
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    <p class="small muted">{{ section.settings.note }}</p>
+    <noscript><a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'collection.all' | t }}</a></noscript>
+  </div>
+</nail-match>
+<script src="{{ 'match.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Trouver ses ongles",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Trouvez les vôtres" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Quatre questions. La main change à chaque réponse." },
+    { "type": "text", "id": "q_tone", "label": "Question sur le teint", "default": "Quel teint ressemble au vôtre ?" },
+    { "type": "text", "id": "note", "label": "Mention", "default": "Des repères de manucure, pas des règles." },
+    { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066", "info": "Nom de la photo du thème." }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Question" },
+        { "type": "textarea", "id": "answers", "label": "Réponses", "info": "Une par ligne : Réponse | étiquette:points étiquette:points | raison affichée. La première question ne garde que les modèles qui portent l’étiquette choisie." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Trouver ses ongles" }]
+}
+{% endschema %}

@@ -23,9 +23,8 @@
   </div>
   <div class="gallery" role="region" aria-label="{{ 'product.gallery' | t }}" data-gallery tabindex="0">
     {%- if photo != blank -%}
-      <div class="gallery__item gallery__item--hand">
+      <div class="gallery__item gallery__item--hand cutout" data-shade="{{ photo }}">
         <div class="hand" data-hand>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
-        {% render 'tone-picker', class: 'tones--stage' %}
       </div>
       <div class="gallery__item">{% render 'visual', photo: photo, kind: 'mood', alt: '' %}</div>
       <div class="gallery__item">{% render 'visual', photo: photo, kind: 'detail', alt: '' %}</div>
@@ -57,10 +56,11 @@
     {%- endfor -%}
   </div>
   {%- if photo != blank and section.settings.jewels -%}
-    <details class="try js-only" data-try>
-      <summary>{{ 'jewel.try' | t }}{% render 'icon', name: 'down', px: 18 %}</summary>
+    <div class="try js-only">
+      <button type="button" class="btn btn--secondary btn--large try-open" data-try-open aria-haspopup="dialog">{{ 'picker.open' | t }}</button>
+      {% render 'tone-picker' %}
       {% render 'jewel-picker' %}
-    </details>
+    </div>
   {%- endif -%}
   </div>
 
@@ -119,6 +119,14 @@
       {%- endfor -%}
     </div>
   </div>
+  {%- if photo != blank -%}
+    <dialog class="tryon" data-tryon aria-label="{{ 'picker.open' | t }}">
+      <button type="button" class="icon-btn tryon__close" data-try-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      {%- assign tryon_id = 'essai-' | append: section.id -%}
+      {%- assign tryon_title = 'picker.title' | t -%}
+      {% render 'picker', id: tryon_id, collection: collections.all, current: product, title: tryon_title, jewels: section.settings.jewels %}
+    </dialog>
+  {%- endif -%}
 </product-info>
 <script type="application/ld+json">{{ product | structured_data }}</script>
 

@@ -29,8 +29,9 @@
     assign shape = text
   endif
 -%}
+{%- capture photo -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
 <article class="card">
-  <div class="card__media">
+  <div class="card__media{% if photo != blank %} cutout{% endif %}" data-shade="{{ photo }}">
     {% render 'visual', product: product, sizes: image_sizes, loading: loading %}
     {% render 'visual', product: product, kind: 'mood', alt: '', sizes: image_sizes, class: 'card__alt' %}
     {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}

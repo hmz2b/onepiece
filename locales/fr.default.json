@@ -1,6 +1,6 @@
 {
   "general": {
-    "photo_credit_html": "Main : d’après une photo de <a href=\"https://www.flickr.com/photos/majuferronato/4629219815\" rel=\"noopener\">Marjorie Ferronato</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/deed.fr\" rel=\"noopener\">CC BY 2.0</a>, retouchée. Ongles, teints et bijoux simulés. Photos de mise en scène créées par IA.",
+    "photo_credit_html": "Ongles, teints et bijoux simulés. Photos de mise en scène créées par IA.",
     "skip": "Aller au contenu",
     "menu": "Menu",
     "close": "Fermer",
@@ -168,7 +168,23 @@
     "all": "Toutes",
     "shapes": "Formes",
     "shades": "Vos ongles",
-    "details": "Voir la fiche"
+    "details": "Voir la fiche",
+    "open": "Essayer sur ma main",
+    "title": "Composez votre main",
+    "groups": "Que voulez-vous changer ?",
+    "nails": "Ongles",
+    "tone": "Teint"
+  },
+  "match": {
+    "progress": "Question {{ step }} sur 4",
+    "back": "Retour",
+    "restart": "Recommencer",
+    "left": "{{ count }} modèles en lice",
+    "nails": "Les modèles qui restent",
+    "add": "Ajouter au panier",
+    "lot": "Prendre les trois",
+    "yours": "Les trois qui vous vont",
+    "pick": "Voir sur ma main"
   },
   "tone": {
     "label": "Votre teint",
@@ -180,11 +196,10 @@
   },
   "jewel": {
     "label": "Bijoux",
-    "try": "Essayer des bijoux sur la main",
     "metal": "Métal",
     "or": "Doré",
     "argent": "Argenté",
-    "solitaire": "Solitaire",
+    "anneau": "Torsadé",
     "jonc": "Jonc",
     "duo": "Duo fin",
     "phalange": "Phalange",

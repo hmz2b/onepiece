@@ -8,13 +8,13 @@
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-  // x, y, largeur, hauteur de la zone de l'ongle ; zone de peau à renouveler ; axe du doigt ; angle retiré
+  // x, y, largeur, hauteur de la zone de l'ongle ; zone de peau à renouveler ; axe du doigt ; contour pour ne pas prendre l'ongle voisin
   const FINGERS = [
-    { nail: [27.5, 16, 15.5, 14.5], skin: [24, 12, 23, 23], axis: [-0.725, -0.688] },
-    { nail: [7, 24, 17, 15.2], skin: [4, 20, 24, 23], axis: [-0.763, -0.647] },
-    { nail: [4, 46.4, 17, 12.6], skin: [1, 43, 24, 19], axis: [-0.86, -0.511] },
-    { nail: [7, 76.4, 15, 10.2], skin: [4, 73, 22, 16], axis: [-0.914, -0.407] },
-    { nail: [84.4, 24.7, 11.4, 16.6], skin: [81, 21, 18.5, 26], axis: [-0.407, -0.914] },
+    { nail: [54.3, 35.8, 22.6, 27.0], skin: [52.3, 33.9, 26.5, 30.5], axis: [0.533, 0.846], cut: 'polygon(0.0% 21.6%, 59.0% 100.0%, 100.0% 78.4%, 41.0% 0.0%)' },
+    { nail: [54.3, 56.9, 26.3, 28.2], skin: [52.2, 54.9, 30.3, 32.0], axis: [0.639, 0.769], cut: 'polygon(0.0% 26.8%, 65.3% 100.0%, 100.0% 73.2%, 34.7% 0.0%)' },
+    { nail: [51.1, 71.5, 25.8, 25.1], skin: [49.1, 69.5, 29.5, 28.8], axis: [0.733, 0.68], cut: 'polygon(0.0% 32.0%, 71.1% 100.0%, 100.0% 68.0%, 28.9% 0.0%)' },
+    { nail: [44.4, 81.5, 22.2, 18.5], skin: [42.6, 79.7, 25.4, 20.3], axis: [0.784, 0.621], cut: 'polygon(0.0% 38.4%, 74.6% 109.3%, 100.0% 70.9%, 25.4% 0.0%)' },
+    { nail: [47.8, 0.0, 19.3, 18.6], skin: [46.7, 0.0, 21.9, 20.1], axis: [-0.678, -0.735], cut: 'polygon(100.0% 80.2%, 20.7% -9.1%, 0.0% 10.7%, 79.3% 100.0%)' },
   ];
 
   /* Adresses : Shopify garde le nom du fichier, seul le suffixe change. */
@@ -22,9 +22,10 @@
   const address = (ref, suffix) => sample.replace(/pose-[\w-]+\.(jpg|webp)/, `pose-${ref}${suffix}`);
   const file = (ref, tone = Pose.tone) => address(ref, tone === 3 ? '.jpg' : `-t${tone}.webp`);
   const cache = new Map();
-  const load = (src) => {
+  const load = (src, shape) => {
     if (!cache.has(src)) {
       const image = new Image();
+      if (shape) image.crossOrigin = 'anonymous';   // un masque se charge ainsi, sinon il part deux fois
       image.src = src;
       cache.set(src, image.decode().then(() => src, (error) => { cache.delete(src); throw error; }));
     }
@@ -39,7 +40,7 @@
   };
   const photo = (ref, src, alt) => {
     const image = new Image();
-    image.src = src; image.alt = alt || ''; image.dataset.pose = ref; image.className = 'is-on';
+    image.src = src; image.alt = alt || ''; image.dataset.pose = ref; image.dataset.shade = ref; image.className = 'is-on';
     image.width = 1200; image.height = 1200;
     return image;
   };
@@ -53,12 +54,41 @@
     return node;
   };
 
+  /* Main découpée sur un fond de couleur : le contour suit la photo, le fond suit le modèle. */
+  const fit = (box, [x, y, w, h]) => {
+    box.style.maskSize = `${10000 / w}% ${10000 / h}%`;
+    box.style.maskPosition = `${(x / (100 - w)) * 100}% ${(y / (100 - h)) * 100}%`;
+  };
+  // L'ancien ongle, parfois plus long, s'efface là où le nouveau vient de se poser.
+  const carve = (image, zones) => {
+    const put = (name, first, rest) => { image.style[name] = zones.length ? [first, ...zones.map(rest)].join(', ') : ''; };
+    put('maskImage', 'var(--cutout)', () => 'linear-gradient(#000 0 0)');
+    put('maskSize', '100% 100%', ([, , w, h]) => `${w}% ${h}%`);
+    put('maskPosition', '0 0', ([x, y, w, h]) => `${(x / (100 - w)) * 100}% ${(y / (100 - h)) * 100}%`);
+    put('maskRepeat', 'no-repeat', () => 'no-repeat');
+    put('maskComposite', 'subtract', () => 'add');
+  };
+  // La couleur du modèle s'étale depuis l'ongle qui vient de se poser.
+  const wash = (hand, ref) => {
+    const box = hand.closest('.cutout');
+    if (!box || (box.goal || box.dataset.shade) === ref) return;
+    box.goal = ref;
+    if (!motion || document.hidden) { box.dataset.shade = ref; return; }
+    const sheet = document.createElement('i');
+    sheet.className = 'wash'; sheet.dataset.shade = ref;
+    box.insertBefore(sheet, hand);
+    const done = () => { if (sheet.isConnected) { box.dataset.shade = ref; sheet.remove(); } };
+    sheet.animate([{ clipPath: 'circle(0% at 66% 50%)' }, { clipPath: 'circle(142% at 66% 50%)' }], { duration: 1000, easing: 'cubic-bezier(0.4, 0, 0.1, 1)' }).finished.then(done, done);
+  };
+
   const Pose = window.Pose = {
     tone: 3,
     warm(ref) {
       load(file(ref)).catch(() => {});
       load(address(ref, '-n.webp')).catch(() => {});
+      load(address(ref, '-a.webp'), true).catch(() => {});
     },
+    address,
 
     /* Pose les ongles d'un modèle sur la main affichée. Un nouvel appel remplace le précédent. */
     async press(hand, ref, alt) {
@@ -66,7 +96,9 @@
       const src = file(ref);
       const sheet = address(ref, '-n.webp');
       const nails = Promise.race([load(sheet).catch(() => null), new Promise((done) => { setTimeout(done, 900); })]);
-      try { await load(src); } catch {
+      const cut = hand.closest('.cutout');
+      const outline = cut && load(address(ref, '-a.webp'), true).catch(() => null);
+      try { await load(src); await outline; } catch {
         // Photo introuvable : la main de départ laisse la place à la photo de la page.
         $('.hand__base', hand)?.remove();
         hand.closest('.picker')?.classList.add('is-posed');
@@ -78,10 +110,15 @@
       const picker = hand.closest('.picker');
       const old = $$('img', hand).filter((image) => image.classList.contains('hand__base') || !picker || picker.classList.contains('is-posed'));
       const shown = old.at(-1);
+      const covered = [];
+      if (cut) old.forEach((image) => carve(image, []));
       const settle = () => {
         const next = photo(ref, file(ref), alt);
+        const past = $$('img', hand);
         hand.append(next);
-        $$('img', hand).forEach((image) => image !== next && image.remove());
+        const clear = () => past.forEach((image) => image.remove());
+        if (cut && !document.hidden) requestAnimationFrame(() => requestAnimationFrame(clear)); else clear();
+        wash(hand, ref);
         const clean = () => { if (hand.run === run) $$('.hand__patch, .hand__nail', hand).forEach((node) => node.remove()); };
         next.decode().then(clean, clean);
         picker?.classList.add('is-posed');
@@ -96,6 +133,7 @@
         const patch = document.createElement('div');
         patch.className = 'hand__patch';
         place(patch, finger.skin, src);
+        if (cut) { patch.dataset.shade = ref; fit(patch, finger.skin); }
         const nail = nailNode(finger, sheet);
         const [ax, ay] = finger.axis;
         const far = 17 * unit;
@@ -109,8 +147,13 @@
           { opacity: 1, transform: 'translate(0, 0) scale(0.975)', offset: 0.88 },
           { opacity: 1, transform: 'none' },
         ], { duration: 680, delay, fill: 'both' });
-        return patch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, delay: delay + 500, fill: 'both' }).finished;
+        return patch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, delay: delay + 500, fill: 'both' }).finished.then(() => {
+          if (!cut || hand.run !== run) return;
+          covered.push(finger.skin);
+          old.forEach((image) => carve(image, covered));
+        });
       });
+      setTimeout(() => { if (hand.run === run) wash(hand, ref); }, 430);
       if (picker) {
         hand.animate([{ transform: 'none' }, { transform: 'scale(1.012)', offset: 0.6 }, { transform: 'none' }], { duration: 1000, easing: 'ease-in-out' });
       }
@@ -118,9 +161,25 @@
       if (hand.run === run) settle();
     },
 
+    /* À l'arrivée : les ongles se pressent l'un après l'autre, la lumière passe. */
+    greet(hand) {
+      const { pose } = $('img:last-of-type', hand)?.dataset || {};
+      if (!motion || !pose || document.hidden) return;
+      const run = hand.run = {};
+      load(address(pose, '-n.webp')).then((sheet) => {
+        if (hand.run !== run) return;
+        FINGERS.forEach((finger, index) => {
+          const node = nailNode(finger, sheet);
+          hand.append(node);
+          node.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'scale(1.13)', offset: 0.4 }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 90 * index, easing: 'ease-in-out' }).finished.then(() => node.remove(), () => node.remove());
+        });
+        shine(hand, pose, true);
+      }, () => {});
+    },
+
     /* Un ongle part du bouton et rejoint le panier. */
     fly(form) {
-      const scope = form.closest('.picker, .wheel, .card, product-info');
+      const scope = form.closest('.picker, .match, .wheel, .card, product-info');
       const ref = scope?.dataset.photo || $('[data-pose]', scope || form)?.dataset.pose;
       const target = $('[data-cart-count]')?.parentElement;
       if (!motion || !ref || !target || document.hidden) return null;
@@ -250,19 +309,14 @@
   }
 
   /* ---------- Bijoux : des calques posés sur la main, au même cadrage que les photos ---------- */
-  const TRAY = 'pose-bijoux';
-  const RINGS = { solitaire: [-0.83, -0.557], duo: [-0.72, -0.69], jonc: [-0.76, -0.65], phalange: [-0.915, -0.405] };
-  let unfolded = innerWidth >= 990;
+  const TRAY = 'pose-bagues';
+  const RINGS = { anneau: [-0.8, 0.3], duo: [0.5, 0.87], jonc: [0.66, 0.75], phalange: [0.8, 0.6] };
+  let worn = { metal: 'or', list: ['anneau', 'phalange'] };
+  try { worn = { ...worn, ...JSON.parse(localStorage.getItem(TRAY)) }; } catch { /* stockage bloqué */ }
+  const trays = new Set();
   const enableJewels = (box) => {
-    const hand = $('.hand', box.closest('.picker, .show') || box);
+    const hand = $('.hand', box.closest('.picker, .show, .match') || box);
     if (!sample || !hand || !box.hidden) return;
-    let worn = { metal: 'or', list: ['solitaire', 'duo'] };
-    try { worn = { ...worn, ...JSON.parse(localStorage.getItem(TRAY)) }; } catch { /* stockage bloqué */ }
-    const fold = box.closest('[data-try]');
-    if (fold) {
-      fold.open = unfolded;
-      fold.addEventListener('toggle', () => { if (fold.isConnected) unfolded = fold.open; });
-    }
     const draw = (fresh) => {
       box.dataset.metal = worn.metal;
       $$('[data-metal]', box).forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.metal === worn.metal)));
@@ -280,7 +334,7 @@
         const src = address(`j-${name}-${worn.metal}`, '.webp');
         load(src).then(() => {
           layer.style.backgroundImage = `url("${src}")`;
-          if (!motion || fresh !== name) return;
+          if (!motion || (fresh !== name && fresh !== true)) return;
           // La bague glisse depuis le bout du doigt.
           const [x, y] = RINGS[name].map((side) => side * hand.clientWidth * 0.07);
           layer.animate([{ opacity: 0, transform: `translate(${x}px, ${y}px)` }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE });
@@ -296,9 +350,11 @@
       if (jewel) worn.list = worn.list.includes(jewel) ? worn.list.filter((name) => name !== jewel) : [...worn.list, jewel];
       $('[data-gallery]', box.closest('.show') || box)?.scrollTo({ left: 0 });
       try { localStorage.setItem(TRAY, JSON.stringify(worn)); } catch { /* stockage bloqué */ }
-      draw(jewel);
+      trays.forEach((paint) => paint(metal ? true : jewel));
     });
-    draw();
+    const paint = (fresh) => { if (box.isConnected) draw(fresh); else trays.delete(paint); };
+    trays.add(paint);
+    draw(true);
   };
   $$('[data-jewels]').forEach(enableJewels);
 
@@ -726,8 +782,7 @@
   request();
 
   /* La main suit légèrement le pointeur. */
-  const stage = $('.picker__stage');
-  if (stage && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.picker__stage, .match__stage').forEach((stage) => {
     const inner = $('.hand', stage);
     const goal = [0, 0]; const spot = [0, 0]; let live = false;
     const step = () => {
@@ -743,21 +798,65 @@
       aim(((event.clientX - rect.left) / rect.width - 0.5) * -20, ((event.clientY - rect.top) / rect.height - 0.5) * -14);
     });
     stage.addEventListener('pointerleave', () => aim(0, 0));
-  }
+  });
+
+  /* ---------- Essayage en grand, depuis la fiche ---------- */
+  const shot = () => $('.gallery__item--hand');
+  // La photo de la fiche grandit jusqu'à l'essayage, puis reprend sa place.
+  const morph = (from, to, change) => {
+    if (!motion || !document.startViewTransition || !from || !to) { change(); return Promise.resolve(); }
+    from.style.viewTransitionName = 'pose';
+    const move = document.startViewTransition(() => {
+      from.style.viewTransitionName = '';
+      to.style.viewTransitionName = 'pose';
+      change();
+    });
+    return move.finished.catch(() => {}).then(() => { to.style.viewTransitionName = ''; });
+  };
+  const leave = (box) => {
+    if (!box.open) return;
+    const page = shot();
+    morph($('.picker__stage', box), page, () => box.close()).then(() => { if (page?.isConnected) page.style.viewTransitionName = 'pose'; });
+  };
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const opener = event.target.closest('[data-try-open]');
+    if (opener) {
+      const box = $('[data-tryon]', opener.closest('product-info'));
+      $('[data-gallery]', opener.closest('product-info')).scrollLeft = 0;
+      const stage = $('.picker__stage', box);
+      $$('img[loading]', stage).forEach((image) => { image.loading = 'eager'; });
+      morph(shot(), stage, () => box.showModal()).then(() => Pose.greet($('.hand', stage)));
+      return;
+    }
+    const close = event.target.closest('[data-try-close]');
+    if (close) { leave(close.closest('dialog')); return; }
+    const tab = event.target.closest('[data-group-tab]');
+    if (tab) {
+      const panel = tab.closest('.picker');
+      panel.dataset.group = tab.dataset.groupTab;
+      $$('[data-group-tab]', panel).forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+      return;
+    }
+    // Même modèle : la fiche est déjà la bonne, on referme.
+    const link = event.target.closest('[data-try-link]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (new URL(link.href).pathname === location.pathname) { event.preventDefault(); event.stopPropagation(); leave(link.closest('dialog')); }
+  }, true);
 
   /* D'une carte à sa fiche : la photo garde sa place à l'écran. */
-  const main = $('.gallery__item--hand');
-  if (main) main.style.viewTransitionName = 'pose';
+  const main = shot();
+  if (main) { main.style.viewTransitionName = 'pose'; Pose.greet($('.hand', main)); }
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('.card__title a, .picker [data-link]');
+    const link = event.target.closest('.card__title a, .picker [data-link]:not([data-try-link]), .match [data-link]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (main) main.style.viewTransitionName = '';
-    const media = link.closest('.card') ? $('.card__media', link.closest('.card')) : stage;
+    if (shot()) shot().style.viewTransitionName = '';
+    const media = $('.card__media, .picker__stage, .match__stage', link.closest('.card, .picker, .match'));
     if (media) media.style.viewTransitionName = 'pose';
   });
   addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
-    $$('.card__media, .picker__stage').forEach((node) => { node.style.viewTransitionName = ''; });
-    if (main) main.style.viewTransitionName = 'pose';
+    $$('.card__media, .picker__stage, .match__stage').forEach((node) => { node.style.viewTransitionName = ''; });
+    if (shot()) shot().style.viewTransitionName = 'pose';
   });
 })();

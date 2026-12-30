@@ -26,7 +26,7 @@
           {%- elsif block.settings.photo != blank -%}
             {% render 'campaign', photo: block.settings.photo, loading: loading, alt: block.settings.photo_alt %}
           {%- else -%}
-            <span class="hero__flat" style="background: {{ block.settings.background }}">{% render 'hand-cut', refs: block.settings.nails, loading: loading, jewels: 'solitaire-or,duo-or' %}</span>
+            <span class="hero__flat" style="background: {{ block.settings.background }}">{% render 'hand-cut', refs: block.settings.nails, loading: loading, jewels: 'anneau-or,duo-or' %}</span>
           {%- endif -%}
         </div>
         <div class="hero__inner wrap">

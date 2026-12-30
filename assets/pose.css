@@ -18,7 +18,7 @@
 .hand__patch { opacity: 0; }
 .hand__nail { opacity: 0; will-change: transform, opacity; }
 .hand__nail > i { position: absolute; inset: 0; background-repeat: no-repeat; }
-.is-crop { transform: scale(2.4); transform-origin: 8.57% 29.3%; }
+.is-crop { transform: scale(2); transform-origin: 66.7% 66.7%; }
 
 .hand__jewel { position: absolute; z-index: 2; inset: 0; background-size: 100% 100%; pointer-events: none; }
 
@@ -54,10 +54,10 @@ legend.picker__step { padding: 0; margin-bottom: 12px; }
 .jewel { display: grid; gap: 6px; padding: 0 0 4px; border: 0; background: none; font-size: 14px; text-align: center; }
 .jewel__view { position: relative; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--paper)); border: 1px solid var(--line); }
 .jewel__view i { position: absolute; inset: 0; background-size: 600% 600%; }
-.jewel__view--solitaire i { background-position: 45.8% 85.4%; }
-.jewel__view--jonc i { background-position: 53.3% 66.7%; }
-.jewel__view--duo i { background-position: 69.1% 55.1%; }
-.jewel__view--phalange i { background-position: 28.8% 97.3%; }
+.jewel__view--anneau i { background-position: 24.8% 56.6%; }
+.jewel__view--jonc i { background-position: 39.2% 42.8%; }
+.jewel__view--duo i { background-position: 45.8% 19.2%; }
+.jewel__view--phalange i { background-position: 32.6% 80.6%; }
 .jewels:not([data-metal='argent']) [data-metal-of='argent'], .jewels[data-metal='argent'] [data-metal-of='or'] { display: none; }
 .jewel[aria-pressed='true'] .jewel__view { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .jewel[aria-pressed='true'] { font-weight: 500; }
@@ -147,11 +147,11 @@ html:not(.motion) .scene__steps li { min-height: 0; padding-block: 24px; }
 }
 
 /* Reflet */
-.hand__shine { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; opacity: 0.42; mask-size: 100% 100%; mask-repeat: no-repeat; }
-.hand__shine i { position: absolute; inset: -10% -45%; will-change: transform; background: repeating-linear-gradient(67deg, transparent 0 4.4%, rgb(255 255 255 / 0.9) 5.6%, transparent 6.8% 10.8%); }
-.hand__shine--chrome { opacity: 0.75; }
-.hand__shine--holo { opacity: 0.6; mix-blend-mode: hard-light; }
-.hand__shine--holo i { background: repeating-linear-gradient(67deg, transparent 0 2.4%, rgb(150 226 255 / 0.85) 3.9%, rgb(255 255 255 / 0.95) 5.4%, rgb(255 170 226 / 0.85) 6.9%, transparent 8.4% 10.8%); }
+.hand__shine { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; opacity: 0.3; mask-size: 100% 100%; mask-repeat: no-repeat; }
+.hand__shine i { position: absolute; inset: -10% -45%; will-change: transform; background: repeating-linear-gradient(142deg, transparent 0 3%, rgb(255 255 255 / 0.9) 5.4%, transparent 7.8% 10.8%); }
+.hand__shine--chrome { opacity: 0.5; }
+.hand__shine--holo { opacity: 0.45; mix-blend-mode: hard-light; }
+.hand__shine--holo i { background: repeating-linear-gradient(142deg, transparent 0 2.4%, rgb(150 226 255 / 0.85) 3.9%, rgb(255 255 255 / 0.95) 5.4%, rgb(255 170 226 / 0.85) 6.9%, transparent 8.4% 10.8%); }
 
 /* Roue de nuancier */
 .wheel { --d: 144vw; display: block; overflow: clip; background: var(--tint); }

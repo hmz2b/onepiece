@@ -39,6 +39,6 @@
   {%- elsif kind == 'detail' or kind == 'mini' -%}
     <img data-pose="{{ photo }}" data-kind="detail" src="{{ detail | asset_url }}" width="720" height="720" loading="{{ loading }}" alt="{{ alt | escape }}" class="{{ class }}">
   {%- else -%}
-    <img data-pose="{{ photo }}" src="{{ large | asset_url }}" srcset="{{ small | asset_url }} 480w, {{ large | asset_url }} 1200w" sizes="{{ sizes }}" width="1200" height="1200" loading="{{ loading }}" fetchpriority="{{ priority }}" alt="{{ alt | escape }}" class="{{ class }}">
+    <img data-pose="{{ photo }}" data-shade="{{ photo }}" src="{{ large | asset_url }}" srcset="{{ small | asset_url }} 480w, {{ large | asset_url }} 1200w" sizes="{{ sizes }}" width="1200" height="1200" loading="{{ loading }}" fetchpriority="{{ priority }}" alt="{{ alt | escape }}" class="{{ class }}">
   {%- endif -%}
 {%- endif -%}
