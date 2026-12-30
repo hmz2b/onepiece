@@ -284,6 +284,7 @@
         const pen = node.getContext('2d');
         const middle = [(bx + ux * l / 2) * k, (by + uy * l / 2) * k];
         pen.scale(dense, dense); pen.translate(wide / 2, tall / 2); pen.rotate(-angle); pen.translate(-middle[0], -middle[1]);
+        alone(pen, nail, k);
         pen.drawImage(nails, 0, 0, side, side);
         node.className = 'hand__fly';
         node.style.width = `${wide}px`; node.style.height = `${tall}px`;
@@ -306,6 +307,14 @@
       });
       await this.run({ set, alt, land, sprites, end: Math.max(...land) + 260 });
     }
+  }
+  // Découpe un seul ongle : les voisins, tout proches, restent dehors.
+  function alone(pen, [bx, by, ux, uy, l, w], k) {
+    pen.save();
+    pen.translate((bx + ux * l / 2) * k, (by + uy * l / 2) * k); pen.rotate(Math.atan2(ux, -uy));
+    pen.beginPath(); pen.roundRect(-w * 0.56 * k, -l * 0.55 * k, w * 1.12 * k, l * 1.1 * k, w * 0.3 * k);
+    pen.restore();
+    pen.clip();
   }
   const handOf = (el) => hands.get(el) || new Hand(el);
 
@@ -942,13 +951,15 @@
       if (!set?.shape || !hand.now) return;
       this.set = set;
       this.nails?.forEach((node) => node.remove());
-      this.nails = set.shape.map(([bx, by, ux, uy, l, w]) => {
+      this.nails = set.shape.map((nail) => {
+        const [bx, by, ux, uy, l, w] = nail;
         const node = document.createElement('canvas'); const s = 1200; const k = s / 100;
         const [wide, tall] = [w * 1.4 * k, l * 1.16 * k];
         node.width = wide; node.height = tall; node.className = 'hand__fly';
         node.style.width = `${wide / 12}%`; node.style.height = `${tall / 12}%`;
         const pen = node.getContext('2d');
         pen.translate(wide / 2, tall / 2); pen.rotate(-Math.atan2(ux, -uy)); pen.translate(-(bx + ux * l / 2) * k, -(by + uy * l / 2) * k);
+        alone(pen, nail, k);
         if (set.nails) { pen.drawImage(set.nails, 0, 0, s, s); pen.globalCompositeOperation = 'source-atop'; pen.drawImage(set.gloss, 0, 0, s, s); }
         hand.el.append(node);
         return node;
