@@ -3,7 +3,7 @@
   paramètre photo), puis photo du produit dans Shopify.
   @param {product} [product]
   @param {string} [photo] - Nom d'une photo livrée avec le thème, par exemple ewsa-164
-  @param {string} [kind] - detail pour le gros plan
+  @param {string} [kind] - detail pour le gros plan, set pour la boîte à plat, mini pour l'ongle seul
   @param {string} [sizes]
   @param {string} [loading]
   @param {string} [priority]
@@ -32,7 +32,11 @@
   {%- assign large = base | append: '.jpg' -%}
   {%- assign small = base | append: '-s.jpg' -%}
   {%- assign detail = base | append: '-d.jpg' -%}
-  {%- if kind == 'detail' -%}
+  {%- if kind == 'set' -%}
+    {% render 'pack', photo: photo, alt: alt, loading: loading, class: class %}
+  {%- elsif kind == 'mini' -%}
+    {% render 'pack', photo: photo, alt: alt, loading: loading, class: 'pack--mini' %}
+  {%- elsif kind == 'detail' -%}
     <img data-pose="{{ photo }}" data-kind="detail" src="{{ detail | asset_url }}" width="720" height="720" loading="{{ loading }}" alt="{{ alt | escape }}" class="{{ class }}">
   {%- else -%}
     <img data-pose="{{ photo }}" src="{{ large | asset_url }}" srcset="{{ small | asset_url }} 480w, {{ large | asset_url }} 1200w" sizes="{{ sizes }}" width="1200" height="1200" loading="{{ loading }}" fetchpriority="{{ priority }}" alt="{{ alt | escape }}" class="{{ class }}">

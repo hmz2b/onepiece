@@ -1,0 +1,32 @@
+<section class="wrap banner-wrap">
+  <a class="banner{% if section.settings.image != blank %} banner--photo{% endif %}" href="{{ section.settings.link | default: routes.all_products_collection_url }}" style="background: {{ section.settings.background }}; color: {{ section.settings.color }}">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'banner__img', alt: '' }}
+    {%- else -%}
+      {% render 'nail-fan', refs: section.settings.nails %}
+    {%- endif -%}
+    <span class="banner__text">
+      {%- if section.settings.label != blank -%}<span class="small">{{ section.settings.label }}</span>{%- endif -%}
+      <span class="h1" role="heading" aria-level="2">{{ section.settings.title }}</span>
+      <span class="banner__go">{{ section.settings.button }}{% render 'icon', name: 'arrow', px: 18 %}</span>
+    </span>
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Bannière de collection",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "2400 x 900 px. Sans photo, des ongles du thème." },
+    { "type": "text", "id": "nails", "label": "Ongles montrés sans photo", "default": "ewss-029,ewxs-066,ewsa-006,ewss-031d,ewss-032d" },
+    { "type": "text", "id": "label", "label": "Petite ligne" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "La French, en cinq versions" },
+    { "type": "text", "id": "button", "label": "Lien", "default": "Voir les French" },
+    { "type": "url", "id": "link", "label": "Adresse" },
+    { "type": "color", "id": "background", "label": "Fond", "default": "#e6d5d1" },
+    { "type": "color", "id": "color", "label": "Texte", "default": "#1f1b16" }
+  ],
+  "presets": [{ "name": "Bannière de collection" }]
+}
+{% endschema %}

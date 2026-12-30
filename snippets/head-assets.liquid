@@ -1,4 +1,5 @@
 {{ 'dm-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'newsreader.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 {% style %}
   @font-face {
     font-family: 'DM Sans';
@@ -7,7 +8,15 @@
     font-style: normal;
     font-display: swap;
   }
+  @font-face {
+    font-family: 'Newsreader';
+    src: url('{{ 'newsreader.woff2' | asset_url }}') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
+    --band: {{ settings.color_band }};
     --paper: {{ settings.color_paper }};
     --ink: {{ settings.color_ink }};
     --tint: {{ settings.color_tint }};
@@ -20,7 +29,8 @@
 {% endstyle %}
 {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
 {{ 'pose.css' | asset_url | stylesheet_tag }}
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+{{ 'boutique.css' | asset_url | stylesheet_tag }}
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
 {%- assign rows = catalogue | split: '~' -%}
 {%- capture mirrors -%}{%- for row in rows -%}{%- assign c = row | split: '|' -%}{%- if c[3] contains 'Hologramme' -%}{{ c[1] }}:holo {% elsif c[6] == 'Chromé' or c[6] == 'Œil de chat' -%}{{ c[1] }}:chrome {% endif -%}{%- endfor -%}{%- endcapture -%}

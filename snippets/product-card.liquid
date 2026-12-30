@@ -18,16 +18,21 @@
   elsif product.tags contains settings.tag_new
     assign badge = 'product.new' | t
   endif
+  assign parts = product.title | split: ', '
   assign text = product.metafields.custom.description_courte.value
-  assign paragraph = product.description | split: '</p>' | first
-  if text == blank
-    assign text = paragraph | strip_html | truncatewords: 14
+  if parts.size > 1
+    assign name = parts[0]
+    assign prefix = name | append: ', '
+    assign shape = product.title | remove_first: prefix | capitalize
+  else
+    assign name = product.title
+    assign shape = text
   endif
 -%}
 <article class="card">
   <div class="card__media">
-    {% render 'visual', product: product, sizes: image_sizes, loading: loading %}
-    {% render 'visual', product: product, kind: 'detail', alt: '', sizes: image_sizes, class: 'card__alt' %}
+    {% render 'visual', product: product, kind: 'set', sizes: image_sizes, loading: loading %}
+    {% render 'visual', product: product, alt: '', sizes: image_sizes, class: 'card__alt' %}
     {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}
     {% render 'favorite-button', product: product %}
   </div>
@@ -35,20 +40,20 @@
     {% render 'shade', product: product %}
     {% render 'rating', product: product %}
   </div>
-  <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
-  {%- if text != blank -%}<p class="card__text">{{ text }}</p>{%- endif -%}
+  <h3 class="card__title"><a href="{{ product.url }}">{{ name }}</a></h3>
+  {%- if shape != blank -%}<p class="card__text">{{ shape }}</p>{%- endif -%}
   <div class="card__foot">
     {% render 'price', product: product %}
     {%- if product.available == false -%}
-      <span class="btn btn--quiet card__add" aria-disabled="true">{{ 'product.sold_out' | t }}</span>
+      <span class="btn btn--secondary card__add" aria-disabled="true">{{ 'product.sold_out' | t }}</span>
     {%- elsif product.has_only_default_variant or product.variants_count == 1 -%}
       {%- form 'product', product, class: 'card__form', data-ajax-cart: 'true' -%}
         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-        <button type="submit" class="btn btn--quiet card__add" aria-label="{{ 'product.add_named' | t: product: product.title | escape }}">{{ 'product.add' | t }}</button>
+        <button type="submit" class="btn btn--secondary card__add" aria-label="{{ 'product.add_named' | t: product: product.title | escape }}">{{ 'product.add' | t }}</button>
         <p class="form-error" role="alert" data-error hidden></p>
       {%- endform -%}
     {%- else -%}
-      <a href="{{ product.url }}" class="btn btn--quiet card__add" data-quick-add role="button" aria-haspopup="dialog" aria-label="{{ 'product.options' | t: product: product.title | escape }}">{{ 'product.add' | t }}</a>
+      <a href="{{ product.url }}" class="btn btn--secondary card__add" data-quick-add role="button" aria-haspopup="dialog" aria-label="{{ 'product.options' | t: product: product.title | escape }}">{{ 'product.add' | t }}</a>
     {%- endif -%}
   </div>
 </article>

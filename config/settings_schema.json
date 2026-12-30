@@ -19,11 +19,12 @@
   {
     "name": "Couleurs",
     "settings": [
-      { "type": "color", "id": "color_paper", "label": "Papier (fond)", "default": "#f7f4ee" },
+      { "type": "color", "id": "color_paper", "label": "Papier (fond)", "default": "#ffffff" },
       { "type": "color", "id": "color_ink", "label": "Encre (texte)", "default": "#1f1b16" },
-      { "type": "color", "id": "color_tint", "label": "Teinte (fonds secondaires)", "default": "#efe9df" },
+      { "type": "color", "id": "color_tint", "label": "Teinte (fonds secondaires)", "default": "#f5f3ef" },
       { "type": "color", "id": "color_muted", "label": "Texte secondaire", "default": "#5e554a" },
-      { "type": "color", "id": "color_accent", "label": "Accent du bouton principal", "default": "#9e1b32", "info": "Utilisé uniquement sur le bouton principal de chaque écran." }
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#9e1b32", "info": "Réservé aux lots et aux remises." },
+      { "type": "color", "id": "color_band", "label": "Bandeaux foncés", "default": "#5a1020", "info": "Bannière d’accueil, garantie et pied de page. Le texte y est blanc." }
     ]
   },
   {
@@ -37,9 +38,20 @@
     ]
   },
   {
+    "name": "Lots",
+    "settings": [
+      { "type": "paragraph", "content": "Le thème affiche ces remises, Shopify les applique. Créez trois remises automatiques identiques dans Réductions, sinon le client paiera le plein tarif." },
+      { "type": "checkbox", "id": "lot_active", "label": "Afficher les remises de lot", "default": true },
+      { "type": "range", "id": "lot_3", "label": "3 sets", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 15 },
+      { "type": "range", "id": "lot_4", "label": "4 sets", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 20 },
+      { "type": "range", "id": "lot_6", "label": "6 sets", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 30 },
+      { "type": "url", "id": "lot_url", "label": "Adresse de la page des lots", "info": "Vide : /collections/all?view=lot, prête à l’emploi." }
+    ]
+  },
+  {
     "name": "Panier",
     "settings": [
-      { "type": "number", "id": "free_shipping", "label": "Seuil de livraison offerte", "info": "Dans la devise de la boutique. Laisser vide pour masquer l’indication dans le panier." },
+      { "type": "number", "id": "free_shipping", "label": "Seuil de livraison offerte", "default": 49, "info": "Dans la devise de la boutique. Créez le même seuil dans Paramètres > Expédition. Vide : rien ne s’affiche." },
       { "type": "checkbox", "id": "cart_note", "label": "Permettre un message avec la commande", "default": false }
     ]
   },

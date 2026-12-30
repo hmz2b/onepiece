@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "lot": {
+      "type": "lot-builder",
+      "settings": {}
+    }
+  },
+  "order": [
+    "lot"
+  ]
+}

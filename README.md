@@ -5,22 +5,32 @@ Thème Online Store 2.0, sans dépendance. Les dossiers du thème sont à la rac
 ## Installer
 
 1. Dans Shopify : **Boutique en ligne > Thèmes > Ajouter un thème > Importer un fichier ZIP**, avec `theme-pose-cherie.zip`.
-2. **Produits > Importer**, avec `produits-pose-cherie.csv` : 24 modèles, prix provisoires, stock non suivi.
+2. **Produits > Importer**, avec `produits-pose-cherie.csv` : 24 modèles à 19,90 € (prix provisoire), stock non suivi.
 3. Mettre la boutique en français : **Paramètres > Langues**.
 
 Le ZIP livré contient les photos des modèles (`assets/pose-*`). Elles ne sont pas dans ce dépôt, car elles appartiennent au fournisseur : l'archive téléchargée depuis GitHub n'a donc pas de photos.
 
 ## Les photos des modèles
 
-Toutes les images montrent la même main, au même cadrage. Seuls les ongles changent. L'accueil et la fiche produit reposent là-dessus.
+Toutes les images montrent la même main, au même cadrage. Seuls les ongles changent. L'essayage et la fiche produit reposent là-dessus. Les cartes et les bannières montrent l'ongle détouré (`-o`).
 
 - Le thème affiche `pose-xxx.jpg` quand le produit porte l'étiquette `photo-xxx`. Sinon, il prend la photo du produit dans Shopify.
 - Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Première photo : la main entière. Seconde : le gros plan.
 - **Animation et teint** : pour les produits qui portent une étiquette `photo-xxx`, le thème utilise ses propres fichiers. `pose-xxx.jpg` est la photo, `-t1`, `-t2`, `-t4` et `-t5` les autres teints de peau, `-n` les ongles seuls, `-o` un ongle détouré. Le réglage **Produits > Mains du thème** coupe le tout et revient aux photos des fiches.
-- **Roue de nuancier** et **Comparateur sur la main** : deux sections qui reprennent les produits portant une étiquette `photo-xxx` (24 au plus). On y choisit le modèle de départ. La section **Mur d'ongles** reste disponible dans l'éditeur.
+- **Roue de nuancier**, **Comparateur sur la main** et **Contenu de la boîte** ne sont plus sur l'accueil, mais restent dans l'éditeur. Les deux premières sont des sections qui reprennent les produits portant une étiquette `photo-xxx` (24 au plus). On y choisit le modèle de départ. La section **Mur d'ongles** reste disponible dans l'éditeur.
 - Un nouveau modèle doit reprendre le même cadrage carré.
 
 **Étiquettes lues par le thème** : `teinte-07` (numéro), `forme-amande`, `forme-ovale`, `forme-carre`, `forme-squoval`, `longueur-tres-courte`, `longueur-courte`, `longueur-moyenne`, `finition-brillant`, etc. Les liens du menu ouvrent `/collections/all/forme-amande` : aucune collection n'est à créer.
+
+## Les lots : à régler avant d'ouvrir
+
+Le thème affiche les remises, Shopify les applique. Sans les réglages ci-dessous, le client verrait -30 % et paierait le plein tarif.
+
+1. **Réductions > Créer une réduction > Montant sur les produits**, méthode **Automatique**. En créer trois, sur tous les produits : quantité minimale 3 à 15 %, 4 à 20 %, 6 à 30 %.
+2. **Paramètres > Expédition** : un tarif gratuit à partir de 49 €.
+3. Passer une commande test avec 3, 4 et 6 sets.
+
+Les pourcentages et le seuil affichés se changent dans **Paramètres du thème > Lots** et **Panier**. La page « Composer un lot » n'est pas à créer : c'est `/collections/all?view=lot` (modèle `collection.lot`, 48 produits au plus). Si les remises ne sont pas prêtes, décocher « Afficher les remises de lot », puis retirer les pourcentages de la barre d'annonce et du diaporama.
 
 ## Préparer la boutique
 
@@ -49,7 +59,7 @@ Puis renseigner le lien du guide dans **Paramètres du thème > Produits**.
 
 **Filtres** : installer Shopify Search & Discovery (gratuit), puis ajouter Forme, Longueur, Finition et Prix.
 
-**Meilleures ventes** : la section affiche tous les produits par défaut. Choisir une collection triée par « Meilleures ventes ».
+**Nos sets** : les onglets Unis, French et Effets se remplissent avec les étiquettes `finition-xxx`.
 
 **Menus** : chaque colonne de l'en-tête et du pied de page accepte un menu Shopify. Sans menu, elle affiche des liens provisoires, qui lancent une recherche ou pointent vers les pages ci-dessus.
 
@@ -59,7 +69,7 @@ Puis renseigner le lien du guide dans **Paramètres du thème > Produits**.
 
 - Vérifier les prix du fichier produits et le contenu du kit.
 - Remplir les conditions de vente, de livraison et de retour (Paramètres > Politiques) : la fiche produit y renvoie.
-- Les sections Bannière promo, Comparaison et Garantie sont masquées : les compléter avant de les afficher.
+- « 14 jours pour changer d'avis », « Livraison offerte » et « Paiement sécurisé » doivent correspondre à vos conditions réelles.
 - Le calculateur du guide des tailles apparaît quand on ajoute des blocs « Taille » avec les largeurs réelles.
 - N'afficher un prix barré que pour une vraie promotion : en France, la référence est le prix le plus bas des 30 derniers jours.
 - « Logos presse » est désactivée. « Photos de clientes » et « Avant / après » restent invisibles tant qu'elles n'ont pas d'image.
@@ -68,7 +78,7 @@ Puis renseigner le lien du guide dans **Paramètres du thème > Produits**.
 
 | Emplacement | Format conseillé |
 | --- | --- |
-| Diaporama, ordinateur | 2880 x 1620 px, espace libre côté texte |
+| Diaporama, ordinateur | 2880 x 1620 px, espace libre à gauche. Sans photo, le thème montre des ongles détourés |
 | Diaporama, mobile | 1125 x 1800 px |
 | Produits, catégories | carré, 1200 x 1200 px au moins |
 | Avant / après | rapport 4:5, 1400 x 1750 px |
@@ -79,4 +89,4 @@ Des mains plutôt que des visages. Remplir le texte alternatif de chaque photo.
 
 `shopify theme check` (réglage : `.theme-check.yml`).
 
-Police : DM Sans, licence SIL OFL (`LICENSE-DM-Sans.txt`).
+Polices : Newsreader et DM Sans, licence SIL OFL (`LICENSE-Newsreader.txt`, `LICENSE-DM-Sans.txt`).

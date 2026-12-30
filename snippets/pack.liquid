@@ -1,0 +1,9 @@
+{% doc %}
+  Un set vu à plat : la boîte rangée et un ongle en grand, à partir de l'ongle détouré.
+  @param {string} photo - Nom d'une photo livrée avec le thème, par exemple ewsa-164
+  @param {string} [alt]
+  @param {string} [loading]
+  @param {string} [class] - pack--mini : l'ongle seul
+{% enddoc %}
+{%- assign nail = photo | prepend: 'pose-' | append: '-o.webp' | asset_url -%}
+<span class="pack {{ class }}" style="--nail: url('{{ nail }}')"><span class="pack__tray" aria-hidden="true"><i></i></span><img class="pack__nail" src="{{ nail }}" width="260" height="460" loading="{{ loading | default: 'lazy' }}" alt="{{ alt | escape }}"></span>

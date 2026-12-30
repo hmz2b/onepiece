@@ -20,7 +20,10 @@
     "error": "La demande n’a pas abouti. Vérifiez votre connexion, puis réessayez.",
     "cookies": "Gérer les cookies",
     "back_shop": "Voir tous les ongles",
-    "photo_slot": "Emplacement photo : {{ subject }}"
+    "photo_slot": "Emplacement photo : {{ subject }}",
+    "shortcuts": "Raccourcis",
+    "breadcrumb": "Fil d’Ariane",
+    "home": "Accueil"
   },
   "product": {
     "add": "Ajouter",
@@ -46,7 +49,16 @@
     "gallery": "Photos du produit",
     "full_details": "Voir la fiche complète",
     "options": "Choisir les options de {{ product }}",
-    "siblings": "Autres teintes, même forme"
+    "siblings": "Toutes les teintes en {{ shape }}",
+    "siblings_count": {
+      "one": "{{ count }} modèle",
+      "other": "{{ count }} modèles"
+    },
+    "free_shipping": "Livraison offerte dès {{ amount }}.",
+    "photo_worn": "Photo sur la main",
+    "photo_set": "Le set à plat",
+    "photo_close": "Gros plan",
+    "photo_n": "Photo {{ number }}"
   },
   "cart": {
     "title": "Panier",
@@ -80,7 +92,15 @@
     "empty": "Aucun set ne correspond à ces filtres",
     "empty_text": "Retirez un filtre pour élargir la sélection.",
     "all": "Tous les ongles",
-    "shape": "Forme {{ shape }}"
+    "shape": "Forme {{ shape }}",
+    "view": "Affichage",
+    "view_set": "Les ongles",
+    "view_worn": "Sur la main",
+    "lead_all": "32 ongles et le kit de pose dans chaque set.",
+    "lead_amande": "Une pointe arrondie, qui allonge les doigts.",
+    "lead_ovale": "Une courbe régulière, proche de l’ongle naturel.",
+    "lead_carre": "Un bout droit, aux angles nets.",
+    "lead_squoval": "Un carré adouci, très court."
   },
   "search": {
     "title": "Recherche",
@@ -167,5 +187,40 @@
     "slider": "Déplacer la séparation",
     "left": "Modèle à gauche",
     "right": "Modèle à droite"
+  },
+  "tabs": {
+    "uni": "Unis",
+    "french": "French",
+    "effet": "Effets"
+  },
+  "lot": {
+    "make": "Composer un lot",
+    "start": "Commencer",
+    "sizes": "3, 4 ou 6 sets",
+    "pick": "Vous choisissez chaque set",
+    "up_to": "Jusqu’à -{{ percent }} %",
+    "or": "ou",
+    "how_many": "1. Combien de sets ?",
+    "which": "2. Choisissez vos sets",
+    "sets": {
+      "one": "{{ count }} set",
+      "other": "{{ count }} sets"
+    },
+    "each": "{{ price }} le set",
+    "add": "Ajouter {{ product }} au lot",
+    "remove": "Retirer {{ product }} du lot",
+    "slot_empty": "Place {{ number }}, vide",
+    "progress": "{{ count }} sur {{ total }} choisis",
+    "choose_left": "Choisissez {{ count }} sets",
+    "choose_one": "Choisissez 1 set",
+    "add_lot": "Ajouter le lot au panier",
+    "full": "Votre lot est complet. Retirez un set pour en changer.",
+    "trimmed": "Les derniers sets ont été retirés du lot.",
+    "no_js": "Cette page demande JavaScript. Ajoutez vos sets un par un : la remise se calcule dans le panier.",
+    "no_products": "Aucun produit pour l’instant.",
+    "nudge": {
+      "one": "Encore {{ count }} set et votre lot passe à -{{ percent }} %",
+      "other": "Encore {{ count }} sets et votre lot passe à -{{ percent }} %"
+    }
   }
 }

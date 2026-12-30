@@ -8,10 +8,17 @@
         "message-1": {
           "type": "message",
           "settings": {
-            "text": "32 ongles et le kit de pose dans chaque set"
+            "text": "Jusqu’à −30 % en composant votre lot",
+            "link": "/collections/all?view=lot"
           }
         },
         "message-2": {
+          "type": "message",
+          "settings": {
+            "text": "Livraison offerte dès 49 €"
+          }
+        },
+        "message-3": {
           "type": "message",
           "settings": {
             "text": "Paiement sécurisé"
@@ -20,7 +27,8 @@
       },
       "block_order": [
         "message-1",
-        "message-2"
+        "message-2",
+        "message-3"
       ],
       "settings": {
         "autoplay": true,
@@ -54,8 +62,8 @@
         "tout": {
           "type": "tuile",
           "settings": {
-            "title": "Toute la collection",
-            "link": "/collections/all",
+            "title": "Composer un lot",
+            "link": "/collections/all?view=lot",
             "photo": "ewma-101"
           }
         },
@@ -76,7 +84,8 @@
         "taille"
       ],
       "settings": {
-        "menu": "main-menu"
+        "menu": "main-menu",
+        "quick": "Tous les ongles | /collections/all\nComposer un lot | /collections/all?view=lot\nAmande | /collections/all/forme-amande\nOvale | /collections/all/forme-ovale\nCarré | /collections/all/forme-carre\nSquoval | /collections/all/forme-squoval"
       }
     }
   },

@@ -23,6 +23,27 @@
           <span class="shipping__bar" aria-hidden="true"><span style="transform: scaleX({{ ratio }})"></span></span>
         </div>
       {%- endif -%}
+      {%- if settings.lot_active -%}
+        {%- liquid
+          assign goal = 0
+          assign goal_off = 0
+          if cart.item_count < 3
+            assign goal = 3
+            assign goal_off = settings.lot_3
+          elsif cart.item_count < 4
+            assign goal = 4
+            assign goal_off = settings.lot_4
+          elsif cart.item_count < 6
+            assign goal = 6
+            assign goal_off = settings.lot_6
+          endif
+          assign missing = goal | minus: cart.item_count
+        -%}
+        {%- if goal > 0 and goal_off > 0 -%}
+          <a class="nudge" href="{{ routes.all_products_collection_url }}" data-nudge><span>{{ 'lot.nudge' | t: count: missing, percent: goal_off }}</span>{% render 'icon', name: 'arrow', px: 18 %}</a>
+        {%- endif -%}
+        {%- if request.design_mode and cart.item_count > 2 and cart.total_discount == 0 -%}<p class="slot-note">Aucune remise de lot reçue de Shopify : créez-la dans Réductions.</p>{%- endif -%}
+      {%- endif -%}
       <ul role="list" class="lines">
         {%- for item in cart.items -%}
           <li class="line">
@@ -31,7 +52,7 @@
               {%- if item.image != blank and photo == blank -%}
                 {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '88, 120, 176, 240', sizes: '88px', alt: '' }}
               {%- else -%}
-                {% render 'visual', product: item.product, sizes: '88px', alt: '' %}
+                {% render 'visual', product: item.product, kind: 'mini', sizes: '88px', alt: '' %}
               {%- endif -%}
             </a>
             <div class="line__info">

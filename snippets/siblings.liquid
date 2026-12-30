@@ -13,10 +13,12 @@
     endif
   endfor
 -%}
+{%- assign total = 0 -%}
 {%- if shape_tag != blank and length_tag != blank -%}
   {%- capture items -%}
     {%- for other in collections.all.products -%}
       {%- if other.tags contains shape_tag and other.tags contains length_tag -%}
+        {%- assign total = total | plus: 1 -%}
         {%- capture photo -%}{% render 'pose-ref', product: other %}{%- endcapture -%}
         <li><a class="swatch{% if photo != blank %} swatch--nail{% endif %}{% if other.id == product.id %} is-current{% endif %}" href="{{ other.url }}" data-sibling title="{{ other.title | escape }}"{% if other.id == product.id %} aria-current="true"{% endif %}>
           {%- if photo != blank -%}
@@ -31,7 +33,10 @@
   {%- assign parts = items | split: '</li>' -%}
   {%- if parts.size > 2 -%}
     <div class="siblings">
-      <p class="siblings__title">{{ 'product.siblings' | t }}</p>
+      {%- assign look = product.title | split: ', ' -%}
+      {%- assign look_name = look[1] | default: product.title -%}
+      <p class="siblings__title">{{ 'product.siblings' | t: shape: look_name }}</p>
+      <p class="small muted">{{ 'product.siblings_count' | t: count: total }}</p>
       <ul class="swatches" role="list">{{ items }}</ul>
     </div>
   {%- endif -%}

@@ -1,22 +1,77 @@
 {
   "sections": {
-    "nuancier": {
-      "type": "shade-picker",
+    "diapo": {
+      "type": "hero",
+      "blocks": {
+        "d1": {
+          "type": "slide",
+          "settings": {
+            "label": "",
+            "title": "Dix ongles posés, sans passer par le salon",
+            "text": "32 ongles et le kit de pose dans chaque set.",
+            "button": "Voir les sets",
+            "link": "/collections/all",
+            "nails": "ewso-085,ewsa-159,ewsa-006,ewsa-164,ewma-101,ewso-080,ewsa-024",
+            "background": "#5a1020",
+            "text_color": "paper"
+          }
+        },
+        "d2": {
+          "type": "slide",
+          "settings": {
+            "label": "",
+            "title": "Prenez-en six, payez-les moins cher",
+            "text": "3 sets : -15 %. 4 sets : -20 %. 6 sets : -30 %.",
+            "button": "Composer un lot",
+            "link": "/collections/all?view=lot",
+            "nails": "ewxs-133,ewma-102,ewss-032d,ewso-083,ewss-029,ewsa-165",
+            "background": "#33272b",
+            "text_color": "paper"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ],
       "settings": {
-        "title": "Touchez une teinte, elle se pose sur la main",
-        "text": "Sets de 32 ongles, kit de pose inclus.",
-        "limit": 24,
-        "base": "ewxs-066"
+        "height": "medium",
+        "autoplay": true,
+        "delay": 7,
+        "scroll_hint": false
       }
     },
-    "selection": {
-      "type": "featured-collection",
+    "phrase": {
+      "type": "brand-statement",
+      "settings": {
+        "text": "<p>Vous choisissez une forme, une longueur, une teinte. Vous posez le set chez vous.</p>"
+      }
+    },
+    "presse": {
+      "type": "press-marquee",
+      "disabled": true,
+      "settings": {
+        "title": "Ils ont parlé de nous"
+      }
+    },
+    "sets": {
+      "type": "tabbed-products",
       "settings": {
         "collection": "all",
-        "title": "La collection",
-        "subtitle": "Tous les modèles, montrés sur la même main.",
-        "link_label": "Tout voir",
-        "limit": 8
+        "title": "Nos sets",
+        "subtitle": "32 ongles et le kit de pose dans chaque set.",
+        "link_label": "Tout voir"
+      }
+    },
+    "french": {
+      "type": "banner",
+      "settings": {
+        "title": "La French, en cinq versions",
+        "button": "Voir les French",
+        "link": "/collections/all/finition-french",
+        "nails": "ewss-029,ewxs-066,ewsa-006,ewss-031d,ewss-032d",
+        "background": "#e6d5d1",
+        "color": "#1f1b16"
       }
     },
     "formes": {
@@ -28,7 +83,8 @@
             "title": "Amande",
             "text": "Une pointe arrondie, qui allonge les doigts.",
             "link": "/collections/all/forme-amande",
-            "photo": "ewsa-164"
+            "nails": "ewsa-164,ewma-101,ewsa-006",
+            "background": "#e6d5d1"
           }
         },
         "categorie-2": {
@@ -37,7 +93,8 @@
             "title": "Ovale",
             "text": "Une courbe régulière, proche de l’ongle naturel.",
             "link": "/collections/all/forme-ovale",
-            "photo": "ewso-080"
+            "nails": "ewso-080,ewso-085,ewso-084",
+            "background": "#dfe3d8"
           }
         },
         "categorie-3": {
@@ -46,7 +103,8 @@
             "title": "Carré",
             "text": "Un bout droit, aux angles nets.",
             "link": "/collections/all/forme-carre",
-            "photo": "ewss-029"
+            "nails": "ewss-029,ewss-031d,ewss-032d",
+            "background": "#e1dbe4"
           }
         },
         "categorie-4": {
@@ -55,7 +113,8 @@
             "title": "Squoval",
             "text": "Un carré adouci, très court.",
             "link": "/collections/all/forme-squoval",
-            "photo": "ewxs-133"
+            "nails": "ewxs-133,ewxs-066,ewxs-131",
+            "background": "#ece2d0"
           }
         }
       },
@@ -66,58 +125,104 @@
         "categorie-4"
       ],
       "settings": {
-        "title": "Choisir sa forme"
+        "title": "Choisissez votre forme"
       }
     },
-    "boite": {
-      "type": "box-contents",
+    "essai": {
+      "type": "shade-picker",
+      "settings": {
+        "title": "Essayez-les sur la main",
+        "text": "Touchez un modèle, il se pose. Changez aussi le teint.",
+        "limit": 24,
+        "base": "ewxs-066"
+      }
+    },
+    "longueur": {
+      "type": "choose-cards",
       "blocks": {
-        "element-1": {
-          "type": "element",
+        "c1": {
+          "type": "carte",
           "settings": {
-            "title": "32 ongles",
-            "text": "En 15 à 16 tailles, pour chaque doigt des deux mains."
+            "title": "Courte",
+            "text": "La capsule dépasse à peine le doigt.",
+            "nails": "ewxs-133,ewsa-164,ewso-080",
+            "background": "#f5f3ef",
+            "rows": "Formes | Amande, ovale, carré, squoval\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
+            "button": "Voir les sets courts",
+            "link": "/collections/all/longueur-courte"
           }
         },
-        "element-2": {
-          "type": "element",
+        "c2": {
+          "type": "carte",
           "settings": {
-            "title": "Colle gel et adhésifs",
-            "text": "Deux façons de poser le même set, au choix."
-          }
-        },
-        "element-3": {
-          "type": "element",
-          "settings": {
-            "title": "Lime et bâtonnet",
-            "text": "Pour ajuster le bord et repousser les cuticules."
-          }
-        },
-        "element-4": {
-          "type": "element",
-          "settings": {
-            "title": "Lingette",
-            "text": "Pour dégraisser l’ongle avant la pose."
-          }
-        },
-        "element-5": {
-          "type": "element",
-          "settings": {
-            "title": "Boîte rigide transparente",
-            "text": "Pour voir la teinte et ranger les ongles restants."
+            "title": "Moyenne",
+            "text": "La forme se voit mieux. Comptez un temps d’habitude pour les gestes fins.",
+            "nails": "ewma-099,ewma-101,ewma-102",
+            "background": "#f5f3ef",
+            "rows": "Formes | Amande\nOngles par set | 32\nTailles | 15 à 16\nLampe UV | Non",
+            "button": "Voir les sets moyens",
+            "link": "/collections/all/longueur-moyenne"
           }
         }
       },
       "block_order": [
-        "element-1",
-        "element-2",
-        "element-3",
-        "element-4",
-        "element-5"
+        "c1",
+        "c2"
       ],
       "settings": {
-        "title": "Tout est dans la boîte",
-        "photo": "ewsa-006"
+        "title": "Quelle longueur vous va ?",
+        "text": "Le même kit de pose dans les deux cas. Seule la longueur change."
+      }
+    },
+    "clientes": {
+      "type": "social-proof",
+      "blocks": {
+        "vignette-1": {
+          "type": "vignette",
+          "settings": {}
+        },
+        "vignette-2": {
+          "type": "vignette",
+          "settings": {}
+        },
+        "vignette-3": {
+          "type": "vignette",
+          "settings": {}
+        },
+        "vignette-4": {
+          "type": "vignette",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vignette-1",
+        "vignette-2",
+        "vignette-3",
+        "vignette-4"
+      ],
+      "settings": {
+        "title": "Posés par nos clientes",
+        "text": "Photos envoyées et publiées avec leur accord."
+      }
+    },
+    "chromes": {
+      "type": "spotlight",
+      "settings": {
+        "photo": "ewso-083",
+        "title": "Les reflets chromés",
+        "text": "La couleur change quand la main bouge.",
+        "tag": "finition-chrome",
+        "button": "Voir les chromés",
+        "link": "/collections/all/finition-chrome"
+      }
+    },
+    "garantie": {
+      "type": "guarantee",
+      "settings": {
+        "title": "14 jours pour changer d’avis",
+        "text": "<p>Vous pouvez nous renvoyer un set non ouvert dans les 14 jours après la livraison.</p>",
+        "link_label": "Lire les conditions de retour",
+        "link": "/policies/refund-policy"
       }
     },
     "pose": {
@@ -160,127 +265,8 @@
       ],
       "settings": {
         "title": "La pose, en quatre gestes",
-        "photo": "ewma-101",
+        "photo": "",
         "base": "ewxs-066"
-      }
-    },
-    "presse": {
-      "type": "press-marquee",
-      "disabled": true,
-      "settings": {
-        "title": "Ils ont parlé de nous"
-      }
-    },
-    "promo": {
-      "type": "promo-banner",
-      "settings": {
-        "veil": 50,
-        "dates": "Du [date] au [date]",
-        "title": "Offre de lancement : [remise à confirmer] sur le premier set",
-        "label_1": "Voir les sets concernés",
-        "link_1": "/collections/all",
-        "label_2": "Lire les conditions",
-        "link_2": "/policies/terms-of-service"
-      },
-      "disabled": true
-    },
-    "clientes": {
-      "type": "social-proof",
-      "blocks": {
-        "vignette-1": {
-          "type": "vignette",
-          "settings": {}
-        },
-        "vignette-2": {
-          "type": "vignette",
-          "settings": {}
-        },
-        "vignette-3": {
-          "type": "vignette",
-          "settings": {}
-        },
-        "vignette-4": {
-          "type": "vignette",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "vignette-1",
-        "vignette-2",
-        "vignette-3",
-        "vignette-4"
-      ],
-      "settings": {
-        "title": "Posés par nos clientes",
-        "text": "Photos envoyées et publiées avec leur accord."
-      }
-    },
-    "comparaison": {
-      "type": "comparison",
-      "blocks": {
-        "ligne-1": {
-          "type": "ligne",
-          "settings": {
-            "label": "Durée de pose",
-            "value_1": "[à confirmer]",
-            "value_2": "[à confirmer]"
-          }
-        },
-        "ligne-2": {
-          "type": "ligne",
-          "settings": {
-            "label": "Durée de tenue",
-            "value_1": "[à confirmer]",
-            "value_2": "[à confirmer]"
-          }
-        },
-        "ligne-3": {
-          "type": "ligne",
-          "settings": {
-            "label": "Réutilisable",
-            "value_1": "[à confirmer]",
-            "value_2": "[à confirmer]"
-          }
-        },
-        "ligne-4": {
-          "type": "ligne",
-          "settings": {
-            "label": "Lampe nécessaire",
-            "value_1": "[à confirmer]",
-            "value_2": "[à confirmer]"
-          }
-        }
-      },
-      "block_order": [
-        "ligne-1",
-        "ligne-2",
-        "ligne-3",
-        "ligne-4"
-      ],
-      "settings": {
-        "title": "Autocollants ou colle liquide",
-        "text": "<p>Deux façons de poser le même set. Les valeurs entre crochets attendent la fin de nos tests.</p>",
-        "column_1": "Kit autocollants",
-        "column_2": "Kit colle liquide"
-      },
-      "disabled": true
-    },
-    "garantie": {
-      "type": "guarantee",
-      "settings": {
-        "title": "Un set arrive abîmé, vous nous envoyez une photo",
-        "text": "<p>Écrivez-nous sous [X] jours avec votre numéro de commande et une photo du set. [Remplacement ou remboursement : engagement à confirmer.]</p>",
-        "link_label": "Lire les conditions de la garantie",
-        "link": "/policies/refund-policy"
-      },
-      "disabled": true
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "settings": {
-        "title": "Recevez les nouvelles teintes en premier",
-        "text": "<p>Un e-mail quand un nouveau numéro rejoint le nuancier.</p>",
-        "consent": "Désinscription possible à tout moment, depuis chaque e-mail."
       }
     },
     "texte": {
@@ -318,38 +304,29 @@
         "intro": "<p>Un faux ongle à coller est une capsule déjà mise en forme et colorée. Trois choix comptent : la forme, la longueur et la largeur de la capsule.</p>"
       }
     },
-    "roue": {
-      "type": "nail-wheel",
+    "newsletter": {
+      "type": "newsletter",
       "settings": {
-        "title": "Faites tourner le nuancier",
-        "text": "Lancez la roue. Là où elle s’arrête, les ongles se posent.",
-        "photo": "ewso-083"
-      }
-    },
-    "duel": {
-      "type": "nail-compare",
-      "settings": {
-        "title": "Vous hésitez entre deux ?",
-        "text": "Choisissez deux modèles et glissez la ligne sur la main.",
-        "left": "ewsa-159",
-        "right": "ewsa-006"
+        "title": "Recevez les nouvelles teintes en premier",
+        "text": "<p>Un e-mail quand un nouveau numéro rejoint le nuancier.</p>",
+        "consent": "Désinscription possible à tout moment, depuis chaque e-mail."
       }
     }
   },
   "order": [
-    "nuancier",
-    "roue",
-    "selection",
-    "duel",
-    "formes",
-    "boite",
-    "pose",
+    "diapo",
+    "phrase",
     "presse",
-    "promo",
+    "sets",
+    "french",
+    "formes",
+    "essai",
+    "longueur",
     "clientes",
-    "comparaison",
+    "chromes",
     "garantie",
-    "newsletter",
-    "texte"
+    "pose",
+    "texte",
+    "newsletter"
   ]
 }

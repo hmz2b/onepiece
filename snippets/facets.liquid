@@ -4,8 +4,8 @@
 {% enddoc %}
 {%- for filter in results.filters -%}
   {%- assign filter_id = filter.param_name | handleize -%}
-  <details class="facet" id="filtre-{{ filter_id }}"{% if forloop.index <= 3 or filter.active_values.size > 0 %} open{% endif %}>
-    <summary>{{ filter.label }}{% render 'icon', name: 'down', px: 16 %}</summary>
+  <details class="facet" name="filtres" id="filtre-{{ filter_id }}">
+    <summary>{{ filter.label }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}{% render 'icon', name: 'down', px: 16 %}</summary>
     <div class="facet__body">
       {%- case filter.type -%}
         {%- when 'price_range' -%}

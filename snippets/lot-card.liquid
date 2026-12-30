@@ -1,0 +1,16 @@
+{% doc %}
+  Carte « Composer un lot », placée parmi les produits.
+{% enddoc %}
+{%- assign nails = 'ewsa-164,ewsa-006,ewma-101,ewso-080,ewso-085,ewsa-159' | split: ',' -%}
+<article class="card card--lot">
+  <div class="card__media">
+    <span class="six">
+      {%- for nail in nails -%}<img src="{{ nail | prepend: 'pose-' | append: '-o.webp' | asset_url }}" width="260" height="460" alt="" loading="lazy">{%- endfor -%}
+    </span>
+    {%- if settings.lot_active -%}<span class="badge badge--accent">{{ 'lot.up_to' | t: percent: settings.lot_6 }}</span>{%- endif -%}
+  </div>
+  <div class="card__meta"><span>{{ 'lot.sizes' | t }}</span></div>
+  <h3 class="card__title"><a href="{% render 'lot-url' %}">{{ 'lot.make' | t }}</a></h3>
+  <p class="card__text">{{ 'lot.pick' | t }}</p>
+  <div class="card__foot"><span class="btn btn--accent card__add" aria-hidden="true">{{ 'lot.start' | t }}</span></div>
+</article>

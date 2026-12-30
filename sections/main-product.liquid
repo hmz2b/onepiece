@@ -2,12 +2,31 @@
 {%- assign skip = 0 -%}
 {%- if photo != blank -%}{%- assign skip = 2 -%}{%- endif -%}
 <product-info class="product wrap" data-url="{{ product.url }}" data-section="{{ section.id }}" data-history>
+  <nav class="crumbs crumbs--product small" aria-label="{{ 'general.breadcrumb' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span aria-hidden="true">/</span>
+    <a href="{{ routes.all_products_collection_url }}">{{ 'collection.all' | t }}</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{ product.title }}</span>
+  </nav>
+  <div class="show">
+  <div class="thumbs js-only" role="group" aria-label="{{ 'product.gallery' | t }}">
+    {%- if photo != blank -%}
+      <button type="button" data-thumb="0" aria-current="true" aria-label="{{ 'product.photo_worn' | t }}">{% render 'visual', photo: photo, alt: '', sizes: '80px' %}</button>
+      <button type="button" data-thumb="1" aria-label="{{ 'product.photo_set' | t }}">{% render 'visual', photo: photo, kind: 'set', alt: '' %}</button>
+      <button type="button" data-thumb="2" aria-label="{{ 'product.photo_close' | t }}">{% render 'visual', photo: photo, kind: 'detail', alt: '' %}</button>
+    {%- endif -%}
+    {%- for media in product.media offset: skip -%}
+      {%- assign place = forloop.index0 -%}
+      {%- if photo != blank -%}{%- assign place = place | plus: 3 -%}{%- endif -%}
+      <button type="button" data-thumb="{{ place }}"{% if place == 0 %} aria-current="true"{% endif %} aria-label="{{ 'product.photo_n' | t: number: place }}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '80px', alt: '' }}</button>
+    {%- endfor -%}
+  </div>
   <div class="gallery" role="region" aria-label="{{ 'product.gallery' | t }}" data-gallery tabindex="0">
     {%- if photo != blank -%}
       <div class="gallery__item gallery__item--hand">
-        <div class="hand" data-hand>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
+        <div class="hand" data-hand>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
         {% render 'tone-picker', class: 'tones--stage' %}
       </div>
+      <div class="gallery__item">{% render 'visual', photo: photo, kind: 'set', alt: '' %}</div>
       <div class="gallery__item">{% render 'visual', photo: photo, kind: 'detail', alt: '' %}</div>
     {%- endif -%}
     {%- for media in product.media offset: skip -%}
@@ -35,6 +54,7 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
+  </div>
 
   <div class="product__info">
     <div class="product__top">
@@ -47,9 +67,26 @@
     {%- if short_text == blank -%}{%- assign short_text = product.description | split: '</p>' | first | strip_html -%}{%- endif -%}
     {%- if short_text != blank -%}<p class="muted">{{ short_text }}</p>{%- endif -%}
 
-    {% render 'siblings', product: product %}
+    {%- assign checks = section.settings.checks | newline_to_br | strip_newlines | split: '<br />' -%}
+    <ul class="checks" role="list">{%- for check in checks -%}<li>{% render 'icon', name: 'check', px: 18 %}{{ check }}</li>{%- endfor -%}</ul>
 
-    {% render 'product-buy', product: product, section_id: section.id, dynamic_checkout: section.settings.dynamic_checkout %}
+    {% render 'siblings', product: product %}
+    {%- if settings.size_guide_url != blank or section.settings.guide_label != blank -%}
+      <p class="hint"><span>{{ section.settings.guide_text }}</span><a href="{{ settings.size_guide_url | default: '/pages/guide-des-tailles' }}">{{ section.settings.guide_label }}</a></p>
+    {%- endif -%}
+
+    {% render 'product-buy', product: product, section_id: section.id, dynamic_checkout: section.settings.dynamic_checkout, full: true %}
+
+    {%- if settings.lot_active -%}
+      <a class="ladder" href="{% render 'lot-url' %}" aria-label="{{ 'lot.make' | t }}">
+        {%- assign tiers = '3,4,6' | split: ',' -%}
+        {%- for tier in tiers -%}{%- assign key = 'lot_' | append: tier -%}{%- assign size = tier | plus: 0 -%}<span><strong>{{ 'lot.sets' | t: count: size }}</strong><span>{{ 'product.discount' | t: percent: settings[key] }}</span></span>{%- endfor -%}
+      </a>
+    {%- endif -%}
+    {%- assign trust = section.settings.trust | newline_to_br | strip_newlines | split: '<br />' -%}
+    <ul class="trust" role="list">
+      {%- for row in trust -%}{%- assign parts = row | split: '|' -%}<li><strong>{{ parts[0] | strip }}</strong><span>{{ parts[1] | strip }}</span></li>{%- endfor -%}
+    </ul>
 
     <div class="accordions">
       {%- if product.description != blank and section.settings.show_description -%}
@@ -81,6 +118,10 @@
 {
   "name": "Fiche produit",
   "settings": [
+    { "type": "textarea", "id": "checks", "label": "Points forts", "default": "32 ongles, en 15 à 16 tailles\nColle gel et adhésifs fournis\nSans lampe ni vernis" },
+    { "type": "textarea", "id": "trust", "label": "Réassurance", "default": "Livraison offerte | dès 49 €\n14 jours | pour changer d’avis\nPaiement | sécurisé", "info": "Trois lignes : Titre | précision. À accorder avec vos conditions." },
+    { "type": "text", "id": "guide_text", "label": "Question sur la taille", "default": "Un doute sur la taille ?" },
+    { "type": "text", "id": "guide_label", "label": "Lien du guide", "default": "Trouver la mienne" },
     { "type": "checkbox", "id": "dynamic_checkout", "label": "Boutons de paiement rapide", "default": false, "info": "Shop Pay, PayPal, etc. Leur couleur est imposée par chaque service." },
     { "type": "checkbox", "id": "show_description", "label": "Afficher la description", "default": true },
     { "type": "text", "id": "description_title", "label": "Titre de la description", "default": "Description" }

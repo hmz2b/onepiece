@@ -1,4 +1,4 @@
-<section class="newsletter section" id="newsletter">
+<section class="band newsletter section" id="newsletter">
   <div class="wrap newsletter__inner">
     <div>
       <h2 class="h2">{{ section.settings.title }}</h2>
@@ -12,7 +12,7 @@
         <label for="email-{{ section.id }}">{{ 'newsletter.email' | t }}</label>
         <div class="newsletter__row">
           <input id="email-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" placeholder="{{ 'newsletter.placeholder' | t }}" required{% if form.errors %} aria-invalid="true" aria-describedby="erreur-{{ section.id }}"{% endif %}>
-          <button type="submit" class="btn btn--secondary">{{ 'newsletter.submit' | t }}</button>
+          <button type="submit" class="btn btn--line">{{ 'newsletter.submit' | t }}</button>
         </div>
         {%- if form.errors -%}<p class="form-error" id="erreur-{{ section.id }}" role="alert">{{ form.errors.messages.email | default: form.errors.messages.form }}</p>{%- endif -%}
         <p class="small muted">

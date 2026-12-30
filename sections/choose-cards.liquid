@@ -1,0 +1,60 @@
+<section class="section wrap choose">
+  <div class="choose__head">
+    <h2 class="h2">{{ section.settings.title }}</h2>
+    {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+  <div class="choose__grid">
+    {%- for block in section.blocks -%}
+      <article class="choice-card" {{ block.shopify_attributes }}>
+        <div class="choice-card__media" style="background: {{ block.settings.background }}">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 50vw, 100vw' }}
+          {%- else -%}
+            {% render 'nail-fan', refs: block.settings.nails %}
+          {%- endif -%}
+        </div>
+        <div class="choice-card__body">
+          <h3 class="h3 serif">{{ block.settings.title }}</h3>
+          <p class="muted">{{ block.settings.text }}</p>
+          <dl class="specs">
+            {%- assign rows = block.settings.rows | newline_to_br | strip_newlines | split: '<br />' -%}
+            {%- for row in rows -%}
+              {%- assign parts = row | split: '|' -%}
+              {%- if parts.size > 1 -%}<div><dt>{{ parts[0] | strip }}</dt><dd>{{ parts[1] | strip }}</dd></div>{%- endif -%}
+            {%- endfor -%}
+          </dl>
+          <a class="btn btn--primary btn--full" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button }}{% render 'icon', name: 'arrow', px: 18 %}</a>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Deux cartes pour choisir",
+  "max_blocks": 3,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Quelle longueur vous va ?" },
+    { "type": "text", "id": "text", "label": "Phrase", "default": "Le même kit de pose dans les deux cas. Seule la longueur change." }
+  ],
+  "blocks": [
+    {
+      "type": "carte",
+      "name": "Carte",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "nails", "label": "Ongles montrés sans photo", "default": "ewxs-133,ewsa-164,ewso-080" },
+        { "type": "color", "id": "background", "label": "Fond", "default": "#f5f3ef" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Courte" },
+        { "type": "textarea", "id": "text", "label": "Texte", "default": "La capsule dépasse à peine le doigt." },
+        { "type": "textarea", "id": "rows", "label": "Lignes", "default": "Lampe UV | Non", "info": "Une ligne par critère : Libellé | valeur. Uniquement des faits vérifiés." },
+        { "type": "text", "id": "button", "label": "Bouton", "default": "Voir les sets" },
+        { "type": "url", "id": "link", "label": "Lien" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Deux cartes pour choisir", "blocks": [{ "type": "carte" }, { "type": "carte" }] }]
+}
+{% endschema %}

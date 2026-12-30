@@ -1,0 +1,71 @@
+{%- assign collection = section.settings.collection -%}
+{%- assign groups = 'uni,french,effet' | split: ',' -%}
+<tab-row class="section tabbed" role="region" aria-labelledby="titre-{{ section.id }}">
+  <div class="wrap section__head">
+    <div>
+      <h2 class="h2" id="titre-{{ section.id }}">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="muted">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+    {%- assign all_url = collection.url | default: routes.all_products_collection_url -%}
+    <a class="line-link" href="{{ all_url }}">{{ section.settings.link_label }}</a>
+  </div>
+  <div class="wrap js-only">
+    <div class="segments" role="group" aria-label="{{ section.settings.title | escape }}">
+      {%- for group in groups -%}
+        {%- assign key = 'tabs.' | append: group -%}
+        <button type="button" class="segment" data-tab="{{ group }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ key | t }}</button>
+      {%- endfor -%}
+    </div>
+  </div>
+  <card-row class="row">
+    <ul class="row__track" role="list" data-track>
+      <li>{% render 'lot-card' %}</li>
+      {%- if collection.products_count > 0 -%}
+        {%- for product in collection.products limit: 36 -%}
+          {%- liquid
+            assign group = 'effet'
+            if product.tags contains 'finition-brillant'
+              assign group = 'uni'
+            elsif product.tags contains 'finition-french'
+              assign group = 'french'
+            endif
+          -%}
+          <li data-group="{{ group }}">{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
+        {%- assign rows = catalogue | split: '~' -%}
+        {%- for row in rows -%}
+          {%- liquid
+            assign c = row | split: '|'
+            assign group = 'effet'
+            if c[6] == 'Brillant'
+              assign group = 'uni'
+            elsif c[6] == 'French'
+              assign group = 'french'
+            endif
+          -%}
+          <li data-group="{{ group }}">{% render 'product-card-example', row: row %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    <div class="row__nav wrap" data-nav>
+      <button type="button" class="icon-btn icon-btn--line" data-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'left' %}</button>
+      <button type="button" class="icon-btn icon-btn--line" data-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'right' %}</button>
+    </div>
+  </card-row>
+</tab-row>
+
+{% schema %}
+{
+  "name": "Produits par onglets",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Les onglets lisent l’étiquette finition-xxx : brillant, french, puis tout le reste." },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Nos sets" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre", "default": "32 ongles et le kit de pose dans chaque set." },
+    { "type": "text", "id": "link_label", "label": "Lien", "default": "Tout voir" }
+  ],
+  "presets": [{ "name": "Produits par onglets" }]
+}
+{% endschema %}

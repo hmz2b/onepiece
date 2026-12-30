@@ -1,0 +1,55 @@
+{%- assign tag = section.settings.tag -%}
+<section class="spot">
+  <div class="spot__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw' }}
+    {%- else -%}
+      {% render 'visual', photo: section.settings.photo, kind: 'detail', alt: '', sizes: '(min-width: 990px) 50vw, 100vw' %}
+    {%- endif -%}
+  </div>
+  <div class="spot__panel">
+    <h2 class="h2">{{ section.settings.title }}</h2>
+    {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
+    <ul class="spot__list" role="list">
+      {%- assign shown = 0 -%}
+      {%- for product in collections.all.products -%}
+        {%- if product.tags contains tag and shown < 3 -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign parts = product.title | split: ', ' -%}
+          <li><a href="{{ product.url }}"><span class="spot__item">{% render 'visual', product: product, kind: 'set', sizes: '200px' %}</span>{{ parts[0] }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if shown == 0 -%}
+        {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
+        {%- assign rows = catalogue | split: '~' -%}
+        {%- for row in rows -%}
+          {%- assign c = row | split: '|' -%}
+          {%- assign finish = c[6] | handleize | prepend: 'finition-' -%}
+          {%- if finish == tag and shown < 3 -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- assign parts = c[3] | split: ', ' -%}
+            <li><span class="spot__item">{% render 'visual', photo: c[1], kind: 'set', alt: '' %}</span>{{ parts[0] }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    <a class="line-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Mise en avant",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "1600 x 1600 px. Des mains, ongles posés." },
+    { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewso-083" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Les reflets chromés" },
+    { "type": "text", "id": "text", "label": "Phrase", "default": "La couleur change quand la main bouge." },
+    { "type": "text", "id": "tag", "label": "Étiquette des produits montrés", "default": "finition-chrome", "info": "Les trois premiers produits qui portent cette étiquette." },
+    { "type": "text", "id": "button", "label": "Lien", "default": "Voir les chromés" },
+    { "type": "url", "id": "link", "label": "Adresse" }
+  ],
+  "presets": [{ "name": "Mise en avant" }]
+}
+{% endschema %}

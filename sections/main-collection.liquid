@@ -20,22 +20,57 @@
     endif
   endfor
 -%}
-<div class="page-head wrap">
-  <div class="page-head__row">
+{%- liquid
+  assign nails = 'ewsa-164,ewsa-006,ewso-080,ewma-101,ewxs-133'
+  assign lead = ''
+  case picked
+    when 'forme-amande'
+      assign nails = 'ewsa-164,ewma-101,ewsa-006,ewma-102,ewsa-024'
+      assign lead = 'collection.lead_amande' | t
+    when 'forme-ovale'
+      assign nails = 'ewso-080,ewso-085,ewso-083,ewso-084,ewso-082'
+      assign lead = 'collection.lead_ovale' | t
+    when 'forme-carre'
+      assign nails = 'ewss-029,ewss-031d,ewss-032d'
+      assign lead = 'collection.lead_carre' | t
+    when 'forme-squoval'
+      assign nails = 'ewxs-066,ewxs-133,ewxs-131,ewxs-128'
+      assign lead = 'collection.lead_squoval' | t
+    when blank
+      assign lead = 'collection.lead_all' | t
+  endcase
+-%}
+<div class="cover band" data-overlay>
+  {%- if collection.image != blank and picked == blank -%}
+    {{ collection.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'cover__img', alt: '' }}
+  {%- else -%}
+    {% render 'nail-fan', refs: nails, loading: 'eager' %}
+  {%- endif -%}
+  <div class="cover__in wrap">
+    <nav class="crumbs small" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ heading }}</span></nav>
     <h1 class="h1">{{ heading }}</h1>
-    {%- if settings.theme_photos -%}{% render 'tone-picker' %}{%- endif -%}
+    {%- if collection.description != blank and picked == blank -%}<div class="rte cover__lead">{{ collection.description }}</div>
+    {%- elsif lead != blank -%}<p class="cover__lead">{{ lead }}</p>{%- endif -%}
+    <nav class="shapes" aria-label="{{ 'picker.shapes' | t }}">
+      <a class="tab" href="{{ collection.url }}"{% if picked == blank %} aria-current="page"{% endif %}>{{ 'picker.all' | t }}</a>
+      {%- for name in names -%}
+        {%- assign shape_tag = name | handleize | prepend: 'forme-' -%}
+        <a class="tab" href="{{ collection.url }}/{{ shape_tag }}"{% if picked == shape_tag %} aria-current="page"{% endif %}>{{ name }}</a>
+      {%- endfor -%}
+    </nav>
   </div>
-  {%- if collection.description != blank -%}<div class="rte muted">{{ collection.description }}</div>{%- endif -%}
 </div>
 {%- paginate collection.products by section.settings.per_page -%}
-<nav class="wrap shapes" aria-label="{{ 'picker.shapes' | t }}">
-  <a class="tab" href="{{ collection.url }}"{% if picked == blank %} aria-current="page"{% endif %}>{{ 'picker.all' | t }}</a>
-  {%- for name in names -%}
-    {%- assign shape_tag = name | handleize | prepend: 'forme-' -%}
-    <a class="tab" href="{{ collection.url }}/{{ shape_tag }}"{% if picked == shape_tag %} aria-current="page"{% endif %}>{{ name }}</a>
-  {%- endfor -%}
-</nav>
 <facet-results data-section="{{ section.id }}" data-url="{{ base_url }}">
+  {%- if settings.theme_photos -%}
+    <div class="viewbar wrap js-only">
+      <div class="segments" role="group" aria-label="{{ 'collection.view' | t }}">
+        <button type="button" class="segment" data-view="set" aria-pressed="true">{{ 'collection.view_set' | t }}</button>
+        <button type="button" class="segment" data-view="worn" aria-pressed="false">{{ 'collection.view_worn' | t }}</button>
+      </div>
+      {% render 'tone-picker' %}
+    </div>
+  {%- endif -%}
   <div class="listing wrap{% if collection.filters.size == 0 and request.design_mode == false %} listing--plain{% endif %}">
     <aside class="facets" id="filtres-{{ section.id }}" popover aria-label="{{ 'collection.filters' | t }}">
       <div class="drawer__head facets__head">
@@ -88,6 +123,7 @@
       {%- endif -%}
       {%- if collection.products.size > 0 -%}
         <ul class="grid" role="list">
+          {%- if paginate.current_page == 1 and active == 0 -%}<li>{% render 'lot-card' %}</li>{%- endif -%}
           {%- for product in collection.products -%}
             <li>
               {%- if forloop.index <= 4 -%}

@@ -3,6 +3,7 @@
   @param {product} product
   @param {string} section_id
   @param {boolean} [dynamic_checkout]
+  @param {boolean} [full] - Fiche produit : lot, réassurance et barre d'achat
 {% enddoc %}
 {%- liquid
   assign variant = product.selected_or_first_available_variant
@@ -19,7 +20,7 @@
 -%}
 <div class="buy" data-swap data-variant="{% if exists %}{{ variant.id }}{% endif %}" data-media="{{ featured_media_id }}">
   {% render 'price', product: product, variant: variant %}
-  {%- if cart.taxes_included -%}<p class="small muted">{{ 'product.taxes' | t }}</p>{%- endif -%}
+  {%- if cart.taxes_included -%}<p class="small muted">{{ 'product.taxes' | t }}{% if full and settings.free_shipping > 0 %}{%- assign free = settings.free_shipping | times: 100 | money_without_trailing_zeros %} {{ 'product.free_shipping' | t: amount: free }}{% endif %}</p>{%- endif -%}
 
   {%- unless product.has_only_default_variant -%}
     {%- for option in product.options_with_values -%}
@@ -51,25 +52,39 @@
     {%- endfor -%}
   {%- endunless -%}
 
-  {%- form 'product', product, class: 'buy__form', data-ajax-cart: 'true' -%}
+  {%- assign form_id = section_id | prepend: 'achat-' -%}
+  {%- form 'product', product, class: 'buy__form', id: form_id, data-ajax-cart: 'true' -%}
     <input type="hidden" name="id" value="{{ variant.id }}">
     <div class="buy__row">
-      <div class="stepper">
+      {%- unless full -%}<div class="stepper">
         <button type="button" data-step="-1" aria-label="{{ 'product.decrease' | t }}">{% render 'icon', name: 'minus', px: 16 %}</button>
         <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'product.quantity' | t }}">
         <button type="button" data-step="1" aria-label="{{ 'product.increase' | t }}">{% render 'icon', name: 'plus', px: 16 %}</button>
-      </div>
+      </div>{%- endunless -%}
       <button type="submit" class="btn btn--primary buy__submit"{% unless exists and variant.available %} disabled{% endunless %}>
         {%- if exists == false -%}
           {{ 'product.unavailable' | t }}
         {%- elsif variant.available == false -%}
           {{ 'product.sold_out' | t }}
         {%- else -%}
-          {{ 'product.add_to_cart' | t }}
+          {{ 'product.add_to_cart' | t }}{% if full %}<span class="buy__sum tnum">{{ variant.price | money }}</span>{% endif %}
         {%- endif -%}
       </button>
     </div>
     <p class="form-error" role="alert" data-error hidden></p>
     {%- if dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
   {%- endform -%}
+  {%- if full -%}
+    <div class="either"><span>{{ 'lot.or' | t }}</span></div>
+    <a class="btn btn--accent btn--large buy__lot" href="{% render 'lot-url' %}">{{ 'lot.make' | t }}{% if settings.lot_active %}<span class="buy__sum">{{ 'lot.up_to' | t: percent: settings.lot_6 }}</span>{% endif %}</a>
+    <div class="buybar" data-buybar inert>
+      <div class="buybar__in wrap">
+        <span class="buybar__media">{% render 'visual', product: product, kind: 'mini', alt: '', sizes: '48px' %}</span>
+        <span class="buybar__name">{{ product.title }}</span>
+        <button type="submit" form="{{ form_id }}" class="btn btn--primary"{% unless exists and variant.available %} disabled{% endunless %}>
+          {%- if exists and variant.available -%}{{ 'product.add_to_cart' | t }}<span class="buy__sum tnum">{{ variant.price | money }}</span>{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
 </div>

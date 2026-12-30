@@ -1,6 +1,7 @@
 <header class="header">
   <div class="header__left">
     <button type="button" class="icon-btn" data-open-dialog="menu" aria-haspopup="dialog" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    <nav class="header__nav" aria-label="{{ 'general.shortcuts' | t }}">{% render 'link-list', lines: section.settings.quick %}</nav>
   </div>
   <a class="brand" href="{{ routes.root_url }}">
     {%- if settings.logo != blank -%}
@@ -28,6 +29,9 @@
       <span class="count tnum" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
     </a>
   </div>
+  {%- if template.name == 'index' and section.settings.quick != blank -%}
+    <nav class="header__chips" aria-label="{{ 'general.shortcuts' | t }}">{% render 'link-list', lines: section.settings.quick %}</nav>
+  {%- endif -%}
 </header>
 
 <dialog class="menu" id="menu" aria-label="{{ 'general.menu' | t }}">
@@ -80,7 +84,8 @@
   "enabled_on": { "groups": ["header"] },
   "settings": [
     { "type": "paragraph", "content": "Le nom et le logo se règlent dans Paramètres du thème > Marque et logo." },
-    { "type": "link_list", "id": "menu", "label": "Menu sous les colonnes", "default": "main-menu" }
+    { "type": "link_list", "id": "menu", "label": "Menu sous les colonnes", "default": "main-menu" },
+    { "type": "textarea", "id": "quick", "label": "Raccourcis visibles", "info": "Un lien par ligne : Libellé | /collections/all. Dans l’en-tête sur ordinateur, sous l’en-tête de l’accueil sur mobile." }
   ],
   "blocks": [
     {

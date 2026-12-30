@@ -84,6 +84,27 @@
     }
   };
 
+  // Plusieurs articles d'un coup : la page « Composer un lot ».
+  window.Boutique = {
+    async addItems(items, button, scope) {
+      if (button.getAttribute('aria-busy') === 'true') return false;
+      button.setAttribute('aria-busy', 'true');
+      showError(scope, '');
+      try {
+        const data = await postCart(config.cartAdd, { items, sections: cartSections() });
+        paintCart(data.sections);
+        announce(config.added);
+        openDialog('panier');
+        return true;
+      } catch (error) {
+        showError(scope, error.text || config.error);
+        return false;
+      } finally {
+        button.removeAttribute('aria-busy');
+      }
+    },
+  };
+
   let cartQueue = Promise.resolve();
   const changeLine = (line, quantity, scope) => {
     cartQueue = cartQueue.then(async () => {
@@ -286,6 +307,41 @@
     disconnectedCallback() { this.observer?.disconnect(); }
   });
 
+  /* Onglets au-dessus d'une rangée ; la carte du lot reste toujours en tête */
+  define('tab-row', class extends HTMLElement {
+    connectedCallback() {
+      // Un onglet sans produit disparaît ; avec un seul onglet, la barre aussi.
+      const tabs = $$('[data-tab]', this).filter((tab) => {
+        tab.hidden = !$(`[data-group="${tab.dataset.tab}"]`, this);
+        return !tab.hidden;
+      });
+      if (tabs.length < 2) $('.segments', this).hidden = true;
+      const show = (tab) => {
+        tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+        $$('[data-group]', this).forEach((item) => { item.hidden = item.dataset.group !== tab.dataset.tab; });
+        const track = $('[data-track]', this);
+        track.scrollLeft = 0;
+        track.dispatchEvent(new Event('scroll'));
+      };
+      tabs.forEach((tab) => tab.addEventListener('click', () => show(tab)));
+      if (tabs[0]) show(tabs[0]);
+    }
+  });
+
+  /* L'en-tête est posé sur la bannière, puis devient opaque au défilement */
+  const header = $('.header');
+  if (header && $('[data-overlay]')) {
+    const settle = () => header.classList.toggle('is-stuck', scrollY > 60);
+    addEventListener('scroll', settle, { passive: true });
+    settle();
+  }
+
+  /* Un filtre ouvert se referme au clic à côté, sur ordinateur */
+  document.addEventListener('click', (event) => {
+    if (!matchMedia('(min-width: 990px)').matches) return;
+    $$('.facet[open]').forEach((facet) => { if (!facet.contains(event.target)) facet.open = false; });
+  });
+
   define('show-more', class extends HTMLElement {
     connectedCallback() {
       const button = $('button', this);
@@ -385,6 +441,34 @@
         event.preventDefault();
         if (!link.hasAttribute('aria-current')) this.swapProduct(link);
       });
+      this.watchGallery();
+      this.watchBuy();
+    }
+    disconnectedCallback() { this.buyWatch?.disconnect(); }
+    watchGallery() {
+      const gallery = $('[data-gallery]', this);
+      const thumbs = $$('[data-thumb]', this);
+      if (!gallery || thumbs.length < 2) return;
+      const mark = () => {
+        const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+        thumbs.forEach((thumb, position) => (position === index ? thumb.setAttribute('aria-current', 'true') : thumb.removeAttribute('aria-current')));
+      };
+      gallery.addEventListener('scroll', mark, { passive: true });
+      thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => gallery.scrollTo({ left: index * gallery.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' })));
+    }
+    // La barre d'achat remplace le bouton dès qu'il n'est plus à l'écran.
+    watchBuy() {
+      this.buyWatch?.disconnect();
+      const button = $('.buy__submit', this);
+      const bar = $('[data-buybar]', this);
+      if (!button || !bar) return;
+      this.buyWatch = new IntersectionObserver(([entry]) => {
+        const away = !entry.isIntersecting;
+        bar.classList.toggle('is-on', away);
+        bar.inert = !away;
+        document.body.classList.toggle('has-buybar', away);
+      });
+      this.buyWatch.observe(button);
     }
     // Autre teinte : on remplace la fiche sur place, la main ne bouge pas.
     async swapProduct(link) {
@@ -434,6 +518,7 @@
         const source = $('[data-swap]', page);
         swap(block, source);
         block.dataset.variant = source.dataset.variant;
+        this.watchBuy();
         if (quantity) $('[name="quantity"]', block).value = quantity;
         const photo = $('.quick__media', page);
         if (photo && $('.quick__media', this)) $('.quick__media', this).innerHTML = photo.innerHTML;
@@ -483,6 +568,12 @@
       form.addEventListener('submit', (event) => { event.preventDefault(); this.applyForm(form); });
       this.addEventListener('change', (event) => { if (event.target.form === form) this.applyForm(form); });
       this.addEventListener('click', (event) => {
+        const view = event.target.closest('[data-view]');
+        if (view) {
+          $$('[data-view]', this).forEach((other) => other.setAttribute('aria-pressed', String(other === view)));
+          this.classList.toggle('is-worn', view.dataset.view === 'worn');
+          return;
+        }
         const link = event.target.closest('.chips a');
         if (!link || event.metaKey || event.ctrlKey) return;
         event.preventDefault();

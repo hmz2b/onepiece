@@ -3,16 +3,17 @@
   @param {string} row - Ligne de snippets/catalogue.liquid
 {% enddoc %}
 {%- assign c = row | split: '|' -%}
+{%- assign parts = c[3] | split: ', ' -%}
 <article class="card">
   <div class="card__media">
-    {%- render 'visual', photo: c[1], alt: c[3], sizes: '(min-width: 990px) 25vw, 50vw' -%}
-    {%- render 'visual', photo: c[1], alt: '', kind: 'detail', class: 'card__alt' -%}
+    {%- render 'visual', photo: c[1], alt: c[3], kind: 'set' -%}
+    {%- render 'visual', photo: c[1], alt: '', sizes: '(min-width: 990px) 25vw, 50vw', class: 'card__alt' -%}
   </div>
   <div class="card__meta"><span class="shade">{{ 'product.shade' | t: number: c[0] }}</span></div>
-  <h3 class="card__title">{{ c[3] }}</h3>
-  <p class="card__text">{{ c[9] }}</p>
+  <h3 class="card__title">{{ parts[0] }}</h3>
+  <p class="card__text">{{ parts[1] | capitalize }}</p>
   <div class="card__foot">
     <div class="price"><span class="price__now">{{ c[8] }} €</span></div>
-    <span class="btn btn--quiet card__add" aria-disabled="true">{{ 'product.add' | t }}</span>
+    <span class="btn btn--secondary card__add" aria-disabled="true">{{ 'product.add' | t }}</span>
   </div>
 </article>

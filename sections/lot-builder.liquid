@@ -1,0 +1,115 @@
+{%- liquid
+  assign names = 'Amande,Ovale,Carré,Squoval' | split: ','
+  assign tiers = '6,4,3' | split: ','
+  assign price = 0
+  assign varies = false
+-%}
+{%- paginate collection.products by 48 -%}
+{%- capture list -%}
+  {%- for product in collection.products -%}
+    {%- assign variant = product.selected_or_first_available_variant -%}
+    {%- if product.available and product.variants.size == 1 -%}
+      {%- liquid
+        if price == 0
+          assign price = variant.price
+        elsif price != variant.price
+          assign varies = true
+        endif
+        assign parts = product.title | split: ', '
+        assign shape = ''
+        for tag in product.tags
+          if tag contains 'forme-'
+            assign shape = tag | remove_first: 'forme-'
+          endif
+        endfor
+      -%}
+      {%- capture photo -%}{% render 'pose-ref', product: product %}{%- endcapture -%}
+      <li data-shape="{{ shape }}">
+        <button type="button" class="pick" data-pick="{{ variant.id }}" data-price="{{ variant.price }}" data-name="{{ product.title | escape }}" aria-label="{{ 'lot.add' | t: product: product.title | escape }}">
+          <span class="pick__media">
+            {%- if photo != blank -%}{% render 'pack', photo: photo %}{%- else -%}{% render 'visual', product: product, alt: '', sizes: '160px' %}{%- endif -%}
+            <span class="pick__count tnum" data-count hidden></span>
+          </span>
+          <span class="pick__name">{{ parts[0] }}</span>
+          <span class="small muted">{{ parts[1] | capitalize }}</span>
+        </button>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<lot-builder class="lot wrap" data-currency="{{ cart.currency.iso_code }}" data-off="{% if settings.lot_active %}{{ settings.lot_3 }},{{ settings.lot_4 }},{{ settings.lot_6 }}{% else %}0,0,0{% endif %}"
+  data-t-choose="{{ 'lot.choose_left' | t: count: '%n%' }}" data-t-choose-one="{{ 'lot.choose_one' | t }}" data-t-add="{{ 'lot.add_lot' | t }}" data-t-full="{{ 'lot.full' | t }}" data-t-trimmed="{{ 'lot.trimmed' | t }}" data-t-remove="{{ 'lot.remove' | t: product: '%p%' }}" data-t-empty="{{ 'lot.slot_empty' | t: number: '%n%' }}" data-t-progress="{{ 'lot.progress' | t: count: '%n%', total: '%m%' }}">
+  <div class="lot__stage">
+    <ol class="lot__slots" data-slots>
+      {%- for i in (1..6) -%}
+        <li><button type="button" class="slot" data-slot disabled aria-label="{{ 'lot.slot_empty' | t: number: i }}"><svg width="40" height="64" viewBox="0 0 40 64" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" aria-hidden="true">{% render 'nail' %}</svg></button></li>
+      {%- endfor -%}
+    </ol>
+  </div>
+  <div class="lot__panel">
+    <div class="lot__intro">
+      <h1 class="h1">{{ section.settings.title }}</h1>
+      <p>{{ section.settings.text }}</p>
+      {%- assign checks = section.settings.checks | newline_to_br | strip_newlines | split: '<br />' -%}
+      <ul class="checks" role="list">{%- for check in checks -%}<li>{% render 'icon', name: 'check', px: 18 %}{{ check }}</li>{%- endfor -%}</ul>
+    </div>
+    <fieldset class="lot__tiers">
+      <legend class="h4 serif">{{ 'lot.how_many' | t }}</legend>
+      <div>
+        {%- for tier in tiers -%}
+          {%- liquid
+            assign size = tier | plus: 0
+            assign key = 'lot_' | append: tier
+            assign off = settings[key]
+            unless settings.lot_active
+              assign off = 0
+            endunless
+            assign keep = 100 | minus: off
+            assign one = price | times: keep | divided_by: 100.0 | round
+          -%}
+          <input class="visually-hidden" type="radio" name="taille-lot" id="lot-{{ tier }}" value="{{ tier }}" data-tier{% if forloop.first %} checked{% endif %}>
+          <label for="lot-{{ tier }}" class="tier">
+            <span class="tier__n serif">{{ 'lot.sets' | t: count: size }}</span>
+            {%- if off > 0 -%}<span class="tier__off">{{ 'product.discount' | t: percent: off }}</span>{%- endif -%}
+            {%- if price > 0 and varies == false -%}{%- assign one_money = one | money -%}<span class="tier__each small">{{ 'lot.each' | t: price: one_money }}</span>{%- endif -%}
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+    <div class="lot__pick">
+      <h2 class="h4 serif">{{ 'lot.which' | t }}</h2>
+      <div class="segments segments--scroll" role="group" aria-label="{{ 'picker.shapes' | t }}">
+        <button type="button" class="segment" data-shape-tab="" aria-pressed="true">{{ 'picker.all' | t }}</button>
+        {%- for name in names -%}<button type="button" class="segment" data-shape-tab="{{ name | handleize }}" aria-pressed="false">{{ name }}</button>{%- endfor -%}
+      </div>
+      <ul class="lot__grid" role="list" data-picks>{{ list }}</ul>
+      {%- if price == 0 -%}<p class="slot-note slot-note--block">{{ 'lot.no_products' | t }}</p>{%- endif -%}
+    </div>
+  </div>
+  <div class="lot__bar" data-bar>
+    <div class="lot__bar-in wrap">
+      <div>
+        <p class="lot__progress" data-progress>{{ 'lot.progress' | t: count: 0, total: 6 }}</p>
+        <p class="tnum" data-total></p>
+      </div>
+      <button type="button" class="btn btn--primary btn--large" data-submit aria-disabled="true">{{ 'lot.choose_left' | t: count: 6 }}</button>
+    </div>
+    <p class="form-error wrap" role="alert" data-error hidden></p>
+  </div>
+  <noscript><p class="wrap">{{ 'lot.no_js' | t }} <a href="{{ collection.url }}">{{ 'general.back_shop' | t }}</a></p></noscript>
+</lot-builder>
+{%- endpaginate -%}
+<script src="{{ 'lot.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Composer un lot",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "paragraph", "content": "Les remises se règlent dans Paramètres du thème > Lots, et se créent dans Réductions. Les produits à plusieurs variantes ne sont pas proposés ici." },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Composez votre lot" },
+    { "type": "text", "id": "text", "label": "Phrase", "default": "Plus vous prenez de sets, moins chacun coûte." },
+    { "type": "textarea", "id": "checks", "label": "Points forts", "default": "Mélangez les formes, les longueurs et les teintes\n32 ongles et un kit de pose complet dans chaque set\nLa remise s’applique toute seule dans le panier" }
+  ]
+}
+{% endschema %}
