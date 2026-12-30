@@ -12,18 +12,19 @@ Le ZIP livré contient les photos des modèles (`assets/pose-*`). Elles ne sont 
 
 ## Les photos des modèles
 
-Toutes les images montrent la même main, au même cadrage. Seuls les ongles, le teint et les bijoux changent. L'essayage et la fiche produit reposent là-dessus.
+Chaque modèle est montré sur trois vraies mains (claire, mate, foncée), au même cadrage. L'essayage et la fiche produit reposent là-dessus.
 
-**La main.** Elle vient de la photo fournie par la marque, retournée et détourée. Les ongles d'origine ont été retirés ; les modèles, les autres teints et une partie des bijoux sont ajoutés par ordinateur. Vérifier que la marque a bien le droit d'utiliser cette photo.
+**Les mains.** Elles viennent de trois photos fournies par la marque, retournées et détourées. Les ongles d'origine ont été retirés ; les modèles et les bijoux sont ajoutés par ordinateur. Vérifier que la marque a bien le droit d'utiliser ces photos.
 
-**Bijoux.** Ils servent à l'essayage, sur l'accueil et la fiche, et ne sont pas vendus. Chaque section a une case pour les retirer. Fichiers : `pose-j-<bijou>-<or ou argent>.webp`.
+**Bijoux.** Ils servent à l'essayage, sur l'accueil et la fiche, et ne sont pas vendus. Chaque section a une case pour les retirer. Fichiers : `pose-j-<bijou>-<or ou argent>-t<1 à 3>.webp`.
 
-- Le thème affiche `pose-xxx.jpg` quand le produit porte l'étiquette `photo-xxx`. Sinon, il prend la photo du produit dans Shopify.
+- Le thème affiche `pose-xxx-t2.webp` quand le produit porte l'étiquette `photo-xxx`. Sinon, il prend la photo du produit dans Shopify.
 - Avant l'ouverture, ajouter les photos aux produits eux-mêmes : sans cela, le paiement, les e-mails et Google n'ont pas d'image. Quatre photos par modèle sont livrées à part : portée, avec bijoux, gros plan, les 32 ongles.
-- **Fond de couleur** : la main est découpée par `-a` (grandes images) et `-m` (cartes), et posée sur la couleur du modèle, notée dans `snippets/catalogue.liquid`.
-- **Essayer sur ma main** : bouton de la fiche produit. Il ouvre l'essayage en grand : modèles, teint, bijoux. Sur téléphone, glisser la main change de modèle.
+- **Fond de couleur** : les images de mains n'ont pas de fond. Elles prennent la couleur du modèle, notée dans `snippets/catalogue.liquid`.
+- **Essayer sur votre main** : section sur l'accueil (`sections/shade-picker.liquid`) et bouton de la fiche. On fait tourner l'éventail ou on glisse la main ; l'ongle choisi s'envole et se pose. Les bulles changent de main et ouvrent les bijoux.
 - **Trouver ses ongles** : section en bas de l'accueil (`sections/nail-match.liquid`). Quatre questions, trois modèles. Les réponses et leurs points se règlent dans l'éditeur ; ils lisent les étiquettes `envie-`, `forme-` et `longueur-` des produits.
-- **Animation et teint** : pour les produits qui portent une étiquette `photo-xxx`, le thème utilise ses propres fichiers. `pose-xxx.jpg` est la photo, `-t1`, `-t2`, `-t4` et `-t5` les autres teints de peau, `-n` les ongles seuls, `-o` un ongle détouré, `-d` le gros plan, `-b` la main avec bijoux sur fond coloré, `-h` la main sans fond, `-k` les 32 ongles à plat (une illustration : à remplacer par une photo du vrai contenu). Le réglage **Produits > Mains du thème** coupe le tout et revient aux photos des fiches.
+- **Fichiers d'un modèle** : `-t1`, `-t2`, `-t3` la main claire, mate, foncée (fond transparent) ; `-t1-s` la version réduite ; `-t1-n` les ongles sans reflet ; `-t1-r` les reflets, qui suivent la lumière ; `-o` un ongle à plat ; `-b` la main avec bijoux ; `-k` les 32 ongles (une illustration : à remplacer par une photo du vrai contenu). La place des ongles sur chaque main est dans `NAILS`, en haut de `assets/pose.js`. Le réglage **Produits > Mains du thème** coupe le tout et revient aux photos des fiches.
+- **Vidéo du bandeau** : `pose-film-accueil.mp4` et `-m.mp4` (téléphone), muettes. Le diaporama accepte aussi votre propre vidéo. Elle ne se charge pas si le visiteur a coupé les animations.
 - **Roue de nuancier**, **Comparateur sur la main** et **Contenu de la boîte** ne sont plus sur l'accueil, mais restent dans l'éditeur. Les deux premières sont des sections qui reprennent les produits portant une étiquette `photo-xxx` (24 au plus). On y choisit le modèle de départ. La section **Mur d'ongles** reste disponible dans l'éditeur.
 - Un nouveau modèle doit reprendre le même cadrage carré.
 

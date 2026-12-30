@@ -25,6 +25,7 @@
     {%- if photo != blank -%}
       <div class="gallery__item gallery__item--hand cutout" data-shade="{{ photo }}">
         <div class="hand" data-hand>{% render 'visual', photo: photo, alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: 'high', class: 'is-on' %}</div>
+        {% render 'tone-picker', photo: photo %}
       </div>
       <div class="gallery__item">{% render 'visual', photo: photo, kind: 'mood', alt: '' %}</div>
       <div class="gallery__item">{% render 'visual', photo: photo, kind: 'detail', alt: '' %}</div>
@@ -58,7 +59,6 @@
   {%- if photo != blank and section.settings.jewels -%}
     <div class="try js-only">
       <button type="button" class="btn btn--secondary btn--large try-open" data-try-open aria-haspopup="dialog">{{ 'picker.open' | t }}</button>
-      {% render 'tone-picker' %}
       {% render 'jewel-picker' %}
     </div>
   {%- endif -%}

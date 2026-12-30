@@ -81,12 +81,12 @@
       if (innerWidth < 990 && top > innerHeight * 0.75) this.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
       const lead = next < 2 && !this.answers[1] ? null : left[0];
       if (last) this.choose(left[0]);
-      else this.pose(lead ? lead.dataset.photo : this.start, lead?.dataset.name || '');
+      else this.pose(lead ? lead.dataset.photo : this.start, lead?.dataset.name || '', lead);
     }
-    pose(ref, name) {
+    pose(ref, name, from) {
       if (this.dataset.photo === ref) return;
       this.dataset.photo = ref;
-      window.Pose?.press(this.hand, ref, name);
+      window.Pose?.press(this.hand, ref, name, from && $('img', from));
     }
     count() {
       const node = $('[data-left]', this);
@@ -158,7 +158,7 @@
       $('[data-variant-input]', this).value = variant;
       $('[data-error]', this).hidden = true;
       $$('[data-choose]', this).forEach((button) => button.setAttribute('aria-pressed', String(this.three[Number(button.dataset.choose)] === nail)));
-      this.pose(photo, name);
+      this.pose(photo, name, $(`[data-choose="${this.three.indexOf(nail)}"]`, this) || nail);
     }
   });
 })();

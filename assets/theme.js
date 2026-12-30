@@ -272,7 +272,39 @@
     }
   }
   define('announcement-bar', class extends Rotator {});
-  define('hero-slideshow', class extends Rotator {});
+  define('hero-slideshow', class extends Rotator {
+    connectedCallback() {
+      super.connectedCallback();
+      $$('[data-film]', this).forEach((film) => this.play(film));
+    }
+    // Vidéo muette du bandeau : la photo reste tant que la vidéo ne tourne pas, et si les animations sont coupées.
+    play(film) {
+      const button = $('[data-film-toggle]', film.closest('[data-slide]'));
+      const small = matchMedia('(max-width: 989px)');
+      let off = calm.matches || Boolean(navigator.connection?.saveData);
+      let near = false;
+      const mark = () => {
+        if (!button) return;
+        button.toggleAttribute('data-off', off);
+        button.setAttribute('aria-label', off ? button.dataset.labelPlay : button.dataset.labelPause);
+      };
+      const run = () => {
+        const wanted = near && !off && film.closest('[data-slide]').classList.contains('is-active');
+        if (!wanted) { film.pause(); return; }
+        const src = (small.matches && film.dataset.filmTight) || film.dataset.film;
+        if (film.getAttribute('src') !== src) { film.classList.remove('is-on'); film.src = src; }
+        film.muted = true;
+        film.play().catch(() => {});
+      };
+      film.addEventListener('playing', () => { film.classList.add('is-on'); if (button) button.hidden = false; });
+      if (off && button) button.hidden = false;
+      button?.addEventListener('click', () => { off = !off; mark(); run(); });
+      small.addEventListener('change', run);
+      new MutationObserver(run).observe(film.closest('[data-slide]'), { attributeFilter: ['class'] });
+      new IntersectionObserver(([entry]) => { near = entry.isIntersecting; run(); }).observe(film);
+      mark();
+    }
+  });
 
   define('press-marquee', class extends HTMLElement {
     connectedCallback() {
@@ -354,82 +386,176 @@
     }
   });
 
-  /* Nuancier : une seule main, on fond la photo du modèle choisi par-dessus */
+  /* Essayage : l'éventail suit le doigt, se cale sur un ongle, et l'ongle se pose sur la main */
+  const bound = (value, low, high) => Math.min(high, Math.max(low, value));
   define('shade-picker', class extends HTMLElement {
     connectedCallback() {
+      if (this.stage) return;
       this.stage = $('[data-stage]', this);
-      this.inputs = $$('[data-swatches] input', this);
-      this.addEventListener('change', (event) => { if (this.inputs.includes(event.target)) this.show(event.target); });
-      const warm = (event) => {
-        const input = $('input', event.target.closest('li') || this);
-        if (!event.target.closest('.swatch') || !input) return;
-        if (input.dataset.photo && window.Pose) window.Pose.warm(input.dataset.photo);
-        else new Image().src = input.dataset.large;
-      };
-      this.addEventListener('pointerover', warm);
-      this.addEventListener('pointerdown', warm);
-      this.swipe();
+      this.fan = $('[data-swatches]', this);
+      this.inputs = $$('input', this.fan);
+      if (!this.inputs.length) return;
+      this.pos = 0; this.goal = 0; this.speed = 0; this.open = calm.matches ? 1 : 0;
+      this.filter('', true);
+      this.fan.classList.add('is-fan');
+      this.fan.addEventListener('change', (event) => this.aim(this.list.indexOf(event.target)));
+      const warm = (event) => { const input = $('input', event.target.closest('li') || this); if (input.dataset.photo) window.Pose?.warm(input.dataset.photo); };
+      this.fan.addEventListener('pointerover', warm);
+      this.drag(this.fan);
+      this.drag(this.stage.parentElement);
+      this.fan.addEventListener('click', (event) => { if (this.moved >= 6 && event.detail) { event.preventDefault(); event.stopPropagation(); } }, true);
       const tabs = $$('[data-shape-tab]', this);
       tabs.forEach((tab) => {
-        tab.hidden = tab.dataset.shapeTab !== '' && !this.inputs.some((input) => input.closest('li').dataset.shape === tab.dataset.shapeTab);
-        tab.addEventListener('click', () => this.filter(tab, tabs));
+        const shape = tab.dataset.shapeTab;
+        tab.hidden = shape !== '' && !this.inputs.some((input) => input.closest('li').dataset.shape === shape);
+        tab.addEventListener('click', () => {
+          tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+          this.filter(shape);
+        });
       });
-      const current = this.inputs.find((input) => input.checked) || this.inputs[0];
-      if (current) this.show(current);
+      new ResizeObserver(() => this.measure()).observe(this.fan);
+      if (calm.matches) return;
+      // L'éventail s'ouvre quand il arrive à l'écran.
+      const view = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        view.disconnect();
+        this.born = performance.now();
+        this.turn();
+      }, { threshold: 0.4 });
+      view.observe(this.fan);
     }
-    // Glisser la main passe au modèle suivant.
-    swipe() {
-      const frame = this.stage.parentElement;
-      let from = null;
-      const move = (x, quick) => {
-        this.stage.style.transition = quick ? 'none' : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)';
-        this.stage.style.transform = x ? `translateX(${x}px)` : '';
-      };
-      frame.addEventListener('pointerdown', (event) => { if (!event.button) from = [event.clientX, event.clientY]; });
-      frame.addEventListener('pointermove', (event) => {
-        if (!from) return;
-        const gap = event.clientX - from[0];
-        if (Math.abs(gap) < 8) return;
-        if (!frame.hasPointerCapture(event.pointerId)) frame.setPointerCapture(event.pointerId);
-        if (!calm.matches) move(Math.sign(gap) * 34 * (1 - Math.exp(-Math.abs(gap) / 90)), true);
+    filter(shape, first) {
+      this.inputs.forEach((input) => { input.closest('li').hidden = Boolean(shape) && input.closest('li').dataset.shape !== shape; });
+      this.list = this.inputs.filter((input) => !input.closest('li').hidden);
+      if (!this.list.length) return;
+      this.loop = this.list.length >= 9;
+      let index = this.list.findIndex((input) => input.checked);
+      if (index < 0) index = this.loop ? 0 : Math.floor((this.list.length - 1) / 2);
+      this.pos = this.goal = index; this.speed = 0;
+      this.list[index].checked = true;
+      this.write(this.list[index], first ? 0 : 1);
+      if (first) return;
+      if (!calm.matches) { this.open = 0.25; this.born = performance.now() - 180; }
+      this.place();
+      this.turn();
+    }
+    measure() {
+      const wide = matchMedia('(min-width: 990px)').matches;
+      const box = this.fan;
+      this.wide = wide;
+      this.x = box.clientWidth / 2;
+      this.n = this.list[0]?.nextElementSibling?.offsetHeight || 110;
+      this.w = this.n * 0.565;
+      this.r = wide ? 640 : innerWidth * 2;
+      this.gap = (wide ? Math.min(150, this.n * 1.02) : Math.min(104, box.clientWidth * 0.25)) / this.r;
+      this.place();
+    }
+    // Écart d'un ongle au centre ; au-delà de huit modèles, l'éventail tourne en rond.
+    off(index, from = this.pos) {
+      const { length } = this.list;
+      const gap = index - from;
+      return this.loop ? gap - Math.round(gap / length) * length : gap;
+    }
+    at(value) { const { length } = this.list; return this.loop ? ((Math.round(value) % length) + length) % length : bound(Math.round(value), 0, length - 1); }
+    place() {
+      if (!this.n) return;
+      this.list.forEach((input, index) => {
+        const li = input.closest('li');
+        const gap = this.off(index);
+        const angle = gap * this.gap * this.open;
+        const seen = Math.abs(angle) * this.r < this.x + this.w * 1.5 && Math.abs(gap) < 7;
+        li.style.opacity = seen ? 1 : 0;
+        li.style.pointerEvents = seen ? '' : 'none';
+        if (!seen) return;
+        const near = Math.max(0, 1 - Math.abs(gap));
+        const ease = near * near * (3 - 2 * near);
+        const far = this.r - this.n * 0.61 - (this.wide ? 22 : 12);
+        const x = this.x + Math.sin(angle) * far; const y = this.r - Math.cos(angle) * far;
+        const tilt = angle * (180 / Math.PI) * (this.wide ? 1 : 1.9) + bound(this.speed * 1.4, -14, 14);
+        li.style.transform = `translate(${x - this.w / 2}px, ${y - this.n / 2}px) rotate(${tilt}deg) scale(${0.84 + ease * 0.36})`;
+        li.style.zIndex = near > 0.5 ? 2 : 1;
+      });
+      const front = this.list[this.at(this.pos)];
+      if (front !== this.front) this.write(front, Math.sign(this.off(this.at(this.pos), this.list.indexOf(this.front))) || 1);
+    }
+    aim(index) { if (index < 0) return; this.goal = this.pos + this.off(index); this.turn(); }
+    step(way) { this.goal = this.loop ? Math.round(this.goal) + way : bound(Math.round(this.goal) + way, 0, this.list.length - 1); this.turn(); }
+    turn() {
+      if (calm.matches) { this.pos = this.goal = this.at(this.goal); this.speed = 0; this.open = 1; this.place(); this.settle(); return; }
+      if (this.frame) return;
+      this.last = performance.now();
+      this.frame = requestAnimationFrame((now) => this.spring(now));
+    }
+    spring(now) {
+      const time = bound((now - this.last) / 1000, 0.001, 0.032);
+      this.last = now;
+      if (this.born) this.open = 1 - (1 - bound((now - this.born) / 1100, 0, 1)) ** 4;
+      if (!this.held) { this.speed += ((this.goal - this.pos) * 150 - this.speed * 19) * time; this.pos += this.speed * time; }
+      const rest = !this.held && Math.abs(this.goal - this.pos) < 0.002 && Math.abs(this.speed) < 0.02 && this.open > 0.9999;
+      if (rest) { this.pos = this.goal = this.at(this.goal); this.speed = 0; }
+      this.place();
+      if (!this.held && Math.abs(this.goal - this.pos) < 0.12) this.settle();
+      this.frame = rest || !this.isConnected ? 0 : requestAnimationFrame((next) => this.spring(next));
+    }
+    drag(area) {
+      let from = null; let trail = [];
+      area.addEventListener('pointerdown', (event) => { if (event.button || from) return; from = { id: event.pointerId, x: event.clientX, pos: this.pos }; this.moved = 0; trail = []; });
+      area.addEventListener('pointermove', (event) => {
+        if (from?.id !== event.pointerId) return;
+        const gap = event.clientX - from.x;
+        this.moved = Math.max(this.moved, Math.abs(gap));
+        if (this.moved < 6) return;
+        if (!this.held) { this.held = true; area.setPointerCapture(event.pointerId); this.fan.classList.add('is-held'); }
+        let pos = from.pos - gap / (this.r * this.gap * 0.9);
+        const end = this.list.length - 1;
+        if (!this.loop) pos = pos < 0 ? pos * 0.35 : pos > end ? end + (pos - end) * 0.35 : pos;
+        trail.push([event.timeStamp, pos]);
+        trail = trail.filter(([time]) => event.timeStamp - time < 90);
+        this.pos = pos;
+        if (calm.matches) this.place(); else this.turn();
       });
       const drop = (event) => {
-        if (!from) return;
-        const gap = event.clientX - from[0];
+        if (from?.id !== event.pointerId) return;
         from = null;
-        move(0);
-        if (event.type === 'pointerup' && Math.abs(gap) > 44) this.step(gap < 0 ? 1 : -1);
+        if (!this.held) return;
+        this.held = false;
+        this.fan.classList.remove('is-held');
+        const [a, z] = [trail[0], trail.at(-1)];
+        this.speed = a && z && z[0] > a[0] && event.timeStamp - z[0] < 80 ? bound((z[1] - a[1]) / (z[0] - a[0]) * 1000, -16, 16) : 0;
+        const goal = Math.round(this.pos + this.speed * 0.16);
+        this.goal = this.loop ? goal : bound(goal, 0, this.list.length - 1);
+        this.turn();
       };
-      frame.addEventListener('pointerup', drop);
-      frame.addEventListener('pointercancel', drop);
+      area.addEventListener('pointerup', drop);
+      area.addEventListener('pointercancel', drop);
     }
-    step(way) {
-      const list = this.inputs.filter((input) => !input.closest('li').hidden);
-      const next = list[(list.findIndex((input) => input.checked) + way + list.length) % list.length];
-      if (!next) return;
-      next.checked = true;
-      const row = $('[data-swatches]', this);
-      const item = next.closest('li');
-      row.scrollTo({ left: item.offsetLeft - row.clientWidth / 2 + item.clientWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
-      this.show(next);
+    // L'ongle est devant : il se pose sur la main.
+    settle() {
+      const input = this.list[this.at(this.goal)];
+      input.checked = true;
+      const { photo, name, large, small } = input.dataset;
+      if (this.worn === input) return;
+      const first = !this.worn;
+      this.worn = input;
+      if (photo && window.Pose) {
+        const image = $('img', input.nextElementSibling);
+        window.Pose.press(this.stage, photo, name, image);
+        if (!first && !calm.matches) image.animate([{ scale: 1 }, { scale: 0.82, offset: 0.25 }, { scale: 1 }], { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+        [-1, 1].forEach((way) => { const next = this.list[this.at(this.goal + way)]; if (next?.dataset.photo) window.Pose.warm(next.dataset.photo); });
+      } else this.paint(small, large, name);
     }
-    filter(tab, tabs) {
-      const shape = tab.dataset.shapeTab;
-      tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
-      this.inputs.forEach((input) => { input.closest('li').hidden = Boolean(shape) && input.closest('li').dataset.shape !== shape; });
-      $('[data-swatches]', this).scrollLeft = 0;
-      const visible = this.inputs.filter((input) => !input.closest('li').hidden);
-      if (visible.length && !visible.some((input) => input.checked)) { visible[0].checked = true; this.show(visible[0]); }
-    }
-    show(input) {
-      const { name, number, facts, price, url, variant, available, large, small, photo } = input.dataset;
-      const label = $('.picker__name [data-name]', this);
-      if (label.textContent !== name) window.Pose?.roll([label, $('[data-price]', this)]);
-      label.textContent = name;
+    write(input, way) {
+      this.front = input;
+      const { name, facts, price, url, variant, available, photo } = input.dataset;
+      const [label, note, cost] = [$('.picker__name [data-name]', this), $('.picker__result [data-facts]', this), $('.picker__result [data-price]', this)];
+      // Le nom court suffit : la forme et la longueur sont écrites dessous.
+      const [short] = name.split(',');
+      const changed = label.textContent !== short;
+      label.textContent = short;
       this.dataset.photo = photo || '';
-      $('.picker__result [data-number]', this).textContent = number ? `Nº ${number.padStart(2, '0')}. ` : '';
-      $('.picker__result [data-facts]', this).textContent = facts ? facts[0].toUpperCase() + facts.slice(1) : '';
-      $('.picker__result [data-price]', this).textContent = price;
+      note.textContent = facts ? facts[0].toUpperCase() + facts.slice(1) : '';
+      cost.textContent = price;
+      if (changed && way && !calm.matches) [label, note].forEach((node, index) => node.animate([{ transform: `translate(${way * 26}px, 90%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, delay: index * 50, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }));
       $('[data-link]', this).href = url;
       $('[data-variant-input]', this).value = variant;
       const buy = $('[data-buy]', this);
@@ -437,8 +563,6 @@
       buy.disabled = out || !variant;
       buy.textContent = out ? buy.dataset.tOut : buy.dataset.tAdd;
       showError(this, '');
-      if (photo && window.Pose) window.Pose.press(this.stage, photo, name);
-      else this.paint(small, large, name);
     }
     async paint(small, large, alt) {
       this.wanted = large;
@@ -539,7 +663,7 @@
         const wide = $('dialog[open]', this);
         if (box) box.style.viewTransitionName = 'pose';
         this.replaceWith(next);
-        if (ref && before && window.Pose) window.Pose.press(hand, ref, name);
+        if (ref && before && window.Pose) window.Pose.press(hand, ref, name, $('[data-sibling][aria-current] img', next));
         if (wide) scrollTo({ top: 0, behavior: 'instant' });
         history.pushState({ sibling: true }, '', link.href);
         shownPath = location.pathname;

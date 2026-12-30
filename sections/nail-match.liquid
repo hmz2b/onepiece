@@ -1,6 +1,6 @@
 {%- liquid
   assign collection = section.settings.collection | default: collections.all
-  assign tones = '1|#e7c0a8,2|#d6a789,3|#c28e6c,4|#8d5c40,5|#58382a' | split: ','
+  assign tones = '1,2,3' | split: ','
   assign base = section.settings.base
 -%}
 {%- if collection.products_count > 0 -%}
@@ -22,9 +22,9 @@
         <h3 class="h3" tabindex="-1">{{ section.settings.q_tone }}</h3>
         <div class="match__tones">
           {%- for tone in tones -%}
-            {%- assign parts = tone | split: '|' -%}
-            {%- assign key = 'tone.t' | append: parts[0] -%}
-            <button type="button" class="match__tone" data-tone="{{ parts[0] }}" data-answer aria-pressed="{% if parts[0] == '3' %}true{% else %}false{% endif %}" aria-label="{{ key | t }}"><span style="background: {{ parts[1] }}"></span></button>
+            {%- assign key = 'tone.t' | append: tone -%}
+            {%- assign shot = base | prepend: 'pose-' | append: '-t' | append: tone | append: '-s.webp' -%}
+            <button type="button" class="match__tone" data-tone="{{ tone }}" data-answer aria-pressed="{% if tone == '2' %}true{% else %}false{% endif %}"><i style="background-image: url('{{ shot | asset_url }}')"></i><span>{{ key | t }}</span></button>
           {%- endfor -%}
         </div>
       </div>
@@ -87,7 +87,7 @@
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Trouvez les vôtres" },
     { "type": "textarea", "id": "text", "label": "Texte", "default": "Quatre questions. La main change à chaque réponse." },
-    { "type": "text", "id": "q_tone", "label": "Question sur le teint", "default": "Quel teint ressemble au vôtre ?" },
+    { "type": "text", "id": "q_tone", "label": "Question sur le teint", "default": "Quelle main ressemble à la vôtre ?" },
     { "type": "text", "id": "note", "label": "Mention", "default": "Des repères de manucure, pas des règles." },
     { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066", "info": "Nom de la photo du thème." }
   ],

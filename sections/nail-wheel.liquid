@@ -13,7 +13,7 @@
   <div class="wheel__grid wrap">
     <div class="wheel__stage" data-wheel>
       <div class="wheel__disc">
-        <div class="wheel__hand"><div class="hand" data-hand>{% render 'visual', photo: section.settings.photo, alt: '', sizes: '(min-width: 990px) 40vw, 100vw' %}</div></div>
+        <div class="wheel__hand" data-shade="{{ section.settings.photo }}"><div class="hand" data-hand>{% render 'visual', photo: section.settings.photo, alt: '', sizes: '(min-width: 990px) 40vw, 100vw' %}</div></div>
         <fieldset class="wheel__ring">
           <legend class="visually-hidden">{{ 'picker.shades' | t }}</legend>
           <ul role="list">{{ items }}</ul>

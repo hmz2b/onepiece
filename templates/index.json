@@ -15,7 +15,8 @@
             "background": "#43000e",
             "text_color": "paper",
             "photo": "accueil",
-            "photo_alt": "Une femme de trois quarts, la main posée le long de la mâchoire, porte des ongles amande rouge rubis."
+            "photo_alt": "Une femme de trois quarts, la main posée le long de la mâchoire, porte des ongles amande rouge rubis.",
+            "film": "accueil"
           }
         }
       },
@@ -344,14 +345,24 @@
       "settings": {
         "title": "Pas encore trouvé ?",
         "text": "Quatre questions, et la main change à chaque réponse. À la fin, trois modèles choisis pour vous.",
-        "q_tone": "Quel teint ressemble au vôtre ?",
+        "q_tone": "Quelle main ressemble à la vôtre ?",
         "note": "Des repères de manucure, pas des règles.",
         "base": "ewxs-066"
+      }
+    },
+    "essai": {
+      "type": "shade-picker",
+      "settings": {
+        "title": "Essayez sur votre main",
+        "text": "Faites tourner les ongles, ils se posent sur les doigts.",
+        "jewels": true,
+        "limit": 24
       }
     }
   },
   "order": [
     "diapo",
+    "essai",
     "phrase",
     "presse",
     "sets",

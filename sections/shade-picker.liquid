@@ -1,15 +1,14 @@
 {%- assign collection = section.settings.collection | default: collections.all -%}
-{% render 'picker', id: section.id, collection: collection, title: section.settings.title, text: section.settings.text, base: section.settings.base, limit: section.settings.limit, jewels: section.settings.jewels, loading: 'eager' %}
+{% render 'picker', id: section.id, collection: collection, title: section.settings.title, text: section.settings.text, limit: section.settings.limit, jewels: section.settings.jewels, loading: 'lazy' %}
 
 {% schema %}
 {
   "name": "Composez votre main",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "text", "id": "title", "label": "Titre", "default": "Composez votre main" },
-    { "type": "text", "id": "text", "label": "Texte", "default": "Votre teint, vos ongles, vos bijoux. La main change sous vos yeux." },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Essayez sur votre main" },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Faites tourner les ongles, ils se posent sur les doigts." },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Toutes les photos doivent avoir le même cadrage. Vide : tous les produits." },
-    { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066", "info": "Photo du thème montrée avant la première pose. Vide : pas d’animation à l’arrivée." },
     { "type": "checkbox", "id": "jewels", "label": "Proposer des bijoux à essayer", "default": true },
     { "type": "range", "id": "limit", "label": "Nombre de teintes", "min": 6, "max": 48, "step": 6, "default": 24 }
   ],

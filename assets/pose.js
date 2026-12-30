@@ -1,6 +1,5 @@
-/* Pose Chérie : la main. Teint, pose des ongles un par un, scènes au défilement.
-   Les photos sont pose-<modèle>.jpg, -t1/-t2/-t4/-t5.webp (teints), -n.webp (ongles seuls), -o.webp (un ongle).
-   Les positions ci-dessous sont en % du carré de la photo, de l'index au pouce : elles valent pour tous les modèles. */
+/* Pose Chérie : la main. Trois vraies mains, des ongles qui se posent un par un, une lumière qui suit.
+   Les photos sont pose-<modèle>-t1 à -t3.webp (main entière), -s (réduite), -n (ongles sans reflet), -r (reflets), -o (un ongle à plat). */
 (() => {
   const root = document.documentElement;
   const motion = root.classList.contains('motion');
@@ -8,173 +7,341 @@
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-  // x, y, largeur, hauteur de la zone de l'ongle ; zone de peau à renouveler ; axe du doigt ; contour pour ne pas prendre l'ongle voisin
-  const FINGERS = [
-    { nail: [54.3, 35.8, 22.6, 27.0], skin: [52.3, 33.9, 26.5, 30.5], axis: [0.533, 0.846], cut: 'polygon(0.0% 21.6%, 59.0% 100.0%, 100.0% 78.4%, 41.0% 0.0%)' },
-    { nail: [54.3, 56.9, 26.3, 28.2], skin: [52.2, 54.9, 30.3, 32.0], axis: [0.639, 0.769], cut: 'polygon(0.0% 26.8%, 65.3% 100.0%, 100.0% 73.2%, 34.7% 0.0%)' },
-    { nail: [51.1, 71.5, 25.8, 25.1], skin: [49.1, 69.5, 29.5, 28.8], axis: [0.733, 0.68], cut: 'polygon(0.0% 32.0%, 71.1% 100.0%, 100.0% 68.0%, 28.9% 0.0%)' },
-    { nail: [44.4, 81.5, 22.2, 18.5], skin: [42.6, 79.7, 25.4, 20.3], axis: [0.784, 0.621], cut: 'polygon(0.0% 38.4%, 74.6% 109.3%, 100.0% 70.9%, 25.4% 0.0%)' },
-    { nail: [47.8, 0.0, 19.3, 18.6], skin: [46.7, 0.0, 21.9, 20.1], axis: [-0.678, -0.735], cut: 'polygon(100.0% 80.2%, 20.7% -9.1%, 0.0% 10.7%, 79.3% 100.0%)' },
-  ];
+  /* Pour chaque main et chaque forme, de l'index au pouce, en % du carré :
+     base de l'ongle (x, y), direction de la pointe (x, y), longueur, largeur. */
+  const NAILS = {
+    '1ewss': [[61.09, 39.72, 0.563, 0.827, 14.87, 9.49], [60.75, 59.24, 0.645, 0.764, 16.03, 9.79], [57.34, 73.23, 0.728, 0.686, 15.76, 9.29], [50.41, 82.79, 0.806, 0.592, 13.66, 7.87], [65.36, 15.53, -0.702, -0.712, 15.51, 5.39]],
+    '1ewsa': [[61.09, 39.72, 0.563, 0.827, 18.08, 9.48], [60.75, 59.24, 0.645, 0.764, 19.5, 9.79], [57.34, 73.23, 0.728, 0.686, 19.17, 9.29], [50.41, 82.79, 0.806, 0.592, 16.6, 7.87], [65.36, 15.52, -0.702, -0.712, 18.89, 5.38]],
+    '1ewma': [[61.09, 39.72, 0.563, 0.827, 19.93, 9.49], [60.77, 59.22, 0.645, 0.764, 21.49, 9.83], [57.33, 73.24, 0.728, 0.686, 21.1, 9.32], [50.41, 82.79, 0.806, 0.592, 18.29, 7.87], [65.35, 15.53, -0.702, -0.712, 20.82, 5.46]],
+    '1ewso': [[61.08, 39.72, 0.563, 0.827, 15.95, 9.5], [60.75, 59.24, 0.645, 0.764, 17.2, 9.79], [57.34, 73.23, 0.728, 0.686, 16.91, 9.29], [50.41, 82.79, 0.806, 0.592, 14.66, 7.87], [65.35, 15.53, -0.702, -0.712, 16.63, 5.47]],
+    '1ewxs': [[61.09, 39.72, 0.563, 0.827, 13.98, 9.49], [60.75, 59.24, 0.645, 0.764, 15.07, 9.79], [57.34, 73.23, 0.728, 0.686, 14.8, 9.29], [50.41, 82.79, 0.806, 0.592, 12.84, 7.87], [65.36, 15.53, -0.702, -0.712, 14.6, 5.39]],
+    '2ewss': [[61.02, 38.19, 0.533, 0.846, 14.38, 9.07], [61.07, 59.31, 0.639, 0.769, 16.01, 9.76], [57.24, 73.47, 0.733, 0.68, 15.91, 9.06], [49.92, 82.59, 0.784, 0.621, 13.47, 7.54], [65.84, 15.58, -0.699, -0.715, 14.44, 4.36]],
+    '2ewsa': [[61.02, 38.19, 0.533, 0.846, 17.47, 9.07], [61.07, 59.31, 0.639, 0.769, 19.46, 9.76], [57.24, 73.47, 0.733, 0.68, 19.35, 9.06], [49.92, 82.59, 0.784, 0.621, 16.38, 7.54], [65.84, 15.58, -0.699, -0.715, 17.55, 4.37]],
+    '2ewma': [[61.02, 38.19, 0.533, 0.846, 19.24, 9.07], [61.07, 59.31, 0.639, 0.769, 21.45, 9.76], [57.24, 73.47, 0.733, 0.68, 21.33, 9.06], [49.92, 82.59, 0.784, 0.621, 18.06, 7.54], [65.85, 15.57, -0.699, -0.715, 19.32, 4.43]],
+    '2ewso': [[61.02, 38.19, 0.533, 0.846, 15.42, 9.07], [61.07, 59.31, 0.639, 0.769, 17.17, 9.76], [57.24, 73.47, 0.733, 0.68, 17.05, 9.06], [49.92, 82.59, 0.784, 0.621, 14.46, 7.54], [65.86, 15.56, -0.699, -0.715, 15.46, 4.41]],
+    '2ewxs': [[61.02, 38.19, 0.533, 0.846, 13.5, 9.07], [61.07, 59.31, 0.639, 0.769, 15.02, 9.76], [57.24, 73.47, 0.733, 0.68, 14.95, 9.06], [49.92, 82.59, 0.784, 0.621, 12.66, 7.54], [65.84, 15.58, -0.699, -0.715, 13.53, 4.36]],
+    '3ewss': [[61.26, 39.74, 0.555, 0.832, 14.52, 9.32], [61.31, 59.47, 0.635, 0.773, 15.59, 9.89], [56.79, 73.22, 0.749, 0.662, 15.61, 9.73], [49.77, 83.2, 0.822, 0.569, 13.85, 8.03], [65.28, 15.75, -0.68, -0.734, 15.28, 6.48]],
+    '3ewsa': [[61.26, 39.74, 0.555, 0.832, 17.63, 9.32], [61.31, 59.47, 0.635, 0.773, 18.95, 9.89], [56.79, 73.22, 0.749, 0.662, 18.99, 9.73], [49.77, 83.2, 0.822, 0.569, 16.82, 8.03], [65.28, 15.76, -0.68, -0.734, 18.59, 6.47]],
+    '3ewma': [[61.26, 39.74, 0.555, 0.832, 19.44, 9.32], [61.31, 59.47, 0.635, 0.773, 20.89, 9.89], [56.78, 73.23, 0.749, 0.662, 20.92, 9.76], [49.77, 83.2, 0.822, 0.569, 18.52, 8.03], [65.26, 15.77, -0.68, -0.734, 20.46, 6.5]],
+    '3ewso': [[61.26, 39.74, 0.555, 0.832, 15.57, 9.32], [61.31, 59.47, 0.635, 0.773, 16.72, 9.89], [56.79, 73.22, 0.749, 0.662, 16.76, 9.73], [49.77, 83.2, 0.822, 0.569, 14.86, 8.03], [65.28, 15.75, -0.68, -0.734, 16.39, 6.48]],
+    '3ewxs': [[61.26, 39.74, 0.555, 0.832, 13.64, 9.32], [61.31, 59.47, 0.635, 0.773, 14.63, 9.89], [56.79, 73.22, 0.749, 0.662, 14.66, 9.73], [49.77, 83.2, 0.822, 0.569, 13.01, 8.03], [65.28, 15.75, -0.68, -0.734, 14.35, 6.48]],
+  };
+  // Le cœur de la main, au centre des bulles : x, y, rayon, en part du carré.
+  const HEART = [0.631, 0.478, 0.353];
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const out = (t) => 1 - (1 - t) ** 4;
+  const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
   /* Adresses : Shopify garde le nom du fichier, seul le suffixe change. */
   const sample = $('[data-pose]')?.getAttribute('src') || '';
   const address = (ref, suffix) => sample.replace(/pose-[\w-]+\.(jpg|webp)/, `pose-${ref}${suffix}`);
-  const file = (ref, tone = Pose.tone) => address(ref, tone === 3 ? '.jpg' : `-t${tone}.webp`);
+  const file = (ref, tone = Pose.tone) => address(ref, `-t${tone}.webp`);
   const cache = new Map();
-  const load = (src, shape) => {
+  const load = (src) => {
     if (!cache.has(src)) {
       const image = new Image();
-      if (shape) image.crossOrigin = 'anonymous';   // un masque se charge ainsi, sinon il part deux fois
       image.src = src;
-      cache.set(src, image.decode().then(() => src, (error) => { cache.delete(src); throw error; }));
+      cache.set(src, image.decode().then(() => image, (error) => { cache.delete(src); throw error; }));
+      if (cache.size > 90) cache.delete(cache.keys().next().value);
     }
     return cache.get(src);
   };
-  const place = (node, [x, y, w, h], src) => {
-    Object.assign(node.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
-    const sheet = node.firstElementChild || node;
-    sheet.style.backgroundImage = `url("${src}")`;
-    sheet.style.backgroundSize = `${10000 / w}% ${10000 / h}%`;
-    sheet.style.backgroundPosition = `${(x / (100 - w)) * 100}% ${(y / (100 - h)) * 100}%`;
-  };
-  const photo = (ref, src, alt) => {
-    const image = new Image();
-    image.src = src; image.alt = alt || ''; image.dataset.pose = ref; image.dataset.shade = ref; image.className = 'is-on';
-    image.width = 1200; image.height = 1200;
-    return image;
-  };
-  const nailNode = (finger, src) => {
-    const node = document.createElement('div');
-    node.className = 'hand__nail';
-    const sheet = document.createElement('i');
-    if (finger.cut) sheet.style.clipPath = finger.cut;
-    node.append(sheet);
-    place(node, finger.nail, src);
-    return node;
+  /* La main entière est indispensable ; sans ses calques, elle s'affiche sans lumière mobile. */
+  const kit = async (ref, tone) => {
+    const [hand, nails, gloss] = await Promise.all([load(file(ref, tone)), ...['n', 'r'].map((part) => load(address(ref, `-t${tone}-${part}.webp`)).catch(() => null))]);
+    return { ref, tone, hand, nails: gloss && nails, gloss, shape: NAILS[tone + ref.slice(0, 4)] };
   };
 
-  /* Main découpée sur un fond de couleur : le contour suit la photo, le fond suit le modèle. */
-  const fit = (box, [x, y, w, h]) => {
-    box.style.maskSize = `${10000 / w}% ${10000 / h}%`;
-    box.style.maskPosition = `${(x / (100 - w)) * 100}% ${(y / (100 - h)) * 100}%`;
+  /* ---------- Lumière commune : pointeur, inclinaison, défilement ---------- */
+  const light = { x: 0, y: 0, toX: 0, toY: 0, pointer: [0, 0], tilt: [0, 0] };
+  const live = new Set();
+  let ticking = false;
+  const tick = (now) => {
+    ticking = false;
+    light.x += (light.toX - light.x) * 0.12; light.y += (light.toY - light.y) * 0.12;
+    const moving = Math.abs(light.toX - light.x) + Math.abs(light.toY - light.y) > 0.0001;
+    let more = false;
+    live.forEach((hand) => {
+      if (!hand.el.isConnected) { live.delete(hand); hand.end(); return; }
+      if (hand.busy || (moving && hand.seen)) { hand.paint(now); more = true; }
+    });
+    if (more) wakeUp();
   };
-  // L'ancien ongle, parfois plus long, s'efface là où le nouveau vient de se poser.
-  const carve = (image, zones) => {
-    const put = (name, first, rest) => { image.style[name] = zones.length ? [first, ...zones.map(rest)].join(', ') : ''; };
-    put('maskImage', 'var(--cutout)', () => 'linear-gradient(#000 0 0)');
-    put('maskSize', '100% 100%', ([, , w, h]) => `${w}% ${h}%`);
-    put('maskPosition', '0 0', ([x, y, w, h]) => `${(x / (100 - w)) * 100}% ${(y / (100 - h)) * 100}%`);
-    put('maskRepeat', 'no-repeat', () => 'no-repeat');
-    put('maskComposite', 'subtract', () => 'add');
+  const wakeUp = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+  const aimLight = () => {
+    light.toX = light.pointer[0] + light.tilt[0];
+    light.toY = light.pointer[1] + light.tilt[1] + ((scrollY / innerHeight) % 2 > 1 ? 2 - (scrollY / innerHeight) % 2 : (scrollY / innerHeight) % 2) * 0.028 - 0.014;
+    wakeUp();
   };
-  // La couleur du modèle s'étale depuis l'ongle qui vient de se poser.
-  const wash = (hand, ref) => {
-    const box = hand.closest('.cutout');
-    if (!box || (box.goal || box.dataset.shade) === ref) return;
-    box.goal = ref;
-    if (!motion || document.hidden) { box.dataset.shade = ref; return; }
-    const sheet = document.createElement('i');
-    sheet.className = 'wash'; sheet.dataset.shade = ref;
-    box.insertBefore(sheet, hand);
-    const done = () => { if (sheet.isConnected) { box.dataset.shade = ref; sheet.remove(); } };
-    sheet.animate([{ clipPath: 'circle(0% at 66% 50%)' }, { clipPath: 'circle(142% at 66% 50%)' }], { duration: 1000, easing: 'cubic-bezier(0.4, 0, 0.1, 1)' }).finished.then(done, done);
-  };
+
+  /* ---------- Une main ---------- */
+  const hands = new WeakMap();
+  const watch = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    const hand = hands.get(target);
+    if (!hand) return;
+    hand.seen = isIntersecting;
+    if (isIntersecting) hand.start();
+  }), { rootMargin: '200px' });
+
+  class Hand {
+    constructor(el) {
+      this.el = el;
+      this.box = el.parentElement;
+      this.rings = new Map();
+      this.queue = Promise.resolve();
+      this.canvas = document.createElement('canvas');
+      this.canvas.className = 'hand__live';
+      this.canvas.setAttribute('aria-hidden', 'true');
+      this.ink = this.canvas.getContext('2d');
+      this.sheet = document.createElement('canvas');
+      this.flats = [];
+      this.resize = new ResizeObserver(() => { this.measure(); this.paint(); });
+      hands.set(el, this);
+      live.add(this);
+      watch.observe(el);
+    }
+    get image() { return $('img:last-of-type', this.el); }
+    // Première image dessinée : la photo de la page laisse la place à la scène.
+    start() {
+      this.ready ??= (async () => {
+        const ref = this.image?.dataset.pose;
+        if (!ref) return;
+        this.now = await kit(ref, Pose.tone);
+        this.el.after(this.canvas);
+        this.resize.observe(this.box);
+        this.measure(); this.paint();
+        this.el.classList.add('is-live');
+      })().catch(() => {});
+      return this.ready;
+    }
+    end() { this.resize.disconnect(); watch.unobserve(this.el); }
+    measure() {
+      const { el, box, canvas } = this;
+      this.w = box.clientWidth; this.h = box.clientHeight;
+      this.side = el.offsetWidth;
+      this.left = el.offsetLeft; this.top = el.offsetTop;
+      const dense = Math.min(2, devicePixelRatio || 1, Math.max(1, 1400 / Math.max(1, this.side)));
+      const [w, h] = [Math.round(this.w * dense), Math.round(this.h * dense)];
+      this.dense = dense;
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      const s = Math.min(1200, Math.round(this.side * dense));
+      if (this.sheet.width !== s) { this.sheet.width = s; this.sheet.height = s; }
+    }
+    // Les ongles seuls, avec leur reflet déplacé par la lumière.
+    polish(set) {
+      const { sheet } = this; const s = sheet.width; const ink = sheet.getContext('2d');
+      ink.globalCompositeOperation = 'source-over';
+      if (s) ink.clearRect(0, 0, s, s);
+      if (!set.nails || !s) return null;
+      const sweep = this.glint ? (1 - out(clamp((performance.now() - this.glint) / 1100))) * -0.09 : 0;
+      ink.drawImage(set.nails, 0, 0, s, s);
+      ink.globalCompositeOperation = 'source-atop';
+      ink.drawImage(set.gloss, (light.x + sweep) * s, (light.y + sweep) * s, s, s);
+      return sheet;
+    }
+    // La main et ses ongles, prêts à dessiner d'un coup tant que la lumière ne bouge pas.
+    flat(set) {
+      const s = this.sheet.width;
+      const sweep = this.glint ? performance.now() : 0;
+      const key = `${set.tone}${set.ref} ${s} ${light.x.toFixed(4)} ${light.y.toFixed(4)} ${sweep}`;
+      const kept = this.flats.find((item) => item.key === key);
+      if (kept) return kept.canvas;
+      // Deux feuilles suffisent : la main portée et celle qui arrive.
+      const item = this.flats.find((other) => other.set === set) || (this.flats.length < 2 ? null : this.flats.find((other) => other.set !== this.now && other.set !== this.move?.set) || this.flats[0]) || { canvas: document.createElement('canvas') };
+      if (!this.flats.includes(item)) this.flats.push(item);
+      item.set = set; item.key = key;
+      const { canvas } = item;
+      if (canvas.width !== s) { canvas.width = s; canvas.height = s; }
+      const ink = canvas.getContext('2d');
+      ink.clearRect(0, 0, s, s);
+      ink.drawImage(set.hand, 0, 0, s, s);
+      const nails = this.polish(set);
+      if (nails) ink.drawImage(nails, 0, 0);
+      return canvas;
+    }
+    draw(set, [x, y, side], rings = true) {
+      const { ink } = this;
+      if (!this.sheet.width) return;
+      ink.drawImage(this.flat(set), x, y, side, side);
+      if (rings) this.rings.forEach((ring) => {
+        const image = ring.images?.[set.tone];
+        if (!image) return;
+        const t = ring.since ? out(clamp((performance.now() - ring.since) / 460)) : 1;
+        const [ax, ay] = ring.way;
+        ink.globalAlpha = clamp(t * 2);
+        ink.drawImage(image, x + ax * (1 - t) * side * 0.07, y + ay * (1 - t) * side * 0.07, side, side);
+        ink.globalAlpha = 1;
+      });
+    }
+    // Bande qui avance de la base vers la pointe du doigt.
+    band([bx, by, ux, uy, l, w], p, [x, y, side]) {
+      const { ink } = this; const k = side / 100; const half = w * 0.66;
+      const far = mix(-l * 0.12, l * 1.45, p);
+      const at = (t, s) => [x + (bx + ux * t - uy * s) * k, y + (by + uy * t + ux * s) * k];
+      ink.beginPath();
+      ink.moveTo(...at(-l * 0.16, -half)); ink.lineTo(...at(far - w * 0.4, -half));
+      ink.quadraticCurveTo(...at(far + w * 0.4, 0), ...at(far - w * 0.4, half));
+      ink.lineTo(...at(-l * 0.16, half)); ink.closePath();
+    }
+    // Les nouveaux ongles remplacent les anciens, doigt par doigt (p : 0 à 1).
+    cover(set, parts, frame) {
+      const { ink } = this;
+      const both = this.now.shape.map((nail, index) => (nail[4] > set.shape[index][4] ? nail : set.shape[index]));
+      parts.forEach((p, index) => {
+        if (p <= 0) return;
+        ink.save();
+        this.band(both[index], p, frame); ink.clip();
+        ink.clearRect(0, 0, this.w, this.h);
+        // « lighter » : le bord de la bande se raccorde sans laisser de trait.
+        ink.globalCompositeOperation = 'lighter';
+        this.draw(set, frame, false);
+        ink.restore();
+      });
+    }
+    frame() { return [this.left + (this.shiftX || 0), this.top + (this.shiftY || 0), this.side * (this.zoom || 1)]; }
+    ground() {
+      let node = this.box;
+      while (node && /^(rgba\(0, 0, 0, 0\)|transparent)$/.test(getComputedStyle(node).backgroundColor)) node = node.parentElement;
+      return node ? getComputedStyle(node).backgroundColor : '#fff';
+    }
+    get busy() {
+      const now = performance.now();
+      if (this.glint && now - this.glint > 1200) this.glint = 0;
+      let rings = false;
+      this.rings.forEach((ring) => { if (ring.since && now - ring.since < 560) rings = true; });
+      return Boolean(this.move || this.glint || rings);
+    }
+    paint(now = performance.now()) {
+      const { ink, move } = this;
+      if (!this.now || !this.w) return;
+      ink.setTransform(this.dense, 0, 0, this.dense, 0, 0);
+      ink.imageSmoothingQuality = 'high';
+      ink.clearRect(0, 0, this.w, this.h);
+      const frame = this.frame();
+      this.draw(this.now, frame);
+      if (this.over) this.cover(this.over.set, this.over.parts, frame);
+      if (!move) return;
+      if (move.land) this.cover(move.set, move.land.map((time) => clamp((now - time) / 170)), frame);
+      else this.bubble(move, now, frame);
+      if (now >= move.end) this.settle();
+    }
+    // La bulle quitte son coin avec l'autre main dedans, prend sa place, puis s'ouvre.
+    bubble({ set, from, start, ground }, now, [x, y, side]) {
+      const { ink } = this; const time = Math.max(0, now - start);
+      const p = inOut(clamp(time / 620));
+      const size = mix(from.r / HEART[2], side, p);
+      const cx = mix(from.x, x + HEART[0] * side, p); const cy = mix(from.y, y + HEART[1] * side, p);
+      const open = clamp((time - 560) / 400);
+      const far = Math.hypot(Math.max(cx, this.w - cx), Math.max(cy, this.h - cy)) + 10;
+      ink.save();
+      ink.beginPath(); ink.arc(cx, cy, mix(HEART[2] * size, far, open * open * (3 - 2 * open)), 0, 7); ink.clip();
+      ink.fillStyle = ground; ink.fillRect(0, 0, this.w, this.h);
+      ink.fillStyle = `rgba(255, 255, 255, ${0.62 * (1 - clamp((time - 200) / 420))})`; ink.fillRect(0, 0, this.w, this.h);
+      this.draw(set, [cx - HEART[0] * size, cy - HEART[1] * size, size]);
+      ink.restore();
+    }
+    settle() {
+      const { move } = this;
+      if (!move) return;
+      this.move = null;
+      this.now = move.set;
+      move.sprites?.forEach((node) => node.remove());
+      this.mirror(move.set, move.alt);
+      this.paint();
+      move.done();
+    }
+    // La photo sous la scène suit : elle porte le texte alternatif et sert de secours.
+    mirror(set, alt) {
+      const { image } = this;
+      if (!image) return;
+      $$('img', this.el).forEach((other) => { if (other !== image) other.remove(); });
+      image.dataset.pose = set.ref;
+      if (alt !== undefined) image.alt = alt || '';
+      dress(image);
+    }
+    run(move) { return new Promise((done) => { this.move = { ...move, done }; wakeUp(); if (document.hidden) this.settle(); }); }
+
+    /* Cinq ongles partent de leur place dans le menu et se posent sur les doigts. */
+    async wear(set, alt, from) {
+      this.flat(set);
+      const [x, y, side] = this.frame(); const k = side / 100;
+      const root = this.el.closest('.picker, .match, .wheel, .versus__stage, product-info') || this.box;
+      const edge = root.getBoundingClientRect(); const own = this.box.getBoundingClientRect();
+      const [ox, oy] = [own.left - edge.left - root.clientLeft, own.top - edge.top - root.clientTop];
+      const nails = this.polish(set);
+      const start = performance.now() + 16; const land = []; const sprites = [];
+      const order = [1, 2, 3, 4, 0]; const time = 600;
+      set.shape.forEach((nail, index) => {
+        const [bx, by, ux, uy, l, w] = nail;
+        const [wide, tall] = [w * 1.4 * k, l * 1.16 * k];
+        const delay = order[index] * 80;
+        land[index] = start + delay + time - 70;
+        if (!nails) return;
+        const angle = Math.atan2(ux, -uy);
+        const node = document.createElement('canvas');
+        const dense = this.dense; node.width = Math.ceil(wide * dense); node.height = Math.ceil(tall * dense);
+        const pen = node.getContext('2d');
+        const middle = [(bx + ux * l / 2) * k, (by + uy * l / 2) * k];
+        pen.scale(dense, dense); pen.translate(wide / 2, tall / 2); pen.rotate(-angle); pen.translate(-middle[0], -middle[1]);
+        pen.drawImage(nails, 0, 0, side, side);
+        node.className = 'hand__fly';
+        node.style.width = `${wide}px`; node.style.height = `${tall}px`;
+        root.append(node); sprites.push(node);
+        const goal = [ox + x + middle[0], oy + y + middle[1]];
+        const first = from
+          ? [from.left + from.width / 2 - edge.left - root.clientLeft, from.top + from.height / 2 - edge.top - root.clientTop]
+          : [goal[0] + ux * side * 0.26 + side * 0.08, goal[1] + uy * side * 0.26];
+        const grow = from ? from.height / tall * 0.98 : 1.4;
+        const bend = from ? [mix(first[0], goal[0], 0.35) + (index - 2) * 18, Math.min(first[1], goal[1]) - 60] : [mix(first[0], goal[0], 0.4), mix(first[1], goal[1], 0.4)];
+        const turn = from ? 0 : angle + (index % 2 ? 0.5 : -0.5);
+        const steps = Array.from({ length: 17 }, (_, step) => {
+          const u = step / 16; const q = 1 - (1 - u) ** 2.4;
+          const point = [0, 1].map((axis) => (1 - q) ** 2 * first[axis] + 2 * q * (1 - q) * bend[axis] + q * q * goal[axis]);
+          return { opacity: Math.min(1, u * 10), transform: `translate(${point[0] - wide / 2}px, ${point[1] - tall / 2}px) rotate(${mix(turn, angle, inOut(q))}rad) scale(${mix(grow, 1, q) * (1 + 0.22 * Math.sin(Math.PI * u))})` };
+        });
+        node.animate(steps, { duration: time, delay, fill: 'both' });
+        // Une pression, puis l'ongle fait partie de la main.
+        setTimeout(() => node.remove(), delay + time + 60);
+      });
+      await this.run({ set, alt, land, sprites, end: Math.max(...land) + 260 });
+    }
+  }
+  const handOf = (el) => hands.get(el) || new Hand(el);
+
+  // La couleur du modèle gagne tout le bloc.
+  const wash = (el, ref) => { const box = el.closest('[data-shade]'); if (box) box.dataset.shade = ref; };
+  // Les bulles montrent les autres mains avec les mêmes ongles.
+  const bubbles = (el, ref) => $$('.tones', el.closest('.picker, .show, .match, .versus') || el.parentElement).forEach((group) => $$('[data-tone] i', group).forEach((node) => { node.style.backgroundImage = `url("${address(ref, `-t${node.parentElement.dataset.tone}-s.webp`)}")`; }));
 
   const Pose = window.Pose = {
-    tone: 3,
-    warm(ref) {
-      load(file(ref)).catch(() => {});
-      load(address(ref, '-n.webp')).catch(() => {});
-      load(address(ref, '-a.webp'), true).catch(() => {});
-    },
+    tone: 2,
+    warm(ref) { kit(ref, Pose.tone).catch(() => {}); },
     address,
 
-    /* Pose les ongles d'un modèle sur la main affichée. Un nouvel appel remplace le précédent. */
-    async press(hand, ref, alt) {
-      const run = hand.run = {};
-      const src = file(ref);
-      const sheet = address(ref, '-n.webp');
-      const nails = Promise.race([load(sheet).catch(() => null), new Promise((done) => { setTimeout(done, 900); })]);
-      const cut = hand.closest('.cutout');
-      const outline = cut && load(address(ref, '-a.webp'), true).catch(() => null);
-      try { await load(src); await outline; } catch {
-        // Photo introuvable : la main de départ laisse la place à la photo de la page.
-        $('.hand__base', hand)?.remove();
-        hand.closest('.picker')?.classList.add('is-posed');
-        return;
+    /* Pose un modèle sur la main. Un nouvel appel attend la fin du geste en cours et remplace les suivants. */
+    async press(el, ref, alt, source) {
+      const hand = handOf(el);
+      const wish = hand.wish = { ref, alt };
+      await hand.start();
+      const set = await kit(ref, Pose.tone).catch(() => null);
+      if (hand.wish !== wish || !hand.now || !set) return;
+      if (hand.move) { hand.settle(); await null; if (hand.wish !== wish) return; }
+      if (hand.now.ref === ref && hand.now.tone === set.tone) { hand.mirror(set, alt); wash(el, ref); bubbles(el, ref); return; }
+      wash(el, ref);
+      if (!motion || document.hidden || !hand.seen || !set.shape || !hand.now.shape || hand.now.tone !== set.tone) {
+        hand.now = set; hand.mirror(set, alt); hand.paint(); bubbles(el, ref); return;
       }
-      const ready = motion && await nails;
-      if (hand.run !== run) return;
-      $$('.hand__patch, .hand__nail', hand).forEach((node) => node.remove());
-      const picker = hand.closest('.picker');
-      const old = $$('img', hand).filter((image) => image.classList.contains('hand__base') || !picker || picker.classList.contains('is-posed'));
-      const shown = old.at(-1);
-      const covered = [];
-      if (cut) old.forEach((image) => carve(image, []));
-      const settle = () => {
-        const next = photo(ref, file(ref), alt);
-        const past = $$('img', hand);
-        hand.append(next);
-        const clear = () => past.forEach((image) => image.remove());
-        if (cut && !document.hidden) requestAnimationFrame(() => requestAnimationFrame(clear)); else clear();
-        wash(hand, ref);
-        const clean = () => { if (hand.run === run) $$('.hand__patch, .hand__nail', hand).forEach((node) => node.remove()); };
-        next.decode().then(clean, clean);
-        picker?.classList.add('is-posed');
-        shine(hand, ref, true);
-      };
-      if (shown?.dataset.pose === ref && picker?.classList.contains('is-posed')) return;
-      if (!ready || !shown || document.hidden) { settle(); return; }
-
-      const unit = hand.clientWidth / 100;
-      $('.hand__shine', hand)?.remove();
-      const landings = FINGERS.map((finger, index) => {
-        const patch = document.createElement('div');
-        patch.className = 'hand__patch';
-        place(patch, finger.skin, src);
-        if (cut) { patch.dataset.shade = ref; fit(patch, finger.skin); }
-        const nail = nailNode(finger, sheet);
-        const [ax, ay] = finger.axis;
-        const far = 17 * unit;
-        const spin = index % 2 ? 16 : -14;
-        hand.append(patch, nail);
-        const delay = index * 80;
-        nail.animate([
-          { opacity: 0, transform: `translate(${ax * far + 10 * unit}px, ${ay * far}px) rotate(${spin}deg) scale(1.5)`, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
-          { opacity: 1, offset: 0.3 },
-          { opacity: 1, transform: `translate(${ax * 1.2 * unit}px, ${ay * 1.2 * unit}px) rotate(0deg) scale(1.08)`, offset: 0.72, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
-          { opacity: 1, transform: 'translate(0, 0) scale(0.975)', offset: 0.88 },
-          { opacity: 1, transform: 'none' },
-        ], { duration: 680, delay, fill: 'both' });
-        return patch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, delay: delay + 500, fill: 'both' }).finished.then(() => {
-          if (!cut || hand.run !== run) return;
-          covered.push(finger.skin);
-          old.forEach((image) => carve(image, covered));
-        });
-      });
-      setTimeout(() => { if (hand.run === run) wash(hand, ref); }, 430);
-      if (picker) {
-        hand.animate([{ transform: 'none' }, { transform: 'scale(1.012)', offset: 0.6 }, { transform: 'none' }], { duration: 1000, easing: 'ease-in-out' });
-      }
-      await Promise.all([...landings, new Promise((done) => { setTimeout(done, 970); })]).catch(() => {});
-      if (hand.run === run) settle();
+      const rect = source?.isConnected ? source.getBoundingClientRect() : null;
+      await hand.wear(set, alt, rect?.height ? rect : null);
+      bubbles(el, hand.now.ref);
     },
 
-    /* À l'arrivée : les ongles se pressent l'un après l'autre, la lumière passe. */
-    greet(hand) {
-      const { pose } = $('img:last-of-type', hand)?.dataset || {};
-      if (!motion || !pose || document.hidden) return;
-      const run = hand.run = {};
-      load(address(pose, '-n.webp')).then((sheet) => {
-        if (hand.run !== run) return;
-        FINGERS.forEach((finger, index) => {
-          const node = nailNode(finger, sheet);
-          hand.append(node);
-          node.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'scale(1.13)', offset: 0.4 }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 90 * index, easing: 'ease-in-out' }).finished.then(() => node.remove(), () => node.remove());
-        });
-        shine(hand, pose, true);
-      }, () => {});
+    /* À l'arrivée, la lumière passe sur les ongles. */
+    greet(el) {
+      if (!motion || !el) return;
+      const hand = handOf(el);
+      hand.start().then(() => { hand.glint = performance.now(); wakeUp(); });
     },
 
     /* Un ongle part du bouton et rejoint le panier. */
@@ -217,131 +384,115 @@
     },
   };
 
-  /* ---------- Reflet : une lumière qui glisse sur les ongles, plus vive sur les chromés ---------- */
-  const mirrors = Object.fromEntries((window.poseMirrors || '').split(' ').map((item) => item.split(':')));
-  const lit = new Set();
-  const light = { goal: 0, now: 0, live: false, pointer: 0, tilt: 0 };
-  const paintLight = (node) => {
-    if (!node.isConnected) { lit.delete(node); return; }
-    const span = node.parentElement.clientWidth * 0.242;
-    node.firstElementChild.style.transform = `translateX(${((light.now % 1) * span).toFixed(1)}px)`;
-  };
-  const moveLight = () => {
-    light.now += (light.goal - light.now) * 0.09;
-    lit.forEach(paintLight);
-    light.live = Math.abs(light.goal - light.now) > 0.002 && lit.size > 0;
-    if (light.live) requestAnimationFrame(moveLight);
-  };
-  const aimLight = () => {
-    light.goal = light.pointer + light.tilt + (scrollY / innerHeight) * 0.9;
-    if (!light.live && lit.size) { light.live = true; requestAnimationFrame(moveLight); }
-  };
-  const watchLight = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting) { lit.add(target); paintLight(target); } else lit.delete(target);
-  }));
-  function shine(hand, ref, glint) {
-    if (!motion || !CSS.supports('mask-size', '1px')) return;
-    const old = $('.hand__shine', hand);
-    if (old) { lit.delete(old); watchLight.unobserve(old); old.remove(); }
-    const node = document.createElement('div');
-    node.className = `hand__shine ${mirrors[ref] ? `hand__shine--${mirrors[ref]}` : ''}`;
-    node.style.maskImage = `url("${address(ref, '-n.webp')}")`;
-    node.append(document.createElement('i'));
-    hand.append(node);
-    watchLight.observe(node);
-    if (glint) node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-    if (glint) node.firstElementChild.animate([{ translate: '-18% 0' }, { translate: '0 0' }], { duration: 1300, easing: EASE });
+  /* ---------- Changer de main ---------- */
+  const KEY = 'pose-main';
+  // La même photo, sur la main choisie.
+  function dress(image) {
+    const { pose } = image.dataset;
+    const swap = (text) => { const next = text.replace(/-t[1-3](?=[.-])/g, `-t${Pose.tone}`); return pose ? next.replace(/pose-ew[a-z]+-\d+[a-z]?(?=-t)/g, `pose-${pose}`) : next; };
+    const [src, srcset] = [image.getAttribute('src'), image.getAttribute('srcset')];
+    if (srcset && swap(srcset) !== srcset) image.setAttribute('srcset', swap(srcset));
+    if (src && swap(src) !== src) image.src = swap(src);
   }
-
-  /* ---------- Teint ---------- */
-  const KEY = 'pose-teint';
-  const dress = (image, live) => {
-    const { pose, kind } = image.dataset;
-    if (!pose) return;
-    image.dataset.first ??= JSON.stringify([image.getAttribute('src'), image.getAttribute('srcset')]);
-    const [src, srcset] = JSON.parse(image.dataset.first);
-    const native = Pose.tone === 3;
-    const wanted = native && !image.classList.contains('is-on') ? src : file(pose);
-    if (image.getAttribute('src') === wanted) return;
-    const apply = () => {
-      image.classList.toggle('is-crop', kind === 'detail' && !native);
-      if (native && srcset) image.setAttribute('srcset', srcset); else image.removeAttribute('srcset');
-      image.src = wanted;
-    };
-    if (live && image.loading !== 'lazy') load(wanted).then(apply, () => {}); else apply();
-  };
-  // Le teint remonte du poignet vers les doigts.
-  const sweep = async (hand) => {
-    const current = $$('img', hand).at(-1);
-    const { pose } = current?.dataset || {};
-    if (!pose) return;
-    if (hand.closest('.picker') && !hand.closest('.picker').classList.contains('is-posed')) { dress(current); return; }
-    const run = hand.run = {};
-    const src = file(pose);
-    try { await load(src); } catch { return; }
-    if (hand.run !== run) return;
-    $$('.hand__patch, .hand__nail', hand).forEach((node) => node.remove());
-    const next = photo(pose, src, current.alt);
-    hand.append(next);
-    if (motion) await next.animate([{ clipPath: 'circle(0% at 96% 104%)' }, { clipPath: 'circle(150% at 96% 104%)' }], { duration: 900, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }).finished.catch(() => {});
-    if (hand.run === run) $$('img', hand).forEach((image) => image !== next && image.remove());
-  };
+  const TONAL = '[data-pose], [data-tonal]';
   const paintTones = () => $$('[data-tone]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.tone) === Pose.tone)));
-  const setTone = (tone, live) => {
+  // La main quittée prend, dans chaque groupe, la place de celle qu'on a choisie.
+  const trade = (before, after) => $$('.tones').forEach((group) => {
+    const [a, b] = [before, after].map((tone) => $(`[data-tone="${tone}"]`, group));
+    if (a && b) [a.style.order, b.style.order] = [b.style.order || b.dataset.tone, a.style.order || a.dataset.tone];
+  });
+  const change = async (el, tone, button) => {
+    const hand = handOf(el);
+    await hand.start();
+    if (!hand.now) return;
+    if (hand.move) { hand.settle(); await null; }
+    const ref = hand.wish?.ref || hand.now.ref; const alt = hand.wish?.alt;
+    const set = await kit(ref, tone).catch(() => null);
+    if (!set || Pose.tone !== tone) return;
+    await hand.fitRings();
+    if (!motion || document.hidden || !hand.seen) { hand.now = set; hand.mirror(set, alt); hand.paint(); return; }
+    const own = hand.box.getBoundingClientRect(); const spot = button?.getBoundingClientRect();
+    // Un bouton hors de la scène : la bulle entre par le bord le plus proche.
+    const from = spot?.width
+      ? { x: Math.min(hand.w, Math.max(0, spot.left - own.left + spot.width / 2)), y: Math.min(hand.h, Math.max(0, spot.top - own.top + spot.width / 2)), r: spot.width / 2 }
+      : { x: 40, y: 40, r: 30 };
+    hand.flat(set);
+    const start = performance.now() + 16;
+    await hand.run({ set, alt, from, start, ground: hand.ground(), end: start + 970 });
+  };
+  const setTone = (tone, live, button) => {
+    const before = Pose.tone;
     Pose.tone = tone;
-    paintTones();
-    $$('[data-pose]').forEach((image) => { if (!live || !image.closest('[data-stage], [data-hand]')) dress(image, live); });
-    if (live) $$('[data-stage], [data-hand]').forEach((hand) => { if (!hand.closest('pose-scene')) sweep(hand); });
+    if (!live) trade(before, tone);
+    $$(TONAL).forEach((image) => { if (!image.closest('[data-stage], [data-hand]') || !live) dress(image); });
+    if (live) {
+      const group = button.closest('.tones');
+      // Le bouton choisi a son double dans chaque scène : c'est de là que part la bulle.
+      const spots = new Map($$('[data-stage], [data-hand]').map((el) => {
+        const scope = el.closest('.picker, .show, .match, .versus');
+        const twin = scope?.contains(button) || !scope ? button : $(`.tones [data-tone="${tone}"]`, scope);
+        return [el, twin && twin.getBoundingClientRect()];
+      }));
+      spots.forEach((rect, el) => { if (hands.has(el)) change(el, tone, rect && { getBoundingClientRect: () => rect }); else dress($('img', el)); });
+      trade(before, tone);
+      const old = group && $(`[data-tone="${before}"]`, group);
+      paintTones();
+      if (old) {
+        old.focus({ preventScroll: true });
+        if (motion) $('i', old).animate([{ scale: 0, opacity: 0 }, { scale: 0, opacity: 0, offset: 0.62 }, { scale: 1, opacity: 1 }], { duration: 1050, easing: EASE });
+      }
+    } else paintTones();
     document.dispatchEvent(new CustomEvent('pose:tone'));
   };
   const enableTones = (scope) => $$('[data-tones]', scope).forEach((node) => { node.hidden = false; });
-  let saved = 3;
-  try { saved = Number(localStorage.getItem(KEY)) || 3; } catch { /* stockage bloqué */ }
+  let saved = 2;
+  try { saved = Number(localStorage.getItem(KEY)) || 2; } catch { /* stockage bloqué */ }
   if (sample) {
     enableTones(document);
-    if (saved !== 3 && saved > 0 && saved < 6) setTone(saved);
+    if ([1, 3].includes(saved)) setTone(saved);
     document.addEventListener('click', (event) => {
       const button = event.target.closest('[data-tone]');
       if (!button || Number(button.dataset.tone) === Pose.tone) return;
       try { localStorage.setItem(KEY, button.dataset.tone); } catch { /* stockage bloqué */ }
-      setTone(Number(button.dataset.tone), true);
+      setTone(Number(button.dataset.tone), true, button);
     });
   }
 
-  /* ---------- Bijoux : des calques posés sur la main, au même cadrage que les photos ---------- */
+  /* ---------- Bijoux : posés sur la main, au même cadrage que les photos ---------- */
   const TRAY = 'pose-bagues';
   const RINGS = { anneau: [-0.8, 0.3], duo: [0.5, 0.87], jonc: [0.66, 0.75], phalange: [0.8, 0.6] };
-  let worn = { metal: 'or', list: ['anneau', 'phalange'] };
+  let worn = { metal: 'or', list: [] };
   try { worn = { ...worn, ...JSON.parse(localStorage.getItem(TRAY)) }; } catch { /* stockage bloqué */ }
+  Hand.prototype.fitRings = async function fitRings(fresh) {
+    if (!this.jewelry) return;
+    [...this.rings.keys()].forEach((name) => { if (!worn.list.includes(name)) this.rings.delete(name); });
+    await Promise.all(worn.list.filter((name) => RINGS[name]).map(async (name) => {
+      const { metal } = worn; const { tone } = Pose;
+      const ring = this.rings.get(name) || { way: RINGS[name], images: {} };
+      if (ring.metal !== metal) { ring.images = {}; ring.metal = metal; }
+      if (ring.images[tone]) { this.rings.set(name, ring); return; }
+      const image = await load(address(`j-${name}-${metal}`, `-t${tone}.webp`)).catch(() => null);
+      if (!image || !worn.list.includes(name) || worn.metal !== metal) return;
+      ring.images[tone] = image;
+      if (motion && (fresh === name || fresh === true)) ring.since = performance.now();
+      this.rings.set(name, ring);
+    }));
+    this.paint(); wakeUp();
+  };
   const trays = new Set();
   const enableJewels = (box) => {
-    const hand = $('.hand', box.closest('.picker, .show, .match') || box);
-    if (!sample || !hand || !box.hidden) return;
+    const el = $('.hand', box.closest('.picker, .show, .match') || box);
+    if (!sample || !el || !box.hidden) return;
+    const hand = handOf(el);
+    hand.jewelry = true;
     const draw = (fresh) => {
       box.dataset.metal = worn.metal;
       $$('[data-metal]', box).forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.metal === worn.metal)));
-      $$('[data-jewel]', box).forEach((button) => {
-        const name = button.dataset.jewel;
-        const on = worn.list.includes(name);
-        button.setAttribute('aria-pressed', String(on));
-        let layer = $(`[data-layer="${name}"]`, hand);
-        if (!on) { layer?.remove(); return; }
-        if (!layer) {
-          layer = document.createElement('i');
-          layer.className = 'hand__jewel'; layer.dataset.layer = name;
-          hand.append(layer);
-        }
-        const src = address(`j-${name}-${worn.metal}`, '.webp');
-        load(src).then(() => {
-          layer.style.backgroundImage = `url("${src}")`;
-          if (!motion || (fresh !== name && fresh !== true)) return;
-          // La bague glisse depuis le bout du doigt.
-          const [x, y] = RINGS[name].map((side) => side * hand.clientWidth * 0.07);
-          layer.animate([{ opacity: 0, transform: `translate(${x}px, ${y}px)` }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE });
-        }, () => layer.remove());
-      });
+      $$('[data-jewel]', box).forEach((button) => button.setAttribute('aria-pressed', String(worn.list.includes(button.dataset.jewel))));
+      hand.fitRings(fresh);
     };
     box.hidden = false;
+    $$('[data-jewel-tab]', box.closest('.picker') || box).forEach((button) => { button.hidden = false; });
     box.addEventListener('click', (event) => {
       const button = event.target.closest('button');
       if (!button) return;
@@ -354,17 +505,19 @@
     });
     const paint = (fresh) => { if (box.isConnected) draw(fresh); else trays.delete(paint); };
     trays.add(paint);
-    draw(true);
+    draw();
   };
   $$('[data-jewels]').forEach(enableJewels);
+  $$('[data-stage], [data-hand]').forEach((el) => { if ($('[data-pose]', el)) handOf(el); });
 
   /* ---------- Contenu ajouté après coup (panier, filtres, recherche) ---------- */
   new MutationObserver((records) => {
     let tones = false;
     records.forEach(({ addedNodes }) => addedNodes.forEach((node) => {
       if (node.nodeType !== 1 || node.closest('.hand')) return;
-      if (Pose.tone !== 3) (node.matches('[data-pose]') ? [node] : $$('[data-pose]', node)).forEach((image) => dress(image));
-      if (sample && (node.matches('[data-tones]') || $('[data-tones]', node))) { enableTones(node.parentElement || node); tones = true; }
+      if (Pose.tone !== 2) (node.matches(TONAL) ? [node] : $$(TONAL, node)).forEach((image) => dress(image));
+      $$('[data-stage], [data-hand]', node).forEach((el) => { if ($('[data-pose]', el)) handOf(el); });
+      if (sample && (node.matches('[data-tones]') || $('[data-tones]', node))) { enableTones(node.parentElement || node); $$('.tones', node).forEach((group) => { const [a, b] = [2, Pose.tone].map((tone) => $(`[data-tone="${tone}"]`, group)); if (a && b && a !== b) [a.style.order, b.style.order] = [Pose.tone, 2]; }); tones = true; }
       $$('[data-jewels]', node).forEach(enableJewels);
     }));
     if (tones) paintTones();
@@ -626,6 +779,70 @@
     $$('nail-compare').forEach((node) => node.split(node.value));
   });
 
+  /* ---------- Essayage en grand, depuis la fiche ---------- */
+  const shot = () => $('.gallery__item--hand');
+  // La photo de la fiche grandit jusqu'à l'essayage, puis reprend sa place.
+  const morph = (from, to, change) => {
+    if (!motion || !document.startViewTransition || !from || !to) { change(); return Promise.resolve(); }
+    from.style.viewTransitionName = 'pose';
+    const move = document.startViewTransition(() => {
+      from.style.viewTransitionName = '';
+      to.style.viewTransitionName = 'pose';
+      change();
+    });
+    return move.finished.catch(() => {}).then(() => { to.style.viewTransitionName = ''; });
+  };
+  const leave = (box) => {
+    if (!box.open) return;
+    const page = shot();
+    morph($('.picker__stage', box), page, () => box.close()).then(() => { if (page?.isConnected) page.style.viewTransitionName = 'pose'; });
+  };
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const opener = event.target.closest('[data-try-open]');
+    if (opener) {
+      const box = $('[data-tryon]', opener.closest('product-info'));
+      $('[data-gallery]', opener.closest('product-info')).scrollLeft = 0;
+      const stage = $('.picker__stage', box);
+      $$('img[loading]', stage).forEach((image) => { image.loading = 'eager'; });
+      handOf($('.hand', stage)).start();
+      morph(shot(), stage, () => box.showModal()).then(() => Pose.greet($('.hand', stage)));
+      return;
+    }
+    const close = event.target.closest('[data-try-close]');
+    if (close) { leave(close.closest('dialog')); return; }
+    // La bulle « Bijoux » remplace l'éventail par les bagues, et revient.
+    const tab = event.target.closest('[data-jewel-tab]');
+    if (tab) {
+      const panel = tab.closest('.picker');
+      const open = panel.dataset.group !== 'bijoux';
+      panel.dataset.group = open ? 'bijoux' : '';
+      tab.setAttribute('aria-pressed', String(open));
+      if (open && motion) $$('.jewel', panel).forEach((node, index) => node.animate([{ opacity: 0, transform: 'translateY(28px) scale(0.9)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: index * 45, easing: EASE, fill: 'backwards' }));
+      return;
+    }
+    // Même modèle : la fiche est déjà la bonne, on referme.
+    const link = event.target.closest('[data-try-link]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (new URL(link.href).pathname === location.pathname) { event.preventDefault(); event.stopPropagation(); leave(link.closest('dialog')); }
+  }, true);
+
+  /* D'une carte à sa fiche : la photo garde sa place à l'écran. */
+  const main = shot();
+  if (main) { main.style.viewTransitionName = 'pose'; Pose.greet($('.hand', main)); }
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.card__title a, .picker [data-link]:not([data-try-link]), .match [data-link]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (shot()) shot().style.viewTransitionName = '';
+    const media = $('.card__media, .picker__stage, .match__stage', link.closest('.card, .picker, .match'));
+    if (media) media.style.viewTransitionName = 'pose';
+  });
+  addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    $$('.card__media, .picker__stage, .match__stage').forEach((node) => { node.style.viewTransitionName = ''; });
+    if (shot()) shot().style.viewTransitionName = 'pose';
+  });
+
   if (!motion) return;
 
   /* ---------- Arrivées ---------- */
@@ -669,16 +886,9 @@
   $$('.picker .swatches li').forEach((node, index) => node.animate([{ opacity: 0, transform: 'translateY(-28px) rotate(-6deg)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 250 + index * 24, easing: EASE, fill: 'backwards' }));
 
   /* ---------- Lumière : pointeur, inclinaison, défilement ---------- */
-  const wake = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return;
-    wake.unobserve(target);
-    const image = $$('img', target).at(-1);
-    if (image?.dataset.pose && !$('.hand__shine, .hand__nail', target)) shine(target, image.dataset.pose, true);
-  }), { rootMargin: '200px' });
-  $$('[data-hand]').filter((hand) => !hand.closest('pose-scene')).forEach((hand) => wake.observe(hand));
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
-    light.pointer = (event.clientX / innerWidth) * 1.3 + (event.clientY / innerHeight) * 0.5;
+    light.pointer = [(0.5 - event.clientX / innerWidth) * 0.034, (0.5 - event.clientY / innerHeight) * 0.034];
     aimLight();
   }, { passive: true });
   addEventListener('scroll', aimLight, { passive: true });
@@ -686,14 +896,12 @@
   if (window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission && matchMedia('(pointer: coarse)').matches) {
     addEventListener('deviceorientation', (event) => {
       if (event.gamma === null) return;
-      light.tilt = event.gamma / 40 + event.beta / 60;
+      light.tilt = [mix(-0.02, 0.02, clamp(event.gamma / 90 + 0.5)), mix(-0.02, 0.02, clamp(event.beta / 120))];
       aimLight();
     }, { passive: true });
   }
 
   /* ---------- Défilement ---------- */
-  const mix = (a, b, t) => a + (b - a) * t;
-  const clamp = (value) => Math.min(1, Math.max(0, value));
   const smooth = (value) => { const t = clamp(value); return t * t * (3 - 2 * t); };
 
   const drifts = $$('[data-drift]').map((row) => ({ row, way: Number(row.dataset.drift), box: row.parentElement }));
@@ -717,37 +925,42 @@
   const scenes = [];
   customElements.define('pose-scene', class extends HTMLElement {
     async connectedCallback() {
-      this.hand = $('[data-hand]', this);
       this.steps = $$('.scene__steps li', this);
-      this.base = $('img', this.hand);
-      this.ref = this.dataset.photo;
       if (!sample || this.steps.length < 4) return;
-      this.after = photo(this.ref, file(this.ref), '');
-      this.after.loading = 'lazy';
-      this.after.style.opacity = 0;
-      this.nails = FINGERS.map((finger) => nailNode(finger, address(this.ref, '-n.webp')));
-      this.patches = FINGERS.map((finger) => {
-        const node = document.createElement('div');
-        node.className = 'hand__patch';
-        place(node, finger.skin, file(this.ref));
-        return node;
-      });
-      this.hand.append(...this.patches, this.after, ...this.nails);
+      this.hand = handOf($('[data-hand]', this));
+      document.addEventListener('pose:tone', () => this.dress());
+      await this.dress();
       this.classList.add('is-live');
-      document.addEventListener('pose:tone', () => {
-        dress(this.base);
-        this.after.src = file(this.ref);
-        this.patches.forEach((node, index) => place(node, FINGERS[index].skin, file(this.ref)));
-      });
       scenes.push(this);
       this.draw();
     }
+    // Les ongles à poser : cinq découpes prises sur la vraie photo.
+    async dress() {
+      const { hand } = this;
+      await hand.start();
+      const set = await kit(this.dataset.photo, Pose.tone).catch(() => null);
+      if (!set?.shape || !hand.now) return;
+      this.set = set;
+      this.nails?.forEach((node) => node.remove());
+      this.nails = set.shape.map(([bx, by, ux, uy, l, w]) => {
+        const node = document.createElement('canvas'); const s = 1200; const k = s / 100;
+        const [wide, tall] = [w * 1.4 * k, l * 1.16 * k];
+        node.width = wide; node.height = tall; node.className = 'hand__fly';
+        node.style.width = `${wide / 12}%`; node.style.height = `${tall / 12}%`;
+        const pen = node.getContext('2d');
+        pen.translate(wide / 2, tall / 2); pen.rotate(-Math.atan2(ux, -uy)); pen.translate(-(bx + ux * l / 2) * k, -(by + uy * l / 2) * k);
+        if (set.nails) { pen.drawImage(set.nails, 0, 0, s, s); pen.globalCompositeOperation = 'source-atop'; pen.drawImage(set.gloss, 0, 0, s, s); }
+        hand.el.append(node);
+        return node;
+      });
+      this.draw();
+    }
     draw() {
+      const { hand, set } = this;
       const box = this.getBoundingClientRect();
-      if (box.bottom < -200 || box.top > innerHeight + 200) return;
+      if (!set || box.bottom < -200 || box.top > innerHeight + 200) return;
       // p : 0 à 4, une unité par étape, comptée quand l'étape passe à la hauteur de lecture
-      const wide = innerWidth >= 990;
-      const line = innerHeight * (wide ? 0.55 : 0.76);
+      const line = innerHeight * (innerWidth >= 990 ? 0.55 : 0.76);
       let p = 0;
       this.steps.forEach((step, index) => {
         const rect = step.getBoundingClientRect();
@@ -755,21 +968,19 @@
       });
       const now = Math.min(3, Math.floor(p));
       if (now !== this.now) { this.now = now; this.steps.forEach((step, index) => step.classList.toggle('is-now', index === now)); }
-      const unit = this.hand.clientWidth / 100;
-      FINGERS.forEach((finger, index) => {
+      const unit = hand.side / 100;
+      const parts = set.shape.map(([bx, by, ux, uy, l, w], index) => {
         const come = smooth((p - 0.75 - index * 0.09) / 0.55);         // 2 : les ongles se présentent
         const land = smooth((p - 1.95 - index * 0.2) / 0.36);          // 3 : ils se posent un par un
-        const push = Math.sin(clamp((p - 3.1 - index * 0.07) / 0.4) * Math.PI);   // 4 : pression
-        const [ax, ay] = finger.axis;
         const gap = mix(34, 10, come) * (1 - land);
-        const tilt = mix(index % 2 ? 40 : -34, 0, come);
-        const scale = mix(mix(1.5, 1.14, come), 1, land) - push * 0.035;
-        this.nails[index].style.opacity = come;
-        this.nails[index].style.transform = `translate(${ax * gap * unit + (1 - come) * 14 * unit}px, ${ay * gap * unit}px) rotate(${tilt}deg) scale(${scale})`;
-        this.patches[index].style.opacity = smooth((land - 0.86) / 0.14);
+        const tilt = mix(index % 2 ? 0.7 : -0.6, 0, come);
+        const node = this.nails[index];
+        node.style.opacity = land < 1 ? come : 0;
+        node.style.transform = `translate(${(bx + ux * (l / 2 + gap) + (1 - come) * 14 - w * 0.7) * unit}px, ${(by + uy * (l / 2 + gap) - l * 0.58) * unit}px) rotate(${Math.atan2(ux, -uy) + tilt}rad) scale(${mix(mix(1.5, 1.14, come), 1, land)})`;
+        return clamp((land - 0.9) / 0.1);
       });
-      this.after.style.opacity = p > 3.05 ? 1 : 0;
-      this.hand.style.transform = `scale(${mix(1.16, 1, smooth(p / 3.6))}) translateY(${mix(0, 1.5, smooth(p))}%)`;
+      hand.over = { set, parts };
+      hand.paint();
     }
   });
 
@@ -780,83 +991,4 @@
   addEventListener('resize', request);
   addEventListener('load', request);
   request();
-
-  /* La main suit légèrement le pointeur. */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.picker__stage, .match__stage').forEach((stage) => {
-    const inner = $('.hand', stage);
-    const goal = [0, 0]; const spot = [0, 0]; let live = false;
-    const step = () => {
-      spot[0] += (goal[0] - spot[0]) * 0.07; spot[1] += (goal[1] - spot[1]) * 0.07;
-      inner.style.translate = `${spot[0].toFixed(2)}px ${spot[1].toFixed(2)}px`;
-      live = Math.abs(goal[0] - spot[0]) + Math.abs(goal[1] - spot[1]) > 0.1;
-      if (live) requestAnimationFrame(step);
-    };
-    const aim = (x, y) => { goal[0] = x; goal[1] = y; if (!live) { live = true; requestAnimationFrame(step); } };
-    inner.style.scale = '1.04';
-    stage.addEventListener('pointermove', (event) => {
-      const rect = stage.getBoundingClientRect();
-      aim(((event.clientX - rect.left) / rect.width - 0.5) * -20, ((event.clientY - rect.top) / rect.height - 0.5) * -14);
-    });
-    stage.addEventListener('pointerleave', () => aim(0, 0));
-  });
-
-  /* ---------- Essayage en grand, depuis la fiche ---------- */
-  const shot = () => $('.gallery__item--hand');
-  // La photo de la fiche grandit jusqu'à l'essayage, puis reprend sa place.
-  const morph = (from, to, change) => {
-    if (!motion || !document.startViewTransition || !from || !to) { change(); return Promise.resolve(); }
-    from.style.viewTransitionName = 'pose';
-    const move = document.startViewTransition(() => {
-      from.style.viewTransitionName = '';
-      to.style.viewTransitionName = 'pose';
-      change();
-    });
-    return move.finished.catch(() => {}).then(() => { to.style.viewTransitionName = ''; });
-  };
-  const leave = (box) => {
-    if (!box.open) return;
-    const page = shot();
-    morph($('.picker__stage', box), page, () => box.close()).then(() => { if (page?.isConnected) page.style.viewTransitionName = 'pose'; });
-  };
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    const opener = event.target.closest('[data-try-open]');
-    if (opener) {
-      const box = $('[data-tryon]', opener.closest('product-info'));
-      $('[data-gallery]', opener.closest('product-info')).scrollLeft = 0;
-      const stage = $('.picker__stage', box);
-      $$('img[loading]', stage).forEach((image) => { image.loading = 'eager'; });
-      morph(shot(), stage, () => box.showModal()).then(() => Pose.greet($('.hand', stage)));
-      return;
-    }
-    const close = event.target.closest('[data-try-close]');
-    if (close) { leave(close.closest('dialog')); return; }
-    const tab = event.target.closest('[data-group-tab]');
-    if (tab) {
-      const panel = tab.closest('.picker');
-      panel.dataset.group = tab.dataset.groupTab;
-      $$('[data-group-tab]', panel).forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
-      return;
-    }
-    // Même modèle : la fiche est déjà la bonne, on referme.
-    const link = event.target.closest('[data-try-link]');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (new URL(link.href).pathname === location.pathname) { event.preventDefault(); event.stopPropagation(); leave(link.closest('dialog')); }
-  }, true);
-
-  /* D'une carte à sa fiche : la photo garde sa place à l'écran. */
-  const main = shot();
-  if (main) { main.style.viewTransitionName = 'pose'; Pose.greet($('.hand', main)); }
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('.card__title a, .picker [data-link]:not([data-try-link]), .match [data-link]');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (shot()) shot().style.viewTransitionName = '';
-    const media = $('.card__media, .picker__stage, .match__stage', link.closest('.card, .picker, .match'));
-    if (media) media.style.viewTransitionName = 'pose';
-  });
-  addEventListener('pageshow', (event) => {
-    if (!event.persisted) return;
-    $$('.card__media, .picker__stage, .match__stage').forEach((node) => { node.style.viewTransitionName = ''; });
-    if (shot()) shot().style.viewTransitionName = 'pose';
-  });
 })();

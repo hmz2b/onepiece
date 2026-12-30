@@ -29,16 +29,15 @@
   {{ image | image_url: width: 1600 | image_tag: loading: loading, fetchpriority: priority, widths: '160, 240, 320, 480, 640, 800, 1000, 1200, 1600', sizes: sizes, alt: alt, class: class }}
 {%- elsif photo != blank -%}
   {%- assign base = photo | prepend: 'pose-' -%}
-  {%- assign large = base | append: '.jpg' -%}
-  {%- assign small = base | append: '-s.jpg' -%}
-  {%- assign detail = base | append: '-d.jpg' -%}
+  {%- assign large = base | append: '-t2.webp' -%}
+  {%- assign small = base | append: '-t2-s.webp' -%}
   {%- if kind == 'set' or kind == 'mood' -%}
     {%- assign suffix = '-b.jpg' -%}
     {%- if kind == 'set' -%}{%- assign suffix = '-k.jpg' -%}{%- endif -%}
     <img src="{{ base | append: suffix | asset_url }}" width="1000" height="1000" loading="{{ loading }}" alt="{{ alt | escape }}" class="{{ class }}">
   {%- elsif kind == 'detail' or kind == 'mini' -%}
-    <img data-pose="{{ photo }}" data-kind="detail" src="{{ detail | asset_url }}" width="720" height="720" loading="{{ loading }}" alt="{{ alt | escape }}" class="{{ class }}">
+    <img data-pose="{{ photo }}" data-shade="{{ photo }}" src="{{ large | asset_url }}" width="1200" height="1200" loading="{{ loading }}" alt="{{ alt | escape }}" class="is-crop {{ class }}">
   {%- else -%}
-    <img data-pose="{{ photo }}" data-shade="{{ photo }}" src="{{ large | asset_url }}" srcset="{{ small | asset_url }} 480w, {{ large | asset_url }} 1200w" sizes="{{ sizes }}" width="1200" height="1200" loading="{{ loading }}" fetchpriority="{{ priority }}" alt="{{ alt | escape }}" class="{{ class }}">
+    <img data-pose="{{ photo }}" src="{{ large | asset_url }}" srcset="{{ small | asset_url }} 480w, {{ large | asset_url }} 1200w" sizes="{{ sizes }}" width="1200" height="1200" loading="{{ loading }}" fetchpriority="{{ priority }}" alt="{{ alt | escape }}" class="{{ class }}">
   {%- endif -%}
 {%- endif -%}

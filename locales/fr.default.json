@@ -24,7 +24,9 @@
     "photo_slot": "Emplacement photo : {{ subject }}",
     "shortcuts": "Raccourcis",
     "breadcrumb": "Fil d’Ariane",
-    "home": "Accueil"
+    "home": "Accueil",
+    "film_pause": "Arrêter la vidéo",
+    "film_play": "Lancer la vidéo"
   },
   "product": {
     "add": "Ajouter",
@@ -170,10 +172,8 @@
     "shades": "Vos ongles",
     "details": "Voir la fiche",
     "open": "Essayer sur ma main",
-    "title": "Composez votre main",
-    "groups": "Que voulez-vous changer ?",
-    "nails": "Ongles",
-    "tone": "Teint"
+    "title": "Essayez sur votre main",
+    "nails": "Ongles"
   },
   "match": {
     "progress": "Question {{ step }} sur 4",
@@ -187,12 +187,10 @@
     "pick": "Voir sur ma main"
   },
   "tone": {
-    "label": "Votre teint",
-    "t1": "Peau très claire",
-    "t2": "Peau claire",
-    "t3": "Peau mate",
-    "t4": "Peau foncée",
-    "t5": "Peau très foncée"
+    "label": "Changer de main",
+    "t1": "Peau claire",
+    "t2": "Peau mate",
+    "t3": "Peau foncée"
   },
   "jewel": {
     "label": "Bijoux",

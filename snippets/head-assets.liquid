@@ -33,14 +33,12 @@
 <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 {%- capture catalogue -%}{% render 'catalogue' %}{%- endcapture -%}
 {%- assign rows = catalogue | split: '~' -%}
-{%- capture mirrors -%}{%- for row in rows -%}{%- assign c = row | split: '|' -%}{%- if c[3] contains 'Hologramme' -%}{{ c[1] }}:holo {% elsif c[6] == 'Chromé' or c[6] == 'Œil de chat' -%}{{ c[1] }}:chrome {% endif -%}{%- endfor -%}{%- endcapture -%}
 {%- if settings.theme_photos -%}
 <style>
-{%- for row in rows -%}{%- assign c = row | split: '|' -%}{%- assign cut = 'pose-' | append: c[1] | append: '-a.webp' -%}{%- assign small_cut = 'pose-' | append: c[1] | append: '-m.webp' -%}
-[data-shade='{{ c[1] }}'] { --shade: {{ c[7] }}; --cutout: url('{{ cut | asset_url }}'); --cutout-s: url('{{ small_cut | asset_url }}'); }
+{%- for row in rows -%}{%- assign c = row | split: '|' -%}
+[data-shade='{{ c[1] }}'] { --shade: {{ c[7] }}; }
 {% endfor -%}
 </style>
 {%- endif -%}
-<script>window.poseMirrors = {{ mirrors | strip | json }};</script>
 <script src="{{ 'pose.js' | asset_url }}" defer></script>
 <script src="{{ 'theme.js' | asset_url }}" defer></script>

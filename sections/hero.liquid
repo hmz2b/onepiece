@@ -25,10 +25,22 @@
             {%- endif -%}
           {%- elsif block.settings.photo != blank -%}
             {% render 'campaign', photo: block.settings.photo, loading: loading, alt: block.settings.photo_alt %}
+            {%- if block.settings.video != blank -%}
+              {%- assign source = block.settings.video.sources | where: 'format', 'mp4' | last -%}
+              <video class="hero__film" data-film="{{ source.url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            {%- elsif block.settings.film != blank -%}
+              {%- assign film = block.settings.film | prepend: 'pose-film-' -%}
+              <video class="hero__film" data-film="{{ film | append: '.mp4' | asset_url }}" data-film-tight="{{ film | append: '-m.mp4' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            {%- endif -%}
           {%- else -%}
             <span class="hero__flat" style="background: {{ block.settings.background }}">{% render 'hand-cut', refs: block.settings.nails, loading: loading, jewels: 'anneau-or,duo-or' %}</span>
           {%- endif -%}
         </div>
+        {%- if image == blank and block.settings.photo != blank -%}
+          {%- if block.settings.video != blank or block.settings.film != blank -%}
+            <button type="button" class="hero__still" data-film-toggle aria-label="{{ 'general.film_pause' | t }}" data-label-pause="{{ 'general.film_pause' | t }}" data-label-play="{{ 'general.film_play' | t }}" hidden>{% render 'icon', name: 'pause', px: 16 %}{% render 'icon', name: 'play', px: 16 %}</button>
+          {%- endif -%}
+        {%- endif -%}
         <div class="hero__inner wrap">
           <div class="hero__text">
             {%- if block.settings.label != blank -%}<p class="tag">{{ block.settings.label }}</p>{%- endif -%}
@@ -96,6 +108,8 @@
         { "type": "range", "id": "veil", "label": "Voile sur la photo", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 0, "info": "Aplat uni, pour garder le texte lisible." },
         { "type": "text", "id": "photo", "label": "Photo de campagne du thème", "info": "accueil, french, chrome, cafe, amies ou gestes. Votre propre photo passe devant." },
         { "type": "text", "id": "photo_alt", "label": "Description de cette photo" },
+        { "type": "text", "id": "film", "label": "Vidéo du thème, sur la photo de campagne", "info": "accueil, ou vide pour garder la photo." },
+        { "type": "video", "id": "video", "label": "Votre vidéo", "info": "Elle remplace la vidéo du thème. Sans son, en boucle, 10 secondes au plus." },
         { "type": "text", "id": "nails", "label": "Modèle porté, sans photo", "default": "ewso-085", "info": "Noms de photos du thème, séparés par des virgules." },
         { "type": "color", "id": "background", "label": "Fond sans photo", "default": "#5a1020" }
       ]

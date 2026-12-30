@@ -377,31 +377,23 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
 .footer .h3, .footer .h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; }
 @media (min-width: 360px) and (max-width: 666px) { .display { font-size: 44px; } }
 @media (max-width: 359px) { .brand { font-size: 20px; } }
-@media (max-width: 374px) { .viewbar .tones__label { padding-inline: 0; } .picker .tones { flex-wrap: wrap; } .picker .tones__label { width: 100%; } }
 .product__info > .h1 { font-size: clamp(36px, 3.7vw, 56px); }
 
 /* Le fond prend la couleur du modèle */
 .cutout { position: relative; background: var(--shade, var(--tint)); }
-.cutout img[data-shade], .cutout .hand__patch { mask-image: var(--cutout); mask-size: 100% 100%; mask-repeat: no-repeat; }
-.card__media.cutout, .pick__media.cutout { --cutout: var(--cutout-s); }
-.card__media.cutout img[data-shade], .pick__media.cutout img[data-shade] { mask-image: var(--cutout-s); }
 .wash { position: absolute; inset: 0; background: var(--shade); }
-.picker { background: var(--paper); }
 .cover { background: var(--shade, var(--band)); }
 
 /* La main tient toujours en entier, calée en bas à droite */
-.picker__stage.cutout, .match__stage, .gallery__item--hand { container-type: size; }
+.match__stage, .gallery__item--hand { container-type: size; }
 .cutout > .hand { --w: min(100cqw, 100cqh); position: absolute; inset: auto 0 0 auto; width: var(--w); height: var(--w); }
 .gallery__item--hand > .hand { width: var(--w); height: var(--w); }
-.picker__stage.cutout > .hand { left: auto; top: auto; }
 
 /* Fiche : essayer */
 .try { display: grid; gap: 12px; margin-top: 12px; border: 0; }
-.try .tones { justify-self: start; }
-.try .tones__label { padding-left: 0; }
 .try .jewels { max-width: none; padding-bottom: 0; }
 .gallery__item--hand { touch-action: pan-x pan-y; }
-@media (max-width: 989px) { .try .jewels { display: none; } .try .tones { width: 100%; justify-content: space-between; } }
+@media (max-width: 989px) { .try .jewels { display: none; } }
 @media (min-width: 990px) {
   .try { grid-template-columns: auto 1fr; align-items: center; gap: 12px 24px; }
   .try .jewels { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; gap: 0 24px; }
@@ -414,43 +406,12 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
 
 /* Essayage en grand */
 .tryon { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; overflow: hidden; background: var(--paper); }
-.tryon__close { position: absolute; z-index: 5; top: 8px; right: 8px; background: var(--paper); }
+.tryon__close { position: absolute; z-index: 9; top: 8px; right: 8px; background: var(--paper); }
 .tryon .picker { height: 100%; min-height: 0; }
-.tryon .picker__stage { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
-.tryon .picker__stage img { -webkit-user-drag: none; pointer-events: none; }
-.tryon .picker__groups { display: none; }
-@media (max-width: 989px) {
-  .tryon .picker { grid-template-rows: minmax(0, 1fr) auto; }
-  .tryon .picker__stage { aspect-ratio: auto; }
-  .tryon .picker__panel { gap: 12px; padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom)); }
-  .tryon .picker__intro, .tryon .picker__step, .tryon .jewels .small, .tryon .picker .tones__label { display: none; }
-  .tryon .picker__result { order: -1; padding: 0; border: 0; }
-  .tryon .picker__groups { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .tryon .picker .tones, .tryon .picker__choice, .tryon .jewels { height: 148px; align-content: start; }
-  .tryon .picker .tones { justify-self: stretch; justify-content: space-between; align-items: center; }
-  .tryon .tone { width: 56px; height: 64px; }
-  .tryon .tone span { width: 44px; height: 44px; }
-  .tryon .jewels__top { justify-content: center; }
-  .tryon .jewel__view { aspect-ratio: auto; height: 60px; }
-  .tryon .picker:not([data-group]) :is(.tones, .jewels), .tryon .picker[data-group='ongles'] :is(.tones, .jewels),
-  .tryon .picker[data-group='teint'] :is(.picker__choice, .jewels), .tryon .picker[data-group='bijoux'] :is(.picker__choice, .tones) { display: none; }
-  .tryon .picker .swatches { grid-template-rows: 84px; }
-  .tryon .picker .swatch--nail { height: 84px; width: 63px; }
-}
-@media (min-width: 990px) {
-  .tryon .picker__panel { gap: 18px; padding-block: 24px; overflow-y: auto; align-content: safe center; }
-  .tryon .picker__stage { min-height: 0; }
-  .tryon .picker__result, .tryon .picker__buy { position: sticky; z-index: 1; margin-inline: -4px; padding-inline: 4px; background: var(--paper); }
-  .tryon .picker__result { bottom: 46px; padding-bottom: 18px; margin-bottom: -18px; }
-  .tryon .picker__buy { bottom: -24px; padding-bottom: 24px; margin-bottom: -24px; }
-  .tryon .picker__intro .h1 { font-size: 44px; }
-  .tryon .picker__field legend, .tryon .jewels .small { display: none; }
-  .tryon .picker .swatches { min-height: 0; }
-  .tryon .jewel__view { aspect-ratio: 5 / 3; }
-}
+@media (max-width: 989px) { .tryon .picker__intro { display: none; } }
 
 /* Trouver ses ongles */
-.match { display: grid; }
+.match { position: relative; display: grid; }
 .match__stage { position: relative; height: min(100vw, 560px); overflow: hidden; }
 .match__panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 32px var(--gutter) 48px; }
 .match__intro p { max-width: 44ch; }
@@ -462,11 +423,11 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
 .match__answer { display: flex; align-items: center; min-height: 56px; padding: 12px 20px; border: 1px solid var(--control); background: var(--paper); font-size: 17px; font-weight: 600; text-align: left; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease); }
 .match__answer:active { transform: scale(0.98); }
 .match__answer[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.match__tones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 520px; }
-.match__tone { padding: 0; border: 0; background: none; }
-.match__tone span { display: block; aspect-ratio: 1; max-width: 88px; margin-inline: auto; border-radius: 50%; border: 4px solid var(--paper); box-shadow: 0 0 0 1px var(--line); transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
-.match__tone[aria-pressed='true'] span { box-shadow: 0 0 0 2px var(--ink); }
-.match__tone:active span { transform: scale(0.95); }
+.match__tones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
+.match__tone { display: grid; justify-items: center; gap: 10px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; }
+.match__tone i { width: 100%; max-width: 148px; aspect-ratio: 1; border-radius: 50%; background: 47% 45% / 140% no-repeat; background-color: color-mix(in srgb, var(--shade, var(--tint)) 45%, var(--paper)); transition: transform var(--slow) var(--ease), box-shadow var(--fast) var(--ease); }
+.match__tone[aria-pressed='true'] i { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink); }
+.match__tone:active i { transform: scale(0.95); }
 .match__pool { display: grid; gap: 8px; align-content: start; min-height: 190px; }
 .match__nails { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 4px; }
 .match__nails img { width: 100%; height: auto; }

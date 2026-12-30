@@ -1,14 +1,15 @@
 {% doc %}
-  Choix du teint de la main. Le choix est gardé d'une page à l'autre.
-  Les couleurs doivent rester celles des photos « pose-xxx-t1 » à « -t5 » ; le n° 3 est la photo d'origine.
+  Changer de main : les deux autres mains attendent dans des bulles. Le choix est gardé d'une page à l'autre.
   @param {string} [class]
+  @param {string} [photo] - Ongles portés dans les bulles, par exemple ewsa-164
 {% enddoc %}
-{%- assign tones = '1|#e7c0a8,2|#d6a789,3|#c28e6c,4|#8d5c40,5|#58382a' | split: ',' -%}
+{%- assign tones = '1,2,3' | split: ',' -%}
+{%- assign worn = photo | default: 'ewsa-164' -%}
 <div class="tones {{ class }}" role="group" aria-label="{{ 'tone.label' | t }}" data-tones hidden>
-  <span class="tones__label" aria-hidden="true">{{ 'tone.label' | t }}</span>
   {%- for tone in tones -%}
-    {%- assign parts = tone | split: '|' -%}
-    {%- assign key = 'tone.t' | append: parts[0] -%}
-    <button type="button" class="tone" data-tone="{{ parts[0] }}" aria-pressed="{% if parts[0] == '3' %}true{% else %}false{% endif %}" aria-label="{{ key | t }}" title="{{ key | t }}"><span style="background: {{ parts[1] }}"></span></button>
+    {%- assign key = 'tone.t' | append: tone -%}
+    {%- assign shot = worn | prepend: 'pose-' | append: '-t' | append: tone | append: '-s.webp' -%}
+    <button type="button" class="tone" data-tone="{{ tone }}" style="order: {{ tone }}" aria-pressed="{% if tone == '2' %}true{% else %}false{% endif %}" aria-label="{{ key | t }}" title="{{ key | t }}"><i style="background-image: url('{{ shot | asset_url }}')"></i></button>
   {%- endfor -%}
+  <span class="tones__label" aria-hidden="true">{{ 'tone.label' | t }}</span>
 </div>

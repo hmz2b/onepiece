@@ -13,7 +13,7 @@
   <div class="jewels__list">
     {%- for jewel in jewels -%}
       {%- assign key = 'jewel.' | append: jewel -%}
-      <button type="button" class="jewel" data-jewel="{{ jewel }}" aria-pressed="false"><span class="jewel__view jewel__view--{{ jewel }}">{%- for metal in metals -%}<i data-metal-of="{{ metal }}" style="background-image: url('{{ jewel | prepend: 'pose-j-' | append: '-' | append: metal | append: '.webp' | asset_url }}')"></i>{%- endfor -%}</span>{{ key | t }}</button>
+      <button type="button" class="jewel" data-jewel="{{ jewel }}" aria-pressed="false"><span class="jewel__view jewel__view--{{ jewel }}">{%- for metal in metals -%}<i data-metal-of="{{ metal }}" style="background-image: url('{{ jewel | prepend: 'pose-j-' | append: '-' | append: metal | append: '-t2.webp' | asset_url }}'), url('{{ 'pose-ewsa-164-t2.webp' | asset_url }}')"></i>{%- endfor -%}</span>{{ key | t }}</button>
     {%- endfor -%}
   </div>
   <p class="small muted">{{ 'jewel.note' | t }}</p>

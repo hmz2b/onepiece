@@ -7,7 +7,7 @@
 {%- assign ref = refs | remove: ' ' | split: ',' | first | default: 'ewsa-164' -%}
 {%- assign loading = loading | default: 'lazy' -%}
 <span class="cut" aria-hidden="true">
-  <img src="{{ ref | prepend: 'pose-' | append: '-h.webp' | asset_url }}" width="1000" height="1000" loading="{{ loading }}" alt="">
+  <img src="{{ ref | prepend: 'pose-' | append: '-t2.webp' | asset_url }}" data-tonal width="1200" height="1200" loading="{{ loading }}" alt="">
   {%- assign list = jewels | split: ',' -%}
-  {%- for jewel in list -%}<img src="{{ jewel | prepend: 'pose-j-' | append: '.webp' | asset_url }}" width="1000" height="1000" loading="{{ loading }}" alt="">{%- endfor -%}
+  {%- for jewel in list -%}<img src="{{ jewel | prepend: 'pose-j-' | append: '-t2.webp' | asset_url }}" data-tonal width="1200" height="1200" loading="{{ loading }}" alt="">{%- endfor -%}
 </span>

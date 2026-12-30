@@ -1,76 +1,148 @@
 /* La main : pose animée, teint, défilement. Tout reste lisible sans JavaScript. */
 :root { --long: 700ms; }
 
-/* Carré de la main, posé sur son cadre comme « object-fit: cover » */
-.picker__stage, .scene__stage { container-type: size; }
+/* La main : un carré, calé en bas à droite de sa scène. La photo reste dessous, la scène animée par-dessus. */
 .hand { position: relative; }
-.picker__stage .hand, .scene__stage .hand {
-  --w: max(100cqw, 100cqh); position: absolute; width: var(--w); height: var(--w);
-  left: calc((100cqw - var(--w)) * 0.06); top: calc((100cqh - var(--w)) * 0.68);
-}
+.hand > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.hand.is-live > img { opacity: 0; }
+.hand__live { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hand__fly { position: absolute; z-index: 6; left: 0; top: 0; max-width: none; pointer-events: none; will-change: transform; }
+.is-crop { background: var(--shade, var(--tint)); transform: scale(2); transform-origin: 72% 66%; }
+.picker__stage, .scene__stage { container-type: size; }
+.scene__stage .hand { --w: max(100cqw, 100cqh); position: absolute; z-index: 1; right: 0; bottom: 0; width: var(--w); height: var(--w); }
+.scene__stage .hand__live { z-index: 0; }
 .gallery__item--hand { position: relative; }
-.gallery__item--hand > .hand { width: 100%; height: 100%; }
 .gallery__item--hand > .tones { width: auto; height: auto; }
-.hand > img, .picker__stage .hand > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 1; transition: none; }
-.hand > .hand__base { z-index: 0; }
-.motion .picker:not(.is-posed) .hand__base ~ img { opacity: 0; }
-.hand__patch, .hand__nail { position: absolute; pointer-events: none; background-repeat: no-repeat; }
-.hand__patch { opacity: 0; }
-.hand__nail { opacity: 0; will-change: transform, opacity; }
-.hand__nail > i { position: absolute; inset: 0; background-repeat: no-repeat; }
-.is-crop { transform: scale(2); transform-origin: 66.7% 66.7%; }
+.cutout, .versus__under, .versus__top { transition: background-color var(--long) var(--ease); }
+product-info { position: relative; }
 
-.hand__jewel { position: absolute; z-index: 2; inset: 0; background-size: 100% 100%; pointer-events: none; }
-
-/* Fond du nuancier : un soupçon de la teinte choisie */
-.picker { --shade: var(--paper); background: color-mix(in srgb, var(--shade) 11%, var(--paper)); transition: background-color var(--long) var(--ease); }
-.picker__name, .picker__result { overflow: clip; overflow-clip-margin: 4px; }
-
-/* Teint */
-.tones { display: inline-flex; align-items: center; min-height: 44px; border-radius: var(--r); background: var(--paper); }
-.tones__label { padding-left: 16px; padding-right: 4px; font-size: 14px; font-weight: 500; white-space: nowrap; }
-.tone { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
-.tone span { width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
-.tone[aria-pressed='true'] span { transform: scale(0.8); box-shadow: 0 0 0 5px var(--paper), 0 0 0 7px var(--ink); }
-.tone:active span { transform: scale(0.7); }
-.tones--stage { position: absolute; z-index: 3; right: 12px; bottom: 12px; }
+/* Changer de main : les autres mains attendent dans des bulles */
+.tones { display: inline-flex; align-items: center; gap: 10px; }
+.tones[hidden], .tones [aria-pressed='true'] { display: none; }
+.tones__label { order: 9; width: min-content; font-size: 15px; line-height: 1.2; font-weight: 600; }
+.tone, .bubble { padding: 0; border: 0; background: none; border-radius: 50%; }
+.tone i, .bubble i { display: block; width: var(--b, 72px); height: var(--b, 72px); border-radius: 50%; background: 47% 45% / 140% no-repeat; background-color: color-mix(in srgb, var(--shade, var(--tint)) 38%, var(--paper)); transition: transform var(--slow) var(--ease), background-color var(--long) var(--ease); }
+.tone:active i, .bubble:active i { transform: scale(0.94); }
+.tone:focus-visible, .bubble:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .tone:hover i, .bubble:hover i { transform: scale(1.06); } .tone:active i, .bubble:active i { transform: scale(0.97); } }
+.cutout > .tones, .tones--stage { position: absolute; z-index: 3; left: 16px; top: 16px; flex-direction: column; align-items: center; }
+.cutout > .tones .tones__label, .tones--stage .tones__label, .picker__side .tones__label { text-align: center; }
 .page-head__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-.page-head__row .tones { background: var(--tint); }
-.page-head__row .tone[aria-pressed='true'] span { box-shadow: 0 0 0 5px var(--tint), 0 0 0 7px var(--ink); }
-@media (max-width: 749px) {
-  .tones__label { padding-left: 12px; }
-  .page-head__row .tones { margin-inline: -4px; }
+.page-head__row .tones { --b: 60px; }
+@media (max-width: 989px) { .tones { --b: 60px; } .cutout > .tones, .tones--stage { left: 12px; top: 12px; gap: 8px; } .tones__label { font-size: 14px; } }
+
+/* Essayer : l'éventail d'ongles tourne sur un disque, la main est derrière */
+.picker { --n: clamp(84px, 14svh, 112px); position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(740px, calc(100svh - var(--header)), 860px); overflow: clip; background: var(--shade, var(--tint)); transition: background-color var(--long) var(--ease); }
+.picker__intro { z-index: 1; display: grid; gap: 4px; padding: 28px var(--gutter) 0; }
+.picker__stage { position: relative; grid-area: 2 / 1; margin-bottom: -7vw; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.picker__stage .hand { --w: min(108cqw, 104cqh); position: absolute; right: 0; bottom: 0; width: var(--w); height: var(--w); }
+.picker__stage img { -webkit-user-drag: none; pointer-events: none; }
+.picker__intro { grid-row: 1; }
+.picker__side { --b: clamp(46px, 7svh, 60px); position: relative; z-index: 3; grid-area: 2 / 1; justify-self: start; align-self: start; display: grid; justify-items: center; gap: 10px; padding: 12px; font-size: 14px; font-weight: 600; }
+.picker__side .tones { --b: inherit; flex-direction: column; gap: 8px; }
+.bubble { display: grid; justify-items: center; gap: 4px; border-radius: var(--r); font-size: 14px; font-weight: 600; }
+.bubble[hidden] { display: none; }
+.bubble i { background-position: 39% 42.8%; background-size: 420%; }
+.bubble b { display: none; font-weight: inherit; }
+.picker[data-group='bijoux'] .bubble b { display: block; }
+.picker[data-group='bijoux'] .bubble span { display: none; }
+.picker[data-group='bijoux'] .bubble i { background-position: 72% 74%; background-size: 330%; }
+.picker__panel { position: relative; z-index: 2; grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 0 var(--gutter) max(16px, env(safe-area-inset-bottom)); text-align: center; }
+.picker__panel::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 0; width: 400vw; height: 400vw; margin-left: -200vw; border-radius: 50%; background: color-mix(in srgb, var(--shade, var(--tint)) 22%, var(--paper)); transition: background-color var(--long) var(--ease); }
+.picker__choice, .picker .jewels { grid-area: 1 / 1; width: 100%; min-width: 0; }
+.picker__field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.picker .swatches { display: flex; gap: 8px; height: calc(var(--n) * 1.36); margin-inline: calc(var(--gutter) * -1); padding: 16px var(--gutter); overflow-x: auto; }
+.picker .swatch, .picker .swatches li { flex: none; }
+.picker .swatch { width: calc(var(--n) * 0.565); height: var(--n); aspect-ratio: auto; overflow: visible; border-radius: 40px; background: none; }
+.picker .swatch::after { display: none; }
+.picker .swatch img { position: static; width: 100%; height: 100%; object-fit: contain; padding: 0; transform: none; pointer-events: none; -webkit-user-drag: none; }
+.picker .is-fan { display: block; position: relative; padding: 0; overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.picker .is-fan.is-held { cursor: grabbing; }
+.picker .is-fan li { position: absolute; left: 0; top: 0; will-change: transform; }
+.picker .is-fan .swatch { cursor: inherit; }
+.picker__result { width: 100%; overflow: clip; overflow-clip-margin: 4px; }
+.picker__name { font-size: clamp(32px, 9vw, 42px); line-height: 1.12; }
+.picker__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+.picker__price { font-weight: 600; white-space: nowrap; }
+.picker .shapes { max-width: 100%; margin-block: 4px; padding: 0; gap: 0; }
+.shape { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 44px; padding: 0 9px; border: 0; background: none; font-size: 15px; color: var(--muted); }
+.shape::before { content: ''; width: 11px; height: 17px; border: 1.5px solid currentColor; }
+.shape[data-shape-tab='']::before { display: none; }
+.shape[data-shape-tab='amande']::before { border-radius: 50% 50% 45% 45% / 75% 75% 25% 25%; }
+.shape[data-shape-tab='ovale']::before { border-radius: 50% 50% 45% 45% / 42% 42% 28% 28%; }
+.shape[data-shape-tab='carre']::before { border-radius: 1px 1px 5px 5px; }
+.shape[data-shape-tab='squoval']::before { border-radius: 4px 4px 5px 5px; }
+.shape[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
+.shape[aria-pressed='true']::before { background: currentColor; }
+.shape:focus-visible { outline-offset: -2px; }
+.picker__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; width: 100%; }
+.picker__buy .form-error { width: 100%; }
+.picker > .picker__panel .picker__buy .btn { min-width: 190px; }
+.picker__more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.match .picker__buy { justify-content: start; gap: 8px; }
+.match .picker__buy .btn { flex: 1 1 140px; padding-inline: 12px; }
+@media (max-width: 374px) { .picker > .picker__panel .picker__buy .btn { min-width: 0; padding-inline: 14px; } .picker__buy { gap: 4px 14px; } }
+@media (max-width: 430px) { .shape { padding-inline: 6px; gap: 5px; font-size: 14px; } }
+@media (max-width: 989px) {
+  .picker__intro { padding-top: 18px; }
+  .picker__intro .h1 { font-size: clamp(28px, 8.4vw, 44px); white-space: nowrap; }
+  .picker__intro p { display: none; }
 }
+@media (min-width: 990px) {
+  .picker { --n: clamp(104px, 16.5svh, 158px); grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(640px, calc(100svh - var(--header)), 940px); }
+  .picker__stage { grid-area: 1 / 1 / 4 / 3; margin: 0; }
+  .picker__stage .hand { --w: min(66cqw, 112cqh); }
+  .picker__intro { grid-area: 1 / 1; padding: clamp(24px, 4svh, 48px) 0 0 var(--gutter); pointer-events: none; }
+  .picker__side { --b: clamp(68px, 10svh, 92px); grid-area: 2 / 1; display: flex; align-items: center; gap: 12px; padding: 16px 0 0 var(--gutter); font-size: 15px; }
+  .picker__side .tones { flex-direction: row; gap: 12px; }
+  .picker__side .tones__label { text-align: left; }
+  .picker__side .bubble { display: flex; align-items: center; gap: 12px; }
+  .picker__side .bubble[hidden] { display: none; }
+  .picker__panel { grid-area: 3 / 1; padding: 0 0 clamp(20px, 3svh, 32px); }
+  .picker__panel::before { width: 1280px; height: 1280px; margin-left: -640px; }
+  .picker .swatches { margin-inline: 0; }
+  .picker__name { font-size: clamp(44px, 4.4vw, 64px); }
+}
+
+/* Fiche : les autres teintes, des ongles debout, sans cadre */
+.siblings .swatch--nail { aspect-ratio: auto; height: 96px; overflow: visible; background: none; }
+.siblings .swatch--nail::after { inset: auto 12px 0; height: 2px; border: 0; border-radius: 0; box-shadow: none; background: var(--ink); transform: scaleX(0); transition: transform var(--slow) var(--ease); }
+.siblings .swatch--nail.is-current::after { border: 0; box-shadow: none; transform: none; }
+.siblings .swatch--nail img { position: static; width: 100%; height: 88px; object-fit: contain; object-position: 50% 100%; transform: scale(0.8); transform-origin: 50% 100%; transition: transform var(--slow) var(--ease); }
+.siblings .swatch--nail.is-current img { transform: none; }
+@media (hover: hover) and (pointer: fine) { .siblings .swatch--nail:hover img { transform: scale(0.95); } }
 
 /* Bijoux */
-.picker .tones { justify-self: start; background: none; }
-.picker .tones__label { padding-left: 0; padding-right: 12px; }
-.picker__step, .picker .tones__label { font-size: 16px; font-weight: 500; }
-.picker__field { display: flex; flex-direction: column; }
-legend.picker__step { padding: 0; margin-bottom: 12px; }
+.picker__step { font-size: 16px; font-weight: 600; }
 .jewels { display: grid; gap: 12px; }
+.jewels[hidden] { display: none; }
 .jewels__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .jewels__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.jewel { display: grid; gap: 6px; padding: 0 0 4px; border: 0; background: none; font-size: 14px; text-align: center; }
-.jewel__view { position: relative; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--paper)); border: 1px solid var(--line); }
+.jewel { display: grid; justify-items: center; gap: 6px; padding: 0 0 4px; border: 0; background: none; font-size: 14px; text-align: center; }
+.jewel__view { position: relative; width: 100%; max-width: 84px; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--shade, var(--tint)) 45%, var(--paper)); transition: transform var(--slow) var(--ease); }
 .jewel__view i { position: absolute; inset: 0; background-size: 600% 600%; }
-.jewel__view--anneau i { background-position: 24.8% 56.6%; }
+.jewel__view--anneau i { background-position: 26% 53%; }
 .jewel__view--jonc i { background-position: 39.2% 42.8%; }
-.jewel__view--duo i { background-position: 45.8% 19.2%; }
+.jewel__view--duo i { background-position: 48% 17%; }
 .jewel__view--phalange i { background-position: 32.6% 80.6%; }
 .jewels:not([data-metal='argent']) [data-metal-of='argent'], .jewels[data-metal='argent'] [data-metal-of='or'] { display: none; }
-.jewel[aria-pressed='true'] .jewel__view { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
-.jewel[aria-pressed='true'] { font-weight: 500; }
-@media (min-width: 990px) { .picker .picker__panel { gap: 22px; } .jewels, .picker__result, .picker__buy { max-width: 560px; } }
+.jewel[aria-pressed='true'] .jewel__view { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+.jewel[aria-pressed='true'] { font-weight: 600; }
+.jewel:active .jewel__view { transform: scale(0.95); }
+.picker .jewels { visibility: hidden; opacity: 0; align-content: start; justify-self: center; max-width: 460px; gap: 6px; padding-block: 14px 8px; }
+.picker .jewels .picker__step { display: none; }
+.picker .jewels__top { justify-content: center; order: 2; }
+.picker .jewel__view { max-width: clamp(52px, 8.4svh, 76px); }
+.picker[data-group='bijoux'] .jewels { visibility: visible; opacity: 1; transition: opacity var(--slow) var(--ease); }
+.picker[data-group='bijoux'] .picker__choice { visibility: hidden; }
 
-/* Pastilles : l'ongle détouré */
-.swatch--nail { aspect-ratio: 3 / 4; }
-.swatch--nail img { position: static; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; padding: 4px 0 7px; transform: scale(0.96); transform-origin: 50% 90%; transition: transform var(--slow) var(--ease); }
-input:checked + .swatch--nail img, .swatch--nail.is-current img { transform: scale(1.04); }
-.picker .swatch { background: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
-@media (max-width: 989px) { .picker .swatches { grid-template-rows: repeat(2, 72px); } .picker .swatch--nail { height: 72px; width: 56px; } }
-@media (min-width: 990px) { .picker .swatches { min-height: 250px; } }
-@media (hover: hover) and (pointer: fine) { .swatch--nail:hover img { transform: translateY(-1px) scale(1.04); } }
+/* Vidéo du bandeau */
+.hero__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ease); }
+.hero__film.is-on { opacity: 1; }
+.hero__still { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r); background: var(--paper); color: var(--ink); }
+@media (max-width: 989px) { .hero__still { bottom: 16px; right: 16px; } }
+.hero__still[hidden], .hero__still .icon--play, .hero__still[data-off] .icon--pause { display: none; }
+.hero__still[data-off] .icon--play { display: block; }
 
 /* Mur d'ongles */
 .wall { padding-block: var(--section); overflow: clip; }
@@ -146,20 +218,13 @@ html:not(.motion) .scene__steps li { min-height: 0; padding-block: 24px; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 250ms; }
 }
 
-/* Reflet */
-.hand__shine { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; opacity: 0.3; mask-size: 100% 100%; mask-repeat: no-repeat; }
-.hand__shine i { position: absolute; inset: -10% -45%; will-change: transform; background: repeating-linear-gradient(142deg, transparent 0 3%, rgb(255 255 255 / 0.9) 5.4%, transparent 7.8% 10.8%); }
-.hand__shine--chrome { opacity: 0.5; }
-.hand__shine--holo { opacity: 0.45; mix-blend-mode: hard-light; }
-.hand__shine--holo i { background: repeating-linear-gradient(142deg, transparent 0 2.4%, rgb(150 226 255 / 0.85) 3.9%, rgb(255 255 255 / 0.95) 5.4%, rgb(255 170 226 / 0.85) 6.9%, transparent 8.4% 10.8%); }
-
 /* Roue de nuancier */
 .wheel { --d: 144vw; display: block; overflow: clip; background: var(--tint); }
 .wheel__grid { padding-inline: 0; }
 .wheel__stage { position: relative; height: calc(var(--d) * 0.87); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; overflow: clip; }
 .wheel.is-held .wheel__stage { cursor: grabbing; }
 .wheel__disc { position: absolute; top: calc(var(--d) * 0.035); left: 50%; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); }
-.wheel__hand { position: absolute; inset: 17.5%; overflow: hidden; border-radius: 50%; background: var(--paper); }
+.wheel__hand { position: absolute; inset: 17.5%; overflow: hidden; border-radius: 50%; background: var(--shade, var(--paper)); transition: background-color var(--long) var(--ease); }
 .wheel__hand .hand { width: 100%; height: 100%; }
 .wheel__ring { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; pointer-events: none; }
 .wheel__ring ul { margin: 0; padding: 0; list-style: none; }
@@ -187,8 +252,8 @@ html:not(.motion) .scene__steps li { min-height: 0; padding-block: 24px; }
 .versus__head .muted { margin-top: 8px; }
 .versus__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
 .versus__stage { position: relative; grid-column: 1 / -1; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-media); background: var(--tint); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
-.versus__stage > .hand, .versus__top { position: absolute; inset: 0; }
-.versus__top .hand { width: 100%; height: 100%; }
+.versus__under, .versus__top { position: absolute; inset: 0; background: var(--shade, var(--tint)); }
+.versus__under .hand, .versus__top .hand { width: 100%; height: 100%; }
 .versus__stage img { pointer-events: none; }
 .versus__top { clip-path: polygon(-60% 0, 13% 0, 55% 100%, -60% 100%); }
 .versus__line { position: absolute; z-index: 2; left: -1px; top: -10%; width: 2px; height: 120%; background: var(--paper); pointer-events: none; }
@@ -201,9 +266,10 @@ html:not(.motion) .scene__steps li { min-height: 0; padding-block: 24px; }
 .versus__field { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
 .versus__nails { position: relative; display: flex; gap: 8px; margin: 0; padding: 4px; overflow-x: auto; list-style: none; scrollbar-width: none; }
 .versus__nails li { position: relative; flex: none; }
-.versus__nails label { display: block; width: 48px; height: 68px; padding: 5px 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--tint); }
-.versus__nails img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
-.versus__nails input:checked + label { box-shadow: 0 0 0 2px var(--ink); }
+.versus__nails label { display: block; width: 48px; height: 68px; padding: 5px 4px; border-bottom: 2px solid transparent; }
+.versus__nails img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform: scale(0.84); transform-origin: 50% 100%; transition: transform var(--slow) var(--ease); }
+.versus__nails input:checked + label { border-color: var(--ink); }
+.versus__nails input:checked + label img { transform: scale(1.06); }
 .versus__nails input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 989px) { .versus__stage { margin-inline: calc(var(--gutter) * -1); border-radius: 0; } }
 @media (min-width: 990px) {
