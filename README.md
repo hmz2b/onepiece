@@ -93,7 +93,7 @@ Des mains plutôt que des visages. Remplir le texte alternatif de chaque photo.
 
 `shopify theme check` (réglage : `.theme-check.yml`).
 
-Polices : Newsreader et DM Sans, licence SIL OFL (`LICENSE-Newsreader.txt`, `LICENSE-DM-Sans.txt`).
+Polices : Gloock et DM Sans, licence SIL OFL (`LICENSE-Gloock.txt`, `LICENSE-DM-Sans.txt`).
 
 ## Photos de campagne
 

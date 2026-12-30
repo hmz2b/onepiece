@@ -1,9 +1,9 @@
 /* Boutique : grille blanche, angles droits, titres en serif, bandeaux foncés. Complète theme.css. */
-:root { --r: 0px; --r-media: 0px; --serif: 'Newsreader', Georgia, serif; }
+:root { --r: 0px; --r-media: 0px; --serif: 'Gloock', Georgia, serif; }
 h1, h2, .h1, .h2, .display, .serif, .statement__text { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
-.display { font-size: clamp(38px, 5vw, 72px); line-height: 1.04; }
-.h1 { font-size: clamp(34px, 3.6vw, 52px); }
-.h2 { font-size: clamp(30px, 2.9vw, 42px); }
+.display { font-size: clamp(40px, 6.6vw, 100px); line-height: 0.98; }
+.h1 { font-size: clamp(40px, 5vw, 76px); line-height: 1; }
+.h2 { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.02; }
 html:not(.js) .js-only { display: none; }
 
 .btn--primary { background: var(--ink); color: var(--paper); }
@@ -355,3 +355,30 @@ input:focus-visible + .tier { outline: 2px solid var(--ink); outline-offset: 3px
   .banner .shot img { transition: transform 600ms var(--ease); }
   .banner:hover .shot img { transform: scale(1.02); }
 }
+
+/* Typographie : Gloock porte la voix, DM Sans gras porte l'action et le prix */
+strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot__bar strong { font-weight: 700; }
+.line-link, .arrow-link, .banner__go, .tab, .segment, .tier__off, .specs dd, .footer__social a, .steps h3, .tag, .badge, .header__nav a, .accordion summary, .try summary, .picker__step, .picker .tones__label { font-weight: 600; }
+.hero__sub { font-size: clamp(18px, 1.5vw, 22px); }
+.statement__text { font-size: clamp(38px, 5vw, 80px); line-height: 1.02; color: var(--band); }
+.section__head .h2, .choose .h2 { color: var(--band); }
+.brand { font-size: 30px; letter-spacing: -0.02em; }
+.card__title { font-size: 24px; line-height: 1.12; }
+.card__price, .price { font-size: 17px; }
+.cat__title { font-size: clamp(28px, 3vw, 46px); line-height: 1; }
+.choice-card__body .h3 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1; }
+.steps h3 { font-size: 22px; line-height: 1.2; }
+.spot__list a { font-weight: 600; }
+.muted { text-wrap: pretty; }
+@media (max-width: 479px) { .brand { font-size: 24px; } .card__title { font-size: 22px; } }
+@media (min-width: 990px) { .hero__text { max-width: min(50vw, 800px); } .cat__text { top: calc(24px + clamp(28px, 3vw, 46px)); } }
+.statement__text { font-size: clamp(34px, 4.2vw, 66px); line-height: 1.05; }
+.picker .h1, .spot .h2, .seo .h2, .choice-card__body .h3 { color: var(--band); }
+.hero__sub, .banner__sub, .banner__go { margin-top: 8px; }
+.banner__sub + .banner__go { margin-top: 0; }
+.h1 + p, .h2 + p, .h2 + .rte, .choice-card__body .h3 + p { margin-top: 12px; }
+.footer .h3, .footer .h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; }
+@media (min-width: 360px) and (max-width: 666px) { .display { font-size: 44px; } }
+@media (max-width: 359px) { .brand { font-size: 20px; } }
+@media (max-width: 374px) { .viewbar .tones__label { padding-inline: 0; } .picker .tones { flex-wrap: wrap; } .picker .tones__label { width: 100%; } }
+.product__info > .h1 { font-size: clamp(36px, 3.7vw, 56px); }

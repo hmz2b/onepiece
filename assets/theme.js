@@ -462,6 +462,13 @@
       const button = $('.buy__submit', this);
       const bar = $('[data-buybar]', this);
       if (!button || !bar) return;
+      // Après un changement d'option, la barre déjà affichée reste en place, sans rejouer son arrivée.
+      if (document.body.classList.contains('has-buybar')) {
+        bar.style.transition = 'none';
+        bar.classList.add('is-on');
+        bar.inert = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = ''; }));
+      }
       this.buyWatch = new IntersectionObserver(([entry]) => {
         const away = !entry.isIntersecting;
         bar.classList.toggle('is-on', away);
