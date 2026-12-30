@@ -3,6 +3,8 @@
   <div class="spot__media">
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw' }}
+    {%- elsif section.settings.shot != blank -%}
+      {% render 'campaign', photo: section.settings.shot, tight: true %}
     {%- else -%}
       {% render 'visual', photo: section.settings.photo, kind: 'mood', alt: '', sizes: '(min-width: 990px) 50vw, 100vw' %}
     {%- endif -%}
@@ -43,7 +45,8 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "1600 x 1600 px. Des mains, ongles posés." },
-    { "type": "text", "id": "photo", "label": "Photo livrée avec le thème", "default": "ewso-083" },
+    { "type": "text", "id": "shot", "label": "Photo de campagne du thème", "info": "accueil, french, chrome, cafe, amies ou gestes. Votre propre photo passe devant." },
+    { "type": "text", "id": "photo", "label": "Modèle montré, sans photo", "default": "ewso-083" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Les reflets chromés" },
     { "type": "text", "id": "text", "label": "Phrase", "default": "La couleur change quand la main bouge." },
     { "type": "text", "id": "tag", "label": "Étiquette des produits montrés", "default": "finition-chrome", "info": "Les trois premiers produits qui portent cette étiquette." },

@@ -17,6 +17,7 @@
 {%- else -%}
 <section class="section wrap">
   <div class="section__head"><h2 class="h2">{{ section.settings.title }}</h2></div>
+  {%- if section.settings.shot != blank -%}<div class="steps__shot">{% render 'campaign', photo: section.settings.shot, alt: section.settings.shot_alt %}</div>{%- endif -%}
   <ol class="steps">
     {%- for block in section.blocks -%}
       <li {{ block.shopify_attributes }}>
@@ -39,6 +40,8 @@
   "settings": [
     { "type": "text", "id": "title", "label": "Titre", "default": "La pose, en quatre gestes" },
     { "type": "text", "id": "photo", "label": "Modèle posé pendant le défilement", "default": "ewma-101", "info": "Photo du thème, par exemple ewma-101. Vide : liste simple, avec vos photos." },
+    { "type": "text", "id": "shot", "label": "Photo de campagne du thème", "info": "Au-dessus de la liste simple. Par exemple gestes." },
+    { "type": "text", "id": "shot_alt", "label": "Description de cette photo" },
     { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066" }
   ],
   "blocks": [

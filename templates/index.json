@@ -12,31 +12,19 @@
             "button": "Voir les sets",
             "link": "/collections/all",
             "nails": "ewsa-164",
-            "background": "#5a1020",
-            "text_color": "paper"
-          }
-        },
-        "d2": {
-          "type": "slide",
-          "settings": {
-            "label": "",
-            "title": "Prenez-en six, payez-les moins cher",
-            "text": "3 sets : -15 %. 4 sets : -20 %. 6 sets : -30 %.",
-            "button": "Composer un lot",
-            "link": "/collections/all?view=lot",
-            "nails": "ewso-083",
-            "background": "#33272b",
-            "text_color": "paper"
+            "background": "#43000e",
+            "text_color": "paper",
+            "photo": "accueil",
+            "photo_alt": "Une femme de trois quarts, la main posée le long de la mâchoire, porte des ongles amande rouge rubis."
           }
         }
       },
       "block_order": [
-        "d1",
-        "d2"
+        "d1"
       ],
       "settings": {
         "height": "medium",
-        "autoplay": true,
+        "autoplay": false,
         "delay": 7,
         "scroll_hint": false
       }
@@ -44,7 +32,19 @@
     "phrase": {
       "type": "brand-statement",
       "settings": {
-        "text": "<p>Vous choisissez une forme, une longueur, une teinte. Vous posez le set chez vous.</p>"
+        "text": "<p>Vous choisissez une forme, une longueur, une teinte. Vous posez le set chez vous.</p>",
+        "photo": "cafe",
+        "photo_alt": "Deux mains autour d’une tasse, ongles carrés roses à bout blanc."
+      }
+    },
+    "essai": {
+      "type": "shade-picker",
+      "settings": {
+        "title": "Composez votre main",
+        "text": "Votre teint, vos ongles, vos bijoux. La main change sous vos yeux.",
+        "limit": 24,
+        "base": "ewxs-066",
+        "jewels": true
       }
     },
     "presse": {
@@ -63,15 +63,17 @@
         "link_label": "Tout voir"
       }
     },
-    "french": {
+    "lots": {
       "type": "banner",
       "settings": {
-        "title": "La French, en cinq versions",
-        "button": "Voir les French",
-        "link": "/collections/all/finition-french",
-        "nails": "ewsa-006",
-        "background": "#e6d5d1",
-        "color": "#1f1b16"
+        "photo": "amies",
+        "layout": "side",
+        "title": "Prenez-en six, payez moins",
+        "text": "3 sets : -15 %. 4 sets : -20 %. 6 sets : -30 %.",
+        "button": "Composer un lot",
+        "link": "/collections/all?view=lot",
+        "background": "#33272b",
+        "color": "#ffffff"
       }
     },
     "formes": {
@@ -128,14 +130,17 @@
         "title": "Choisissez votre forme"
       }
     },
-    "essai": {
-      "type": "shade-picker",
+    "french": {
+      "type": "banner",
       "settings": {
-        "title": "Composez votre main",
-        "text": "Votre teint, vos ongles, vos bijoux. La main change sous vos yeux.",
-        "limit": 24,
-        "base": "ewxs-066",
-        "jewels": true
+        "title": "La French, en cinq versions",
+        "button": "Voir les French",
+        "link": "/collections/all/finition-french",
+        "nails": "ewsa-006",
+        "background": "#d39da2",
+        "color": "#1f1b16",
+        "photo": "french",
+        "layout": "full"
       }
     },
     "longueur": {
@@ -214,7 +219,8 @@
         "text": "La couleur change quand la main bouge.",
         "tag": "finition-chrome",
         "button": "Voir les chromés",
-        "link": "/collections/all/finition-chrome"
+        "link": "/collections/all/finition-chrome",
+        "shot": "chrome"
       }
     },
     "garantie": {
@@ -267,7 +273,9 @@
       "settings": {
         "title": "La pose, en quatre gestes",
         "photo": "",
-        "base": "ewxs-066"
+        "base": "ewxs-066",
+        "shot": "gestes",
+        "shot_alt": "Une femme pose un ongle rouge du bout des doigts, au-dessus d’une table claire."
       }
     },
     "texte": {
@@ -320,8 +328,9 @@
     "essai",
     "presse",
     "sets",
-    "french",
+    "lots",
     "formes",
+    "french",
     "longueur",
     "clientes",
     "chromes",

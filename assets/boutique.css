@@ -320,3 +320,38 @@ input:focus-visible + .tier { outline: 2px solid var(--ink); outline-offset: 3px
   .buybar { transition: none; }
   .cat:hover .cut, .banner:hover .cut { translate: none; }
 }
+
+/* Photos de campagne */
+.shot, .shot img { display: block; width: 100%; height: 100%; }
+.shot img { object-fit: cover; }
+.banner__sub { font-size: 18px; }
+.steps__shot { margin-bottom: 40px; overflow: hidden; aspect-ratio: 1; }
+.statement__media { overflow: hidden; aspect-ratio: 1; margin-bottom: 32px; }
+@media (max-width: 989px) {
+  .hero--medium .hero__slide[data-shot] { min-height: 0; grid-template-rows: auto 1fr; }
+  [data-shot] .hero__media { position: relative; margin-top: calc(var(--header) + 1px); height: min(100vw, 640px); overflow: hidden; }
+  [data-shot] .hero__inner { justify-content: start; padding-block: 28px 40px; }
+  .banner--shot { min-height: 0; align-items: start; }
+  .banner--shot .shot { height: min(100vw, 640px); overflow: hidden; }
+  .statement__media, .steps__shot { margin-inline: calc(-1 * var(--gutter)); aspect-ratio: auto; height: min(100vw, 640px); }
+}
+@media (min-width: 990px) {
+  .banner--full .shot { position: absolute; inset: 0; }
+  .banner--full .shot img { object-position: 50% 62%; }
+  .banner--shot.banner--full { min-height: clamp(560px, 48vw, 760px); }
+  .banner--side { grid-template-columns: 5fr 8fr; min-height: clamp(520px, 40vw, 680px); }
+  .banner--side .shot { order: 2; min-height: 0; position: relative; }
+  .banner--side .shot img { position: absolute; inset: 0; }
+  .banner--side .banner__text { max-width: none; padding-right: 40px; }
+  .steps__shot { aspect-ratio: 2.1; margin-bottom: 48px; }
+  .statement--photo { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: var(--page, 1440px); }
+  .statement__media { margin: 0; }
+}
+.motion .hero .shot img { animation: shot 1400ms var(--ease) backwards; }
+@keyframes shot { from { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .motion .hero .shot img { animation: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .banner .shot { overflow: hidden; }
+  .banner .shot img { transition: transform 600ms var(--ease); }
+  .banner:hover .shot img { transform: scale(1.02); }
+}

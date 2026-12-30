@@ -10,7 +10,7 @@
           assign priority = 'high'
         endif
       -%}
-      <div class="hero__slide hero__slide--{{ block.settings.position }} hero__slide--{{ block.settings.text_color }}{% if forloop.first %} is-active{% endif %}" data-slide role="group" aria-roledescription="diapositive" aria-label="{{ forloop.index }} sur {{ forloop.length }}"{% unless forloop.first %} inert{% endunless %} {{ block.shopify_attributes }}>
+      <div class="hero__slide hero__slide--{{ block.settings.position }} hero__slide--{{ block.settings.text_color }}{% if forloop.first %} is-active{% endif %}" data-slide role="group" aria-roledescription="diapositive" aria-label="{{ forloop.index }} sur {{ forloop.length }}"{% unless forloop.first %} inert{% endunless %}{% if image == blank and block.settings.photo != blank %} data-shot style="background: {{ block.settings.background }}"{% endif %} {{ block.shopify_attributes }}>
         <div class="hero__media">
           {%- if image != blank -%}
             <picture>
@@ -23,6 +23,8 @@
             {%- if block.settings.veil > 0 -%}
               <span class="hero__veil" style="opacity: {{ block.settings.veil | divided_by: 100.0 }}"></span>
             {%- endif -%}
+          {%- elsif block.settings.photo != blank -%}
+            {% render 'campaign', photo: block.settings.photo, loading: loading, alt: block.settings.photo_alt %}
           {%- else -%}
             <span class="hero__flat" style="background: {{ block.settings.background }}">{% render 'hand-cut', refs: block.settings.nails, loading: loading, jewels: 'solitaire-or,duo-or' %}</span>
           {%- endif -%}
@@ -92,6 +94,8 @@
         { "type": "select", "id": "position", "label": "Position du texte", "default": "left", "options": [{ "value": "left", "label": "Gauche" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Droite" }] },
         { "type": "select", "id": "text_color", "label": "Couleur du texte", "default": "paper", "options": [{ "value": "ink", "label": "Encre" }, { "value": "paper", "label": "Papier" }] },
         { "type": "range", "id": "veil", "label": "Voile sur la photo", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 0, "info": "Aplat uni, pour garder le texte lisible." },
+        { "type": "text", "id": "photo", "label": "Photo de campagne du thème", "info": "accueil, french, chrome, cafe, amies ou gestes. Votre propre photo passe devant." },
+        { "type": "text", "id": "photo_alt", "label": "Description de cette photo" },
         { "type": "text", "id": "nails", "label": "Modèle porté, sans photo", "default": "ewso-085", "info": "Noms de photos du thème, séparés par des virgules." },
         { "type": "color", "id": "background", "label": "Fond sans photo", "default": "#5a1020" }
       ]

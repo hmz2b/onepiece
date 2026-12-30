@@ -1,4 +1,9 @@
-<section class="section wrap statement">
+<section class="section wrap statement{% if section.settings.image != blank or section.settings.photo != blank %} statement--photo{% endif %}">
+  {%- if section.settings.image != blank -%}
+    <div class="statement__media">{{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw' }}</div>
+  {%- elsif section.settings.photo != blank -%}
+    <div class="statement__media">{% render 'campaign', photo: section.settings.photo, alt: section.settings.photo_alt, tight: true %}</div>
+  {%- endif -%}
   {%- if section.settings.text != blank -%}<div class="statement__text">{{ section.settings.text }}</div>{%- endif -%}
   {%- if section.settings.quote != blank -%}
     <figure class="statement__quote">
@@ -13,6 +18,9 @@
   "name": "Paragraphe de marque",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "photo", "label": "Photo de campagne du thème", "info": "accueil, french, chrome, cafe, amies ou gestes. Votre propre photo passe devant." },
+    { "type": "text", "id": "photo_alt", "label": "Description de cette photo" },
     { "type": "richtext", "id": "text", "label": "Paragraphe", "default": "<p>Pose Chérie range les faux ongles comme un nuancier : une forme, une longueur, une teinte numérotée. Vous retrouvez votre numéro, vous recommandez le même set.</p>" },
     { "type": "text", "id": "quote", "label": "Citation de la fondatrice" },
     { "type": "text", "id": "author", "label": "Signature" }

@@ -94,3 +94,7 @@ Des mains plutôt que des visages. Remplir le texte alternatif de chaque photo.
 `shopify theme check` (réglage : `.theme-check.yml`).
 
 Polices : Newsreader et DM Sans, licence SIL OFL (`LICENSE-Newsreader.txt`, `LICENSE-DM-Sans.txt`).
+
+## Photos de campagne
+
+Six mises en scène créées par IA (mannequins inventées), livrées dans le ZIP et ignorées par git : `assets/pose-pub-<nom>.jpg` (large) et `-m.jpg` (cadrage serré, mobile). Noms : `accueil`, `french`, `chrome`, `cafe`, `amies`, `gestes`. Elles servent d'ambiance sur l'accueil, jamais de photo produit ni d'avis client. La mention « Photos de mise en scène créées par IA » est en pied de page : gardez-la tant que ces photos sont affichées.

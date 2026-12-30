@@ -1,0 +1,24 @@
+{% doc %}
+  Une photo de campagne livrée avec le thème : cadrage large, et cadrage serré sous 990 px.
+  @param {string} photo - accueil, french, chrome, cafe, amies ou gestes
+  @param {string} [alt]
+  @param {string} [loading]
+  @param {boolean} [tight] - Toujours le cadrage serré
+{% enddoc %}
+{%- liquid
+  assign loading = loading | default: 'lazy'
+  assign priority = 'auto'
+  if loading == 'eager'
+    assign priority = 'high'
+  endif
+  assign base = photo | prepend: 'pose-pub-'
+  assign small = base | append: '-m.jpg'
+  assign large = base | append: '.jpg'
+  if tight
+    assign large = small
+  endif
+-%}
+<picture class="shot">
+  {%- unless tight -%}<source media="(max-width: 989px)" srcset="{{ small | asset_url }}">{%- endunless -%}
+  <img src="{{ large | asset_url }}" width="{% if tight %}941{% else %}1672{% endif %}" height="941" loading="{{ loading }}" fetchpriority="{{ priority }}" alt="{{ alt | escape }}">
+</picture>
