@@ -271,39 +271,44 @@
       if (byHand) this.setPaused(true);
     }
   }
+  // Vidéo muette : la photo reste tant que la vidéo ne tourne pas, et si les animations sont coupées.
+  const playFilm = (film) => {
+    const host = film.closest('[data-slide], banner-film');
+    const button = $('[data-film-toggle]', host);
+    const small = matchMedia('(max-width: 989px)');
+    let off = calm.matches || Boolean(navigator.connection?.saveData);
+    let near = false;
+    const mark = () => {
+      if (!button) return;
+      button.toggleAttribute('data-off', off);
+      button.setAttribute('aria-label', off ? button.dataset.labelPlay : button.dataset.labelPause);
+    };
+    const run = () => {
+      const wanted = near && !off && (!host.matches('[data-slide]') || host.classList.contains('is-active'));
+      if (!wanted) { film.pause(); return; }
+      const src = (small.matches && film.dataset.filmTight) || film.dataset.film;
+      if (film.getAttribute('src') !== src) { film.classList.remove('is-on'); film.src = src; }
+      film.muted = true;
+      film.play().catch(() => {});
+    };
+    film.addEventListener('playing', () => { film.classList.add('is-on'); if (button) button.hidden = false; });
+    if (off && button) button.hidden = false;
+    button?.addEventListener('click', () => { off = !off; mark(); run(); });
+    small.addEventListener('change', run);
+    new MutationObserver(run).observe(host, { attributeFilter: ['class'] });
+    new IntersectionObserver(([entry]) => { near = entry.isIntersecting; run(); }).observe(film);
+    mark();
+  };
   define('announcement-bar', class extends Rotator {});
   define('hero-slideshow', class extends Rotator {
     connectedCallback() {
       super.connectedCallback();
-      $$('[data-film]', this).forEach((film) => this.play(film));
+      $$('[data-film]', this).forEach((film) => playFilm(film));
     }
-    // Vidéo muette du bandeau : la photo reste tant que la vidéo ne tourne pas, et si les animations sont coupées.
-    play(film) {
-      const button = $('[data-film-toggle]', film.closest('[data-slide]'));
-      const small = matchMedia('(max-width: 989px)');
-      let off = calm.matches || Boolean(navigator.connection?.saveData);
-      let near = false;
-      const mark = () => {
-        if (!button) return;
-        button.toggleAttribute('data-off', off);
-        button.setAttribute('aria-label', off ? button.dataset.labelPlay : button.dataset.labelPause);
-      };
-      const run = () => {
-        const wanted = near && !off && film.closest('[data-slide]').classList.contains('is-active');
-        if (!wanted) { film.pause(); return; }
-        const src = (small.matches && film.dataset.filmTight) || film.dataset.film;
-        if (film.getAttribute('src') !== src) { film.classList.remove('is-on'); film.src = src; }
-        film.muted = true;
-        film.play().catch(() => {});
-      };
-      film.addEventListener('playing', () => { film.classList.add('is-on'); if (button) button.hidden = false; });
-      if (off && button) button.hidden = false;
-      button?.addEventListener('click', () => { off = !off; mark(); run(); });
-      small.addEventListener('change', run);
-      new MutationObserver(run).observe(film.closest('[data-slide]'), { attributeFilter: ['class'] });
-      new IntersectionObserver(([entry]) => { near = entry.isIntersecting; run(); }).observe(film);
-      mark();
-    }
+  });
+
+  define('banner-film', class extends HTMLElement {
+    connectedCallback() { playFilm($('[data-film]', this)); }
   });
 
   define('press-marquee', class extends HTMLElement {

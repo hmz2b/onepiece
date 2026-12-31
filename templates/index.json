@@ -120,11 +120,12 @@
         "button": "Voir les French",
         "link": "/collections/all/finition-french",
         "nails": "ewsa-006",
-        "background": "#f4f3f1",
+        "background": "#e8e2d9",
         "color": "#1f1b16",
-        "photo": "french",
-        "layout": "full",
-        "text": "Bout blanc, noir, lilas ou rouge, sur une base rosée. Du très court à l’amande."
+        "photo": "tasse",
+        "layout": "side",
+        "text": "Bout blanc, noir, lilas ou rouge, sur une base rosée. Du très court à l’amande.",
+        "film": "tasse"
       }
     },
     "clientes": {

@@ -1,9 +1,19 @@
 <section class="wrap banner-wrap">
+  {%- assign film = nil -%}
+  {%- if section.settings.image == blank and section.settings.photo != blank and section.settings.film != blank -%}{%- assign film = section.settings.film | prepend: 'pose-film-' -%}{%- endif -%}
+  {%- if film -%}<banner-film>{%- endif -%}
   <a class="banner{% if section.settings.image != blank %} banner--photo{% elsif section.settings.photo != blank %} banner--shot banner--{{ section.settings.layout }}{% endif %}" href="{{ section.settings.link | default: routes.all_products_collection_url }}" style="background: {{ section.settings.background }}; color: {{ section.settings.color }}">
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'banner__img', alt: '' }}
     {%- elsif section.settings.photo != blank -%}
-      {% render 'campaign', photo: section.settings.photo %}
+      {%- if film -%}
+        <span class="shot">
+          {% render 'campaign', photo: section.settings.photo %}
+          <video class="hero__film" data-film="{{ film | append: '.mp4' | asset_url }}" data-film-tight="{{ film | append: '-m.mp4' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </span>
+      {%- else -%}
+        {% render 'campaign', photo: section.settings.photo %}
+      {%- endif -%}
     {%- else -%}
       {% render 'hand-cut', refs: section.settings.nails, jewels: 'jonc-or' %}
     {%- endif -%}
@@ -14,6 +24,10 @@
       <span class="banner__go">{{ section.settings.button }}{% render 'icon', name: 'arrow', px: 18 %}</span>
     </span>
   </a>
+  {%- if film -%}
+    <button type="button" class="hero__still" data-film-toggle aria-label="{{ 'general.film_pause' | t }}" data-label-pause="{{ 'general.film_pause' | t }}" data-label-play="{{ 'general.film_play' | t }}" hidden>{% render 'icon', name: 'pause', px: 16 %}{% render 'icon', name: 'play', px: 16 %}</button>
+    </banner-film>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -22,7 +36,8 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "2400 x 900 px. Sans photo, des ongles du thème." },
-    { "type": "text", "id": "photo", "label": "Photo de campagne du thème", "info": "accueil, french, chrome, cafe, amies ou gestes. Votre propre photo passe devant." },
+    { "type": "text", "id": "photo", "label": "Photo de campagne du thème", "info": "accueil, french, chrome, cafe, tasse, amies ou gestes. Votre propre photo passe devant." },
+    { "type": "text", "id": "film", "label": "Vidéo du thème sur cette photo", "info": "Par exemple tasse, avec la photo tasse. Vide : photo seule." },
     { "type": "select", "id": "layout", "label": "Place de cette photo", "default": "full", "options": [{ "value": "full", "label": "Sous le texte" }, { "value": "side", "label": "À côté du texte" }] },
     { "type": "text", "id": "nails", "label": "Modèle porté, sans photo", "default": "ewss-029" },
     { "type": "text", "id": "label", "label": "Petite ligne" },

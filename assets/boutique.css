@@ -533,3 +533,8 @@ strong, b, .btn, .price__now, .buy > .price, .picker__price, .line__price, .lot_
   .strip__text strong { font-size: 15px; }
   .tray { max-width: 300px; margin-inline: auto; }
 }
+
+/* Bannière filmée */
+banner-film { position: relative; display: block; }
+.banner .shot:has(> .hero__film) { display: block; position: relative; }
+.banner .shot > .shot { position: absolute; inset: 0; height: 100%; }
