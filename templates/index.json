@@ -210,8 +210,9 @@
         "title": "La pose, en quatre gestes",
         "photo": "",
         "base": "ewxs-066",
-        "shot": "gestes",
-        "shot_alt": "Une femme pose un ongle rouge du bout des doigts, au-dessus d’une table claire."
+        "shot": "pose",
+        "shot_alt": "Une femme pose un ongle rouge du bout des doigts, au-dessus d’une table claire.",
+        "film": "pose"
       }
     },
     "texte": {

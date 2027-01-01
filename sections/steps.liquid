@@ -22,7 +22,16 @@
 {%- else -%}
 <section class="section wrap">
   <div class="section__head"><h2 class="h2">{{ section.settings.title }}</h2></div>
-  {%- if section.settings.shot != blank -%}<div class="steps__shot">{% render 'campaign', photo: section.settings.shot, alt: section.settings.shot_alt %}</div>{%- endif -%}
+  {%- if section.settings.shot != blank and section.settings.film != blank -%}
+    {%- assign film = section.settings.film | prepend: 'pose-film-' -%}
+    <banner-film class="steps__shot">
+      {% render 'campaign', photo: section.settings.shot, alt: section.settings.shot_alt %}
+      <video class="hero__film" data-film="{{ film | append: '.mp4' | asset_url }}" data-film-tight="{{ film | append: '-m.mp4' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <button type="button" class="hero__still" data-film-toggle aria-label="{{ 'general.film_pause' | t }}" data-label-pause="{{ 'general.film_pause' | t }}" data-label-play="{{ 'general.film_play' | t }}" hidden>{% render 'icon', name: 'pause', px: 16 %}{% render 'icon', name: 'play', px: 16 %}</button>
+    </banner-film>
+  {%- elsif section.settings.shot != blank -%}
+    <div class="steps__shot">{% render 'campaign', photo: section.settings.shot, alt: section.settings.shot_alt %}</div>
+  {%- endif -%}
   <ol class="steps">
     {%- for block in section.blocks -%}
       <li {{ block.shopify_attributes }}>
@@ -46,7 +55,8 @@
     { "type": "text", "id": "title", "label": "Titre", "default": "La pose, en quatre gestes" },
     { "type": "text", "id": "photo", "label": "Modèle posé pendant le défilement", "default": "ewma-101", "info": "Photo du thème, par exemple ewma-101. Vide : liste simple, avec vos photos." },
     { "type": "checkbox", "id": "follow", "label": "Sur une fiche produit, poser le modèle de la fiche", "default": true },
-    { "type": "text", "id": "shot", "label": "Photo de campagne du thème", "info": "Au-dessus de la liste simple. Par exemple gestes." },
+    { "type": "text", "id": "shot", "label": "Photo de campagne du thème", "info": "Au-dessus de la liste simple. Par exemple gestes ou pose." },
+    { "type": "text", "id": "film", "label": "Vidéo du thème sur cette photo", "info": "Par exemple pose, avec la photo pose. Vide : photo seule." },
     { "type": "text", "id": "shot_alt", "label": "Description de cette photo" },
     { "type": "text", "id": "base", "label": "Main de départ", "default": "ewxs-066" }
   ],
